@@ -56,7 +56,7 @@ form{background:#fff;padding:32px;border-radius:18px;box-shadow:0 8px 30px rgba(
    <label class="check"><input type="checkbox" id="waConsent"><span>Autorizo que Traveler Club Solutions me contacte por WhatsApp respecto a esta solicitud. (Opcional)</span></label>
   </div>
   <button class="submit" type="submit">Enviar solicitud de cotización</button>
-  <p class="note">Al enviar, registraremos tu solicitud para que el equipo de Traveler Club Solutions pueda darle seguimiento. Recibirás un correo de confirmación cuando el servicio de correo esté configurado y activo.</p>
+  <p class="note">Al enviar, registraremos tu solicitud y podrás compartir el resumen con Traveler Club Solutions por WhatsApp. El envío se completa al pulsar “Enviar” dentro de WhatsApp.</p>
   <div class="status" id="status" role="status"></div>
  </form>
 </main>
@@ -90,7 +90,33 @@ form.addEventListener('submit',async e=>{
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||'No pudimos registrar tu solicitud. Inténtalo nuevamente.');
   form.reset();end.min='';emailConfirm.setCustomValidity('');
-  statusBox.textContent=result.email_status==='enviado'?'¡Gracias! Tu solicitud quedó registrada y enviamos un correo de confirmación.':'¡Gracias! Tu solicitud quedó registrada. Nuestro equipo dará seguimiento; el correo de confirmación aún no está disponible.';
+  statusBox.replaceChildren();
+  const confirmation=document.createElement('p');
+  confirmation.textContent=result.email_status==='enviado'?'¡Gracias! Tu solicitud quedó registrada y enviamos un correo de confirmación.':'¡Gracias! Tu solicitud quedó registrada. Nuestro equipo dará seguimiento; el correo de confirmación aún no está disponible.';
+  statusBox.appendChild(confirmation);
+  const whatsappMessage=[
+   'NUEVA SOLICITUD DE COTIZACIÓN - TRAVELER CLUB SOLUTIONS',
+   'Nombre: '+data.nombre,
+   'WhatsApp del cliente: '+data.whatsapp,
+   'Correo: '+data.email,
+   'Destino: '+data.destino,
+   'Viajeros: '+data.viajeros,
+   'Fechas: '+data.fecha_inicio+' al '+data.fecha_fin,
+   'Presupuesto / notas: '+(data.mensaje||'No indicado'),
+   'Acepta contacto por WhatsApp: '+(data.whatsapp_consent?'Sí':'No'),
+   'Folio: '+(result.id||'')
+  ].join('\\n');
+  const whatsappLink=document.createElement('a');
+  whatsappLink.href='https://wa.me/529987216507?text='+encodeURIComponent(whatsappMessage);
+  whatsappLink.target='_blank';
+  whatsappLink.rel='noopener noreferrer';
+  whatsappLink.textContent='Enviar solicitud a Traveler Club por WhatsApp';
+  whatsappLink.style.cssText='display:inline-block;margin-top:10px;padding:13px 18px;background:#168b45;color:#fff;border-radius:24px;text-decoration:none;font-weight:700;text-align:center';
+  statusBox.appendChild(whatsappLink);
+  const reminder=document.createElement('p');
+  reminder.textContent='Se abrirá WhatsApp con el resumen listo. Pulsa “Enviar” dentro de WhatsApp para recibirlo en el +52 998 721 6507.';
+  reminder.style.marginBottom='0';
+  statusBox.appendChild(reminder);
   statusBox.style.background='#eaf7ef';statusBox.style.color='#245b38';
  }catch(error){
   statusBox.textContent=error.message||'No fue posible enviar la solicitud. Inténtalo más tarde o escríbenos a contacto@traveler-club.com.';
