@@ -595,6 +595,15 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
             .hero-benefit { min-height: 0; padding: 13px 14px; }
         }
 
+    
+        .home-tours-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 8%;background:linear-gradient(115deg,#12345a,#1e5275);color:#fff}
+        .home-tours-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#ffd08a}
+        .home-tours-cta h2{font-size:clamp(21px,3vw,29px);margin:5px 0 7px}
+        .home-tours-cta p{color:#e1eaf2;font-size:14px;line-height:1.5}
+        .home-tours-button{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;padding:15px 23px;border-radius:10px;background:#f28b30;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 7px 18px #081f3540}
+        .home-tours-button:hover{background:#db7621;transform:translateY(-1px)}
+        @media(max-width:650px){.home-tours-cta{flex-direction:column;text-align:center;padding:28px 7%}.home-tours-button{width:100%;justify-content:center}}
+
     </style>
 </head>
 <body>
@@ -602,7 +611,7 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
     <header id="top" class="site-header">
   <div class="brand-container"><a href="#inicio" aria-label="Traveler Club Solutions, inicio"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions" class="brand-logo"></a></div>
   <nav class="main-nav" aria-label="Navegación principal">
-    <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="/riviera-maya/">Riviera Maya</a><a href="/viajes-internacionales/">Internacionales</a><a href="#sobre-mi">Sobre mí</a><a href="#experiencias">Opiniones</a><a href="#registro-turistico">Registro RNT</a><a href="#preguntas">FAQ</a><a href="#contacto">Contacto</a>
+    <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="/tours/">Tours</a><a href="/riviera-maya/">Riviera Maya</a><a href="/viajes-internacionales/">Internacionales</a><a href="#sobre-mi">Sobre mí</a><a href="#experiencias">Opiniones</a><a href="#registro-turistico">Registro RNT</a><a href="#preguntas">FAQ</a><a href="#contacto">Contacto</a>
   </nav>
   <label class="language-control"><span class="sr-only">Idioma</span><select id="languageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="en">EN · English</option><option value="fr">FR · Français</option></select></label>
 </header>
@@ -622,6 +631,11 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
             </div>
             <p class="hero-rating" aria-label="Calificación 4.9 de 5 estrellas. Más de 200 familias viajaron con nosotros.">⭐ 4.9 - Más de 200 familias viajaron con nosotros</p>
         </div>
+    </section>
+
+    <section class="home-tours-cta" aria-label="Explorar catálogo de tours">
+      <div><span class="home-tours-eyebrow">VIVE EL CARIBE MEXICANO</span><h2>Encuentra tu próxima experiencia</h2><p>Explora tours, actividades y excursiones en Cancún y la Riviera Maya.</p></div>
+      <a href="/tours/" class="home-tours-button">Explorar todos los tours <span aria-hidden="true">→</span></a>
     </section>
 
     <div class="info-ribbon" id="confianza">
