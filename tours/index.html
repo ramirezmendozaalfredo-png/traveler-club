@@ -47,49 +47,66 @@ footer{background:var(--navy);color:#dce5ed;text-align:center;padding:28px 20px;
 </main>
 <footer><p><strong>Traveler Club Solutions</strong> · Tu próximo viaje comienza aquí.</p><p>¿Necesitas ayuda para elegir? <a href="https://wa.me/529987216507?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20tours.">Cotiza por WhatsApp</a></p><p style="margin-top:10px">© <span id="year"></span> Traveler Club Solutions</p></footer>
 <script>
+const SHEET_CSV='https://docs.google.com/spreadsheets/d/1tKtLz_vIVBbpQ6NQ3qe2QTHiP9cXkx8dPUOhvk6UwJQ/export?format=csv';
 const WA='https://wa.me/529987216507?text=';
 const grid=document.getElementById('tourGrid'),search=document.getElementById('search'),dest=document.getElementById('destination'),cat=document.getElementById('category'),count=document.getElementById('count'),more=document.getElementById('loadMore');
-const PAGE_SIZE=12;let visibleCount=PAGE_SIZE;
+const PAGE_SIZE=12;let visibleCount=PAGE_SIZE,tours=[];
 document.getElementById('year').textContent=new Date().getFullYear();
-let tours=[];
-const pick=(o,...keys)=>{for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&String(o[k]).trim()!=='')return o[k]}return ''};
+const pick=(o,...keys)=>{for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&String(o[k]).trim()!=='')return String(o[k]).trim()}return ''};
 const unique=a=>[...new Set(a.map(x=>String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
-function fill(select,values,label){select.innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('')}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function parseCSV(text){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];
+  if(quoted){if(c==='"'&&n==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}
+  else if(c==='"')quoted=true;
+  else if(c===','){row.push(field);field=''}
+  else if(c==='\n'){row.push(field.replace(/\r$/,''));if(row.some(x=>x.trim()))rows.push(row);row=[];field=''}
+  else field+=c;
+ }
+ row.push(field.replace(/\r$/,''));if(row.some(x=>x.trim()))rows.push(row);
+ if(!rows.length)return [];
+ const headers=rows.shift().map(h=>h.trim());
+ return rows.map(values=>Object.fromEntries(headers.map((h,i)=>[h,values[i]??''])));
+}
+function fill(select,values,label){select.innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('')}
+function isActive(t){const v=pick(t,'Activo (Sí/No)','Activo');return !v||/^s[ií]|yes|true|1$/i.test(v)}
 function render(){
  const q=search.value.toLocaleLowerCase('es'),d=dest.value,c=cat.value;
- const list=tours.filter(t=>String(pick(t,'activo','Activo','status','Estado')).toLowerCase()!=='no'&&String(pick(t,'publicar','publicado','Publicar','estatus_publicacion')||'').toLowerCase()!=='no'&&[pick(t,'nombre','Nombre','nombre_comercial','Tour'),pick(t,'destino','Destino'),pick(t,'categoria','Categoría','categoria_tour'),pick(t,'descripcion_corta','Descripcion_corta','descripción')].join(' ').toLocaleLowerCase('es').includes(q)&&(!d||pick(t,'destino','Destino')===d)&&(!c||pick(t,'categoria','Categoría','categoria_tour')===c));
- count.textContent=list.length+' '+(list.length===1?'experiencia disponible':'experiencias disponibles');
- if(!list.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1"><strong>Estamos preparando el catálogo de experiencias.</strong>Pronto encontrarás aquí nuestros tours con fotografías, precios y detalles. Mientras tanto, podemos ayudarte a elegir por WhatsApp.<br><a href="'+WA+encodeURIComponent('Hola, quiero conocer los tours disponibles.')+'" target="_blank" rel="noopener">Consultar tours disponibles →</a></div>';return}
- grid.innerHTML=list.slice(0,visibleCount).map(t=>{
-  const name=pick(t,'nombre','Nombre','nombre_comercial','Tour')||'Experiencia';const destination=pick(t,'destino','Destino')||'Caribe Mexicano';const category=pick(t,'categoria','Categoría','categoria_tour')||'Tour';const desc=pick(t,'descripcion_corta','Descripcion_corta','descripción','descripcion','Descripción')||'Solicita información sobre esta experiencia.';const img=pick(t,'foto_principal','imagen','Imagen','foto','url_foto');const video=pick(t,'video_url','video','URL_video');const duration=pick(t,'duracion','Duración');const price=pick(t,'precio_publico','precio','Precio','precio_adulto');const currency=pick(t,'moneda','Moneda')||'MXN';const msg='Hola, quiero cotizar el tour '+name+' en '+destination+'. ¿Me comparten disponibilidad y detalles?';
-  return '<article class="card"><div class="card-media">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" width="640" height="420">':'')+'<span class="category">'+esc(category)+'</span></div><div class="card-body"><span class="destination">'+esc(destination)+'</span><h3>'+esc(name)+'</h3><p class="description">'+esc(desc)+'</p><div class="meta">'+(duration?'<span>◷ '+esc(duration)+'</span>':'')+'</div>'+(price?'<p class="price">'+esc(currency)+' $'+esc(price)+' <small>por persona / desde</small></p>':'<p class="price"><small>Precio sujeto a cotización</small></p>')+'<div class="actions"><a class="btn btn-primary" href="'+WA+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Cotizar por WhatsApp</a>'+(video?'<a class="btn btn-video" href="'+esc(video)+'" target="_blank" rel="noopener">▶ Video</a>':'')+'</div></div></article>';
- }).join('');
+ const filtered=tours.filter(t=>isActive(t)&&[pick(t,'Nombre comercial del tour'),pick(t,'Destino / zona'),pick(t,'Categoría'),pick(t,'Descripción corta para vendedores')].join(' ').toLocaleLowerCase('es').includes(q)&&(!d||pick(t,'Destino / zona')===d)&&(!c||pick(t,'Categoría')===c));
+ count.textContent=filtered.length+' '+(filtered.length===1?'experiencia disponible':'experiencias disponibles');
+ grid.innerHTML=filtered.slice(0,visibleCount).map(t=>{
+  const name=pick(t,'Nombre comercial del tour')||'Experiencia',destination=pick(t,'Destino / zona')||'Caribe Mexicano',category=pick(t,'Categoría')||'Tour';
+  const desc=pick(t,'Descripción corta para vendedores','Descripción completa')||'Solicita información sobre esta experiencia.';
+  const photo=pick(t,'Fotos (enlace)'),video=pick(t,'Video (enlace)'),duration=pick(t,'Duración');
+  const price=pick(t,'Precio público adulto'),currency=pick(t,'Moneda')||'MXN',unit=pick(t,'Unidad de cobro')||'por persona';
+  const message='Hola, quiero cotizar '+name+' en '+destination+'. ¿Me comparten disponibilidad y detalles?';
+  return '<article class="card"><div class="card-media">'+(photo?'<img src="'+esc(photo)+'" alt="'+esc(name)+'" loading="lazy" decoding="async">':'')+'<span class="category">'+esc(category)+'</span></div><div class="card-body"><span class="destination">'+esc(destination)+'</span><h3>'+esc(name)+'</h3><p class="description">'+esc(desc)+'</p><div class="meta">'+(duration?'<span>◷ '+esc(duration)+'</span>':'')+'</div>'+(price?'<p class="price">'+esc(currency)+' $'+esc(price)+' <small>'+esc(unit)+'</small></p>':'<p class="price"><small>Precio sujeto a cotización</small></p>')+'<div class="actions"><a class="btn btn-primary" href="'+WA+encodeURIComponent(message)+'" target="_blank" rel="noopener">Cotizar por WhatsApp</a>'+(video?'<a class="btn btn-video" href="'+esc(video)+'" target="_blank" rel="noopener">▶ Video</a>':'')+'</div></div></article>';
+ }).join('')||'<div class="empty" style="grid-column:1/-1"><strong>No encontramos tours con esos filtros.</strong>Prueba otra búsqueda o consúltanos por WhatsApp.</div>';
+ more.hidden=filtered.length<=visibleCount;
+ renderCategoryCatalog();
 }
-
 function renderCategoryCatalog(){
- const host=document.getElementById('categoryGroups');
- const groups=new Map();
- tours.filter(t=>String(pick(t,'activo','Activo','status','Estado')).toLowerCase()!=='no'&&String(pick(t,'publicar','publicado','Publicar','estatus_publicacion')||'').toLowerCase()!=='no').forEach(t=>{
-  const category=pick(t,'categoria','Categoría','categoria_tour')||'Otras experiencias';
-  if(!groups.has(category))groups.set(category,[]);
-  groups.get(category).push(t);
- });
+ const host=document.getElementById('categoryGroups'),groups=new Map();
+ tours.filter(isActive).forEach(t=>{const c=pick(t,'Categoría')||'Otras experiencias';if(!groups.has(c))groups.set(c,[]);groups.get(c).push(t)});
  host.innerHTML=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([category,items])=>{
-  const photo=items.map(t=>pick(t,'foto_principal','imagen','Imagen','foto','url_foto')).find(Boolean);
-  const links=items.map(t=>{
-   const name=pick(t,'nombre','Nombre','nombre_comercial','Tour')||'Experiencia';
-   const destination=pick(t,'destino','Destino')||'Caribe Mexicano';
-   const msg='Hola, quiero información y cotizar el tour '+name+' en '+destination+'.';
-   return '<a href="'+WA+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+esc(name)+' ↗</a>';
-  }).join('');
-  return '<section class="category-block"><div>'+(photo?'<img class="category-thumb" src="'+esc(photo)+'" alt="" loading="lazy" decoding="async" width="40" height="80">':'<div class="category-placeholder" aria-hidden="true"></div>')+'</div><div class="category-content"><h3>'+esc(category)+'</h3><div class="tour-links">'+links+'</div></div></section>';
+  const photo=items.map(t=>pick(t,'Fotos (enlace)')).find(Boolean);
+  const links=items.map(t=>{const name=pick(t,'Nombre comercial del tour'),destination=pick(t,'Destino / zona');const msg='Hola, quiero información y cotizar '+name+' en '+destination+'.';return '<a href="'+WA+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+esc(name)+' ↗</a>'}).join('');
+  return '<section class="category-block"><div>'+(photo?'<img class="category-thumb" src="'+esc(photo)+'" alt="" loading="lazy">':'<div class="category-placeholder" aria-hidden="true"></div>')+'</div><div class="category-content"><h3>'+esc(category)+'</h3><div class="tour-links">'+links+'</div></div></section>';
  }).join('');
 }
 async function load(){
- try{const response=await fetch('/data/tours.json');if(!response.ok)throw new Error('catalog not available');const data=await response.json();tours=Array.isArray(data)?data:(Array.isArray(data.tours)?data.tours:[]);fill(dest,unique(tours.map(t=>pick(t,'destino','Destino'))),'Todos los destinos');fill(cat,unique(tours.map(t=>pick(t,'categoria','Categoría','categoria_tour'))),'Todas las categorías');render();renderCategoryCatalog()}
- catch(e){tours=[];count.textContent='Catálogo en preparación';render()}
+ try{
+  const response=await fetch(SHEET_CSV,{cache:'no-store'});if(!response.ok)throw new Error('No se pudo leer Google Sheets ('+response.status+')');
+  const csv=await response.text();tours=parseCSV(csv).filter(t=>pick(t,'ID interno'));
+  fill(dest,unique(tours.filter(isActive).map(t=>pick(t,'Destino / zona'))),'Todos los destinos');
+  fill(cat,unique(tours.filter(isActive).map(t=>pick(t,'Categoría'))),'Todas las categorías');
+  render();
+  if(!tours.length)throw new Error('La hoja no contiene filas de tours con ID interno.');
+ }catch(error){count.textContent='No se pudo cargar el catálogo desde Google Sheets';grid.innerHTML='<div class="empty" style="grid-column:1/-1"><strong>Estamos conectando el catálogo.</strong>En este momento no fue posible leer la hoja. Verifica que esté compartida como “Cualquier persona con el enlace: Lector”.<br><a href="https://wa.me/529987216507" target="_blank" rel="noopener">Consultar por WhatsApp →</a></div>';document.getElementById('categoryGroups').innerHTML='';console.error(error)}
 }
-[search,dest,cat].forEach(el=>el.addEventListener('input',()=>{visibleCount=PAGE_SIZE;render()}));\nmore.addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render()});load();
+[search,dest,cat].forEach(el=>el.addEventListener('input',()=>{visibleCount=PAGE_SIZE;render()}));
+more.addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render()});
+load();
 </script>
 </body></html>
