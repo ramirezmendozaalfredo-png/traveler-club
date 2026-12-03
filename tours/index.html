@@ -47,7 +47,7 @@ footer{background:var(--navy);color:#dce5ed;text-align:center;padding:28px 20px;
 </main>
 <footer><p><strong>Traveler Club Solutions</strong> · Tu próximo viaje comienza aquí.</p><p>¿Necesitas ayuda para elegir? <a href="https://wa.me/529987216507?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20tours.">Cotiza por WhatsApp</a></p><p style="margin-top:10px">© <span id="year"></span> Traveler Club Solutions</p></footer>
 <script>
-const SHEET_CSV='https://docs.google.com/spreadsheets/d/1tKtLz_vIVBbpQ6NQ3qe2QTHiP9cXkx8dPUOhvk6UwJQ/export?format=csv';
+const SHEET_CSV='/api/tours';
 const WA='https://wa.me/529987216507?text=';
 const grid=document.getElementById('tourGrid'),search=document.getElementById('search'),dest=document.getElementById('destination'),cat=document.getElementById('category'),count=document.getElementById('count'),more=document.getElementById('loadMore');
 const PAGE_SIZE=12;let visibleCount=PAGE_SIZE,tours=[];
