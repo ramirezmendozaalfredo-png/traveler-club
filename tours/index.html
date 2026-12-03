@@ -28,10 +28,12 @@ input,select{width:100%;min-height:46px;padding:11px 13px;border:1px solid #d8e1
 .card{overflow:hidden;background:#fff;border:1px solid #e6ebf0;border-radius:15px;box-shadow:0 5px 18px #17334d0d;display:flex;flex-direction:column;min-width:0}
 .card-media{height:205px;background:#e8eef3;position:relative}.card-media img{width:100%;height:100%;object-fit:cover;display:block}.category{position:absolute;top:13px;left:13px;background:#fff;color:var(--navy);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800}
 .card-body{padding:18px;display:flex;flex-direction:column;flex:1}.destination{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#d77d2d;font-weight:800}.card h3{color:var(--navy);font-size:19px;margin:7px 0 8px}.description{color:#637386;font-size:13px;line-height:1.55;margin:0 0 14px;flex:1}.meta{display:flex;gap:12px;flex-wrap:wrap;color:#6d7b89;font-size:12px;margin:0 0 13px}.price{font-size:19px;font-weight:800;color:var(--navy);margin:0 0 14px}.price small{font-size:11px;font-weight:500;color:#788696}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:11px 13px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:800}.btn-primary{background:var(--green);color:#fff;flex:1}.btn-video{border:1px solid #dce4eb;color:var(--navy)}.empty{padding:48px 20px;background:white;border:1px dashed #cbd6e0;border-radius:15px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--navy);font-size:19px;margin-bottom:8px}.empty a{display:inline-block;margin-top:17px;color:var(--navy);font-weight:800}
+
+.category-catalog{margin:42px 0 28px}.category-catalog h2{margin:0 0 7px;color:var(--navy);font-size:25px}.catalog-intro{margin:0 0 20px;color:var(--muted);font-size:13px}.category-block{display:grid;grid-template-columns:40px minmax(0,1fr);gap:18px;align-items:start;background:#fff;border:1px solid #e6ebf0;border-radius:12px;padding:16px;margin:0 0 12px;box-shadow:0 3px 12px #17334d08}.category-thumb,.category-placeholder{width:40px;height:80px;border-radius:7px;object-fit:cover;background:#e8eef3}.category-placeholder{background:linear-gradient(145deg,#e6edf3,#cbd8e3)}.category-content h3{font-size:15px;color:var(--navy);margin:1px 0 11px}.tour-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:9px}.tour-links a{font-size:13px;line-height:1.4;color:#315a7d;text-decoration:none;font-weight:600}.tour-links a:hover{color:#d77d2d;text-decoration:underline}
 .note{margin:22px 0 0;color:#7a8794;font-size:11px;line-height:1.5}
 footer{background:var(--navy);color:#dce5ed;text-align:center;padding:28px 20px;font-size:13px}footer a{color:#fff;font-weight:700;text-decoration:none}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
-@media(max-width:580px){header{flex-direction:column;padding:10px 5%}.nav{justify-content:center;gap:13px}.hero{padding:48px 6%}.intro{display:block}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.grid{grid-template-columns:1fr}.card-media{height:215px}main{padding:28px 15px 55px}}
+@media(max-width:580px){.category-block{gap:12px;padding:12px}.tour-links{grid-template-columns:1fr}.category-catalog h2{font-size:22px}header{flex-direction:column;padding:10px 5%}.nav{justify-content:center;gap:13px}.hero{padding:48px 6%}.intro{display:block}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.grid{grid-template-columns:1fr}.card-media{height:215px}main{padding:28px 15px 55px}}
 </style>
 </head>
 <body>
@@ -40,7 +42,7 @@ footer{background:var(--navy);color:#dce5ed;text-align:center;padding:28px 20px;
 <main>
 <div class="intro"><div><h2>Explora nuestros tours</h2><p>Filtra por destino o tipo de experiencia y encuentra la opción ideal.</p></div></div>
 <section class="filters" aria-label="Filtros de tours"><input id="search" type="search" placeholder="Buscar tour o experiencia…" aria-label="Buscar tours"><select id="destination" aria-label="Filtrar por destino"><option value="">Todos los destinos</option></select><select id="category" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select></section>
-<p class="count" id="count" aria-live="polite">Cargando catálogo…</p><section class="grid" id="tourGrid" aria-label="Catálogo de tours"></section><div class="more-wrap"><button class="more-btn" id="loadMore" type="button" hidden>Mostrar más experiencias</button></div>
+<p class="count" id="count" aria-live="polite">Cargando catálogo…</p><section class="grid" id="tourGrid" aria-label="Catálogo de tours"></section><div class="more-wrap"><button class="more-btn" id="loadMore" type="button" hidden>Mostrar más experiencias</button></div><section class="category-catalog" id="categoryCatalog" aria-label="Catálogo de tours por categoría"><h2>Encuentra tu experiencia por categoría</h2><p class="catalog-intro">Explora el listado completo y solicita información del tour que te interesa.</p><div id="categoryGroups"></div></section>
 <p class="note">Los precios, horarios y disponibilidad están sujetos a confirmación al momento de reservar. Las fotografías y descripciones definitivas se mostrarán conforme se incorporen los tours validados por nuestros proveedores.</p>
 </main>
 <footer><p><strong>Traveler Club Solutions</strong> · Tu próximo viaje comienza aquí.</p><p>¿Necesitas ayuda para elegir? <a href="https://wa.me/529987216507?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20tours.">Cotiza por WhatsApp</a></p><p style="margin-top:10px">© <span id="year"></span> Traveler Club Solutions</p></footer>
@@ -64,8 +66,28 @@ function render(){
   return '<article class="card"><div class="card-media">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" width="640" height="420">':'')+'<span class="category">'+esc(category)+'</span></div><div class="card-body"><span class="destination">'+esc(destination)+'</span><h3>'+esc(name)+'</h3><p class="description">'+esc(desc)+'</p><div class="meta">'+(duration?'<span>◷ '+esc(duration)+'</span>':'')+'</div>'+(price?'<p class="price">'+esc(currency)+' $'+esc(price)+' <small>por persona / desde</small></p>':'<p class="price"><small>Precio sujeto a cotización</small></p>')+'<div class="actions"><a class="btn btn-primary" href="'+WA+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Cotizar por WhatsApp</a>'+(video?'<a class="btn btn-video" href="'+esc(video)+'" target="_blank" rel="noopener">▶ Video</a>':'')+'</div></div></article>';
  }).join('');
 }
+
+function renderCategoryCatalog(){
+ const host=document.getElementById('categoryGroups');
+ const groups=new Map();
+ tours.filter(t=>String(pick(t,'activo','Activo','status','Estado')).toLowerCase()!=='no'&&String(pick(t,'publicar','publicado','Publicar','estatus_publicacion')||'').toLowerCase()!=='no').forEach(t=>{
+  const category=pick(t,'categoria','Categoría','categoria_tour')||'Otras experiencias';
+  if(!groups.has(category))groups.set(category,[]);
+  groups.get(category).push(t);
+ });
+ host.innerHTML=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([category,items])=>{
+  const photo=items.map(t=>pick(t,'foto_principal','imagen','Imagen','foto','url_foto')).find(Boolean);
+  const links=items.map(t=>{
+   const name=pick(t,'nombre','Nombre','nombre_comercial','Tour')||'Experiencia';
+   const destination=pick(t,'destino','Destino')||'Caribe Mexicano';
+   const msg='Hola, quiero información y cotizar el tour '+name+' en '+destination+'.';
+   return '<a href="'+WA+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+esc(name)+' ↗</a>';
+  }).join('');
+  return '<section class="category-block"><div>'+(photo?'<img class="category-thumb" src="'+esc(photo)+'" alt="" loading="lazy" decoding="async" width="40" height="80">':'<div class="category-placeholder" aria-hidden="true"></div>')+'</div><div class="category-content"><h3>'+esc(category)+'</h3><div class="tour-links">'+links+'</div></div></section>';
+ }).join('');
+}
 async function load(){
- try{const response=await fetch('/data/tours.json');if(!response.ok)throw new Error('catalog not available');const data=await response.json();tours=Array.isArray(data)?data:(Array.isArray(data.tours)?data.tours:[]);fill(dest,unique(tours.map(t=>pick(t,'destino','Destino'))),'Todos los destinos');fill(cat,unique(tours.map(t=>pick(t,'categoria','Categoría','categoria_tour'))),'Todas las categorías');render()}
+ try{const response=await fetch('/data/tours.json');if(!response.ok)throw new Error('catalog not available');const data=await response.json();tours=Array.isArray(data)?data:(Array.isArray(data.tours)?data.tours:[]);fill(dest,unique(tours.map(t=>pick(t,'destino','Destino'))),'Todos los destinos');fill(cat,unique(tours.map(t=>pick(t,'categoria','Categoría','categoria_tour'))),'Todas las categorías');render();renderCategoryCatalog()}
  catch(e){tours=[];count.textContent='Catálogo en preparación';render()}
 }
 [search,dest,cat].forEach(el=>el.addEventListener('input',()=>{visibleCount=PAGE_SIZE;render()}));\nmore.addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render()});load();
