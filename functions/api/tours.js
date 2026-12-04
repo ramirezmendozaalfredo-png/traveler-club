@@ -1,24 +1,19 @@
-export async function onRequest(context) {
-  const source = "https://docs.google.com/spreadsheets/d/1tKtLz_vIVBbpQ6NQ3qe2QTHiP9cXkx8dPUOhvk6UwJQ/export?format=csv";
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" }
+  });
+}
+
+export async function onRequestGet({ env }) {
+  if (!env.DB) return json({ error: "D1 no está enlazada al proyecto." }, 503);
   try {
-    const upstream = await fetch(source, { headers: { "Accept": "text/csv" }, cf: { cacheTtl: 60, cacheEverything: true } });
-    if (!upstream.ok) {
-      return new Response(JSON.stringify({ error: "Google Sheets respondió " + upstream.status }), {
-        status: 502, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
-      });
-    }
-    const csv = await upstream.text();
-    return new Response(csv, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/csv; charset=utf-8",
-        "Cache-Control": "public, max-age=60, s-maxage=60",
-        "Access-Control-Allow-Origin": "*"
-      }
-    });
+    const result = await env.DB.prepare("SELECT row_json FROM tours ORDER BY name COLLATE NOCASE, id").all();
+    const meta = await env.DB.prepare("SELECT synced_at, row_count FROM tours_sync WHERE id = 1").first();
+    const rows = (result.results || []).map(item => JSON.parse(item.row_json));
+    return json({ ok: true, rows, count: rows.length, synced_at: meta?.synced_at || null });
   } catch (error) {
-    return new Response(JSON.stringify({ error: "No fue posible consultar Google Sheets", detail: String(error) }), {
-      status: 502, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
-    });
+    console.error("Tours D1 read error:", error);
+    return json({ error: "No se pudo consultar el catálogo en D1.", detail: String(error?.message || error) }, 500);
   }
 }
