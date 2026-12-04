@@ -87,8 +87,8 @@ function render(){
  more.hidden=filtered.length<=visibleCount;
  renderCategoryCatalog();
 }
-function slug(value){return String(value).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g)}
-function driveImage(url){const u=String(url||'');const m=u.match(/drive\\.google\\.com\\/file\\/d\\/([^/]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900':(/^https?:\\/\\//i.test(u)&&!u.includes('drive.google.com/drive/folders')?u:'')}
+function slug(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g)}
+function driveImage(url){const u=String(url||'');const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900':(/^https?:\/\//i.test(u)&&!u.includes('drive.google.com/drive/folders')?u:'')}
 function renderCategoryCatalog(){
  const host=document.getElementById('categoryGroups'),nav=document.getElementById('categoryNav'),groups=new Map();
  tours.filter(isActive).forEach(t=>{const c=pick(t,'Categoría')||'Otras experiencias';if(!groups.has(c))groups.set(c,[]);groups.get(c).push(t)});
