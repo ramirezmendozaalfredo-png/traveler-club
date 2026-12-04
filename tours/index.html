@@ -97,19 +97,24 @@ function renderCategoryCatalog(){
  host.innerHTML=ordered.map(([category,items])=>{const photo=items.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean);const anchor='categoria-'+slug(category);const links=items.map(t=>{const name=pick(t,'Nombre comercial del tour'),destination=pick(t,'Destino / zona');const msg='Hola, quiero información y cotizar '+name+' en '+destination+'.';const href=name.toLowerCase()==='turtle cenotes'?'/tours/turtle-cenotes/':WA+encodeURIComponent(msg);return '<a href="'+href+'"'+(href.startsWith('https:')?' target="_blank" rel="noopener"':'')+'>'+esc(name)+' ↗</a>'}).join('');const quote='Hola, quiero cotizar experiencias de la categoría '+category+'.';return '<section class="category-block" id="'+anchor+'"><div>'+(photo?'<img class="category-thumb" src="'+esc(photo)+'" alt="'+esc(category)+'" loading="lazy">':'<div class="category-placeholder" aria-hidden="true"></div>')+'</div><div class="category-content"><div class="category-heading"><h3>'+esc(category)+'</h3><a class="btn btn-primary category-quote" href="'+WA+encodeURIComponent(quote)+'" target="_blank" rel="noopener">Cotizar</a></div><div class="tour-links">'+links+'</div></div></section>'}).join('');
 }
 async function loadTours(){
- const sources=[
-  SHEET_CSV,
-  'https://docs.google.com/spreadsheets/d/1tKtLz_vIVBbpQ6NQ3qe2QTHiP9cXkx8dPUOhvk6UwJQ/export?format=csv'
- ];
+ const sources=[SHEET_CSV,'https://docs.google.com/spreadsheets/d/1tKtLz_vIVBbpQ6NQ3qe2QTHiP9cXkx8dPUOhvk6UwJQ/export?format=csv'];
  let lastError=null;
  for(const url of sources){
   try{
    const response=await fetch(url,{cache:'no-store'});
    if(!response.ok) throw new Error('HTTP '+response.status);
    const body=await response.text();
-   if(/<!doctype html|<html[\\s>]/i.test(body)) throw new Error('La ruta devolvió HTML en lugar del CSV');
-   const rows=parseCSV(body);
-   if(!rows.length || !pick(rows[0],'ID interno','ID')) throw new Error('El archivo no contiene encabezados del catálogo');
+   if(/<!doctype html|<html[\s>]/i.test(body)) throw new Error('La ruta devolvió HTML en lugar del catálogo');
+   let rows=[];
+   try{
+    const data=JSON.parse(body);
+    if(Array.isArray(data.rows)) rows=data.rows;
+    else throw new Error(data.error||'Respuesta JSON sin filas');
+   }catch(parseError){
+    if(body.trim().startsWith('{')||body.trim().startsWith('[')) throw parseError;
+    rows=parseCSV(body);
+   }
+   if(!rows.length || !pick(rows[0],'ID interno','ID')) throw new Error('El catálogo no contiene encabezados o registros válidos');
    tours=rows;
    fill(dest,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'Todos los destinos');
    fill(cat,unique(tours.map(t=>pick(t,'Categoría','Categoria'))),'Todas las categorías');
@@ -122,31 +127,23 @@ async function loadTours(){
   if(!response.ok) throw new Error('No se pudo leer el catálogo de respaldo');
   const data=await response.json();
   tours=(data.tours||[]).map(t=>({
-   'ID interno':t.id,
-   'Activo (Sí/No)':t.activo,
-   'Categoría':t.categoria,
-   'Nombre comercial del tour':t.nombre,
-   'Destino / zona':t.destino,
-   'Proveedor':t.proveedor,
-   'Descripción corta para vendedores':t.descripcion_corta,
-   'Descripción completa':t.descripcion,
-   'Duración':t.duracion,
-   'Precio público adulto':t.precio_publico,
-   'Moneda':'MXN',
-   'Unidad de cobro':'por persona',
-   'Fotos (enlace)':t.foto_principal,
-   'Video (enlace)':t.video_url
+   'ID interno':t.id,'Activo (Sí/No)':t.activo,'Categoría':t.categoria,
+   'Nombre comercial del tour':t.nombre,'Destino / zona':t.destino,'Proveedor':t.proveedor,
+   'Descripción corta para vendedores':t.descripcion_corta,'Descripción completa':t.descripcion,
+   'Duración':t.duracion,'Precio público adulto':t.precio_publico,'Moneda':'MXN',
+   'Unidad de cobro':'por persona','Fotos (enlace)':t.foto_principal,'Video (enlace)':t.video_url
   }));
   fill(dest,unique(tours.map(t=>pick(t,'Destino / zona'))),'Todos los destinos');
   fill(cat,unique(tours.map(t=>pick(t,'Categoría'))),'Todas las categorías');
   render();
-  count.textContent=tours.length+' experiencias · catálogo de respaldo; la sincronización con Sheets está pendiente';
+  count.textContent=tours.length+' experiencias · catálogo de respaldo; sincronización pendiente';
  }catch(error){
   console.error('No fue posible cargar el catálogo',lastError||error);
   count.textContent='No pudimos cargar los tours. Intenta actualizar la página.';
   grid.innerHTML='<div class="empty" style="grid-column:1/-1"><strong>El catálogo no está disponible temporalmente.</strong>Escríbenos por WhatsApp y te compartimos las experiencias disponibles.</div>';
  }
 }
+
 search.addEventListener('input',()=>{visibleCount=PAGE_SIZE;render()});
 dest.addEventListener('change',()=>{visibleCount=PAGE_SIZE;render()});
 cat.addEventListener('change',()=>{visibleCount=PAGE_SIZE;render()});
