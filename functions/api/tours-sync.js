@@ -9,7 +9,8 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "D1 no está enlazada al proyecto." }, 503);
   const expected = env.TOURS_SYNC_SECRET;
   const supplied = request.headers.get("Authorization") || "";
-  if (!expected || supplied !== "Bearer " + expected) return json({ error: "No autorizado." }, 401);
+  if (!expected) return json({ error: "Falta configurar TOURS_SYNC_SECRET en este entorno de Cloudflare.", code: "TOURS_SYNC_SECRET_MISSING" }, 401);
+  if (supplied !== "Bearer " + expected) return json({ error: "El secreto enviado por Apps Script no coincide con el configurado en Cloudflare.", code: "TOURS_SYNC_SECRET_MISMATCH" }, 401);
 
   let body;
   try { body = await request.json(); } catch { return json({ error: "JSON inválido." }, 400); }
