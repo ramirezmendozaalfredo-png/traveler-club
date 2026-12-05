@@ -75,7 +75,15 @@ function fill(select,values,label){select.innerHTML='<option value="">'+label+'<
 function isActive(t){const v=pick(t,'Activo (Sí/No)','Activo');return !v||/^s[ií]|yes|true|1$/i.test(v)}
 function render(){renderCategoryCatalog()}
 function slug(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g)}
-function driveImage(url){const u=String(url||'');const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900':(/^https?:\/\//i.test(u)&&!u.includes('drive.google.com/drive/folders')?u:'')}
+function driveImage(url){
+ const u=String(url||'').trim();
+ if(!u||u.includes('drive.google.com/drive/folders'))return '';
+ const file=u.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
+ const idParam=u.match(/[?&]id=([^&#]+)/);
+ const id=file?.[1]||((u.includes('drive.google.com')&&idParam)?idParam[1]:'');
+ if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w900';
+ return /^https?:\/\//i.test(u)?u:'';
+}
 function renderCategoryCatalog(){
  const host=document.getElementById('categoryGroups'),nav=document.getElementById('categoryNav'),groups=new Map();
  const q=search.value.trim().toLocaleLowerCase('es'),destination=dest.value,categoryFilter=cat.value;
@@ -93,7 +101,7 @@ function renderCategoryCatalog(){
  nav.innerHTML=ordered.map(([name,items])=>{
   const photo=items.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean)||tours.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean)||'';
   const anchor='categoria-'+slug(name);
-  return '<a class="category-tile" href="#'+anchor+'">'+(photo?'<img src="'+esc(photo)+'" alt="Imagen de '+esc(name)+'" loading="lazy">':'<div class="category-placeholder" role="img" aria-label="Imagen representativa de '+esc(name)+'"></div>')+'<span class="category-tile-title">'+esc(name)+'</span></a>';
+  return '<a class="category-tile" href="#'+anchor+'">'+(photo?'<img src="'+esc(photo)+'" alt="Imagen de '+esc(name)+'" loading="eager" decoding="async">':'<div class="category-placeholder" role="img" aria-label="Imagen representativa de '+esc(name)+'"></div>')+'<span class="category-tile-title">'+esc(name)+'</span></a>';
  }).join('');
  const shown=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es'));
  host.innerHTML=shown.map(([name,items])=>{
@@ -108,7 +116,7 @@ function renderCategoryCatalog(){
   }).join('');
   const quote='Hola, quiero cotizar experiencias de la categoría '+name+'.';
   const recommend='Hola, ¿me pueden recomendar las mejores experiencias de la categoría '+name+' según mis gustos y presupuesto?';
-  return '<section class="category-block" id="'+anchor+'"><div>'+(photo?'<img class="category-thumb" src="'+esc(photo)+'" alt="Imagen de '+esc(name)+'" loading="lazy">':'<div class="category-placeholder" role="img" aria-label="Imagen representativa de '+esc(name)+'"></div>')+'</div><div class="category-content"><div class="category-heading"><h3>'+esc(name)+' ('+items.length+')</h3><div class="category-actions"><a class="btn btn-quiet category-quote" href="'+WA+encodeURIComponent(quote)+'" target="_blank" rel="noopener">Cotizar</a><a class="btn btn-recommend category-quote" href="'+WA+encodeURIComponent(recommend)+'" target="_blank" rel="noopener">Recomendar</a></div></div><div class="tour-links">'+links+'</div></div></section>';
+  return '<section class="category-block" id="'+anchor+'"><div>'+(photo?'<img class="category-thumb" src="'+esc(photo)+'" alt="Imagen de '+esc(name)+'" loading="eager" decoding="async">':'<div class="category-placeholder" role="img" aria-label="Imagen representativa de '+esc(name)+'"></div>')+'</div><div class="category-content"><div class="category-heading"><h3>'+esc(name)+' ('+items.length+')</h3><div class="category-actions"><a class="btn btn-quiet category-quote" href="'+WA+encodeURIComponent(quote)+'" target="_blank" rel="noopener">Cotizar</a><a class="btn btn-recommend category-quote" href="'+WA+encodeURIComponent(recommend)+'" target="_blank" rel="noopener">Recomendar</a></div></div><div class="tour-links">'+links+'</div></div></section>';
  }).join('')||'<div class="empty"><strong>No encontramos tours con esos filtros.</strong>Prueba otra búsqueda o selecciona otra categoría.</div>';
 }
 async function loadTours(){
