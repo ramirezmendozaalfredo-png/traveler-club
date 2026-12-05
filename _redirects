@@ -1,0 +1,3 @@
+# Cloudflare Pages: serve the tours catalog at both URL forms
+/tours /tours/index.html 200
+/tours/ /tours/index.html 200
