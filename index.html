@@ -627,18 +627,29 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
 }
 @media(min-width:651px){.menu-toggle{display:none}.more-nav{display:flex!important}}
 
+    
+/* En celular, acceso directo a Tours y el resto dentro del menú hamburguesa */
+.tours-nav-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 17px!important;border-radius:24px!important;background:#1e3a5f;color:#fff!important;font-size:13px!important;font-weight:800!important;box-shadow:0 4px 12px rgba(30,58,95,.16);text-decoration:none;white-space:nowrap}
+.tours-nav-button:hover,.tours-nav-button:focus{background:#f28b30!important;color:#fff!important}
+@media(max-width:650px){
+ .site-header .main-nav{order:1;display:flex;flex:0 0 auto;width:auto;margin-left:auto;justify-content:flex-end;padding:0}
+ .site-header .main-nav a.tours-nav-button{display:inline-flex;padding:10px 15px!important;font-size:12px!important}
+ .site-header .menu-toggle{order:2;margin-left:0}
+ .site-header .more-nav{order:3}
+}
+
     </style>
 </head>
 <body>
 
     <header id="top" class="site-header">
   <div class="brand-container"><a href="#inicio" aria-label="Traveler Club Solutions, inicio"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions" class="brand-logo"></a></div>
-  <nav class="main-nav" aria-label="Navegación principal">
-    <a href="#inicio">Inicio</a><a href="/tours/">Tours</a><a class="mobile-quote-link" href="/cotizar/">Cotizar</a>
+  <nav class="main-nav" aria-label="Acceso directo">
+    <a class="tours-nav-button" href="/tours/">✦ Explorar tours</a>
   </nav>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="moreNav" aria-label="Abrir menú">☰ <span>Menú</span></button>
   <nav class="more-nav" id="moreNav" aria-label="Más opciones">
-    <a href="#servicios">Servicios</a><a href="/riviera-maya/">Riviera Maya</a><a href="/viajes-internacionales/">Internacionales</a><a href="#sobre-mi">Sobre mí</a><a href="#experiencias">Opiniones</a><a href="#registro-turistico">Registro RNT</a><a href="#preguntas">FAQ</a><a href="#contacto">Contacto</a>
+    <a href="#inicio">Inicio</a><a href="/cotizar/">Cotizar</a><a href="#servicios">Servicios</a><a href="/riviera-maya/">Riviera Maya</a><a href="/viajes-internacionales/">Internacionales</a><a href="#sobre-mi">Sobre mí</a><a href="#experiencias">Opiniones</a><a href="#registro-turistico">Registro RNT</a><a href="#preguntas">FAQ</a><a href="#contacto">Contacto</a>
     <label class="language-control"><span class="sr-only">Idioma</span><select id="languageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="en">EN · English</option><option value="fr">FR · Français</option></select></label>
   </nav>
 </header>
