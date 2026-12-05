@@ -91,15 +91,15 @@ function renderCategoryCatalog(){
  const destinations=selected(destinationOptions),categories=selected(categoryOptions);
  tours.filter(isActive).forEach(t=>{
   const category=categoryOf(t);
-  if(categoryFilter&&category!==categoryFilter)return;
-  if(destination&&pick(t,'Destino / zona','Destino')!==destination)return;
-  if(q&&![pick(t,'Nombre comercial del tour'),pick(t,'Destino / zona'),category,pick(t,'Descripción corta para vendedores')].join(' ').toLocaleLowerCase('es').includes(q))return;
+  if(categories.length&&!categories.includes(category))return;
+  if(destinations.length&&!destinations.includes(pick(t,'Destino / zona','Destino')))return;
+
   if(!groups.has(category))groups.set(category,[]);
   groups.get(category).push(t);
  });
- const allGroups=new Map();
- tours.filter(isActive).forEach(t=>{const c=categoryOf(t);if(!allGroups.has(c))allGroups.set(c,[]);allGroups.get(c).push(t)});
- const ordered=[...allGroups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es'));
+
+
+ const ordered=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es'));
  nav.innerHTML=ordered.map(([name,items])=>{
   const photo=items.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean)||tours.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean)||'';
   const anchor='categoria-'+slug(name);
@@ -141,9 +141,9 @@ async function loadTours(){
    }
    if(!rows.length || !pick(rows[0],'ID interno','ID')) throw new Error('El catálogo no contiene encabezados o registros válidos');
    tours=rows;
-   fill(dest,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'Todos los destinos');
-   fill(cat,unique(tours.map(t=>categoryOf(t))),'Todas las categorías');
-   render();
+   fillChecks(destinationOptions,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'destination');
+   fillChecks(categoryOptions,unique(tours.map(t=>categoryOf(t))),'category');
+    updateFilterLabels();render();
    return;
   }catch(error){lastError=error;}
  }
@@ -158,18 +158,21 @@ async function loadTours(){
    'Duración':t.duracion,'Precio público adulto':t.precio_publico,'Moneda':'MXN',
    'Unidad de cobro':'por persona','Fotos (enlace)':t.foto_principal,'Video (enlace)':t.video_url
   }));
-  fill(dest,unique(tours.map(t=>pick(t,'Destino / zona'))),'Todos los destinos');
-  fill(cat,unique(tours.map(t=>categoryOf(t))),'Todas las categorías');
-  render();
+  fillChecks(destinationOptions,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'destination');
+  fillChecks(categoryOptions,unique(tours.map(t=>categoryOf(t))),'category');
+    updateFilterLabels();render();
  }catch(error){
   console.error('No fue posible cargar el catálogo',lastError||error);
   document.getElementById('categoryGroups').innerHTML='<div class="empty"><strong>El catálogo no está disponible temporalmente.</strong>Escríbenos por WhatsApp y te compartimos las experiencias disponibles.</div>';
  }
 }
 
-search.addEventListener('input',render);
-dest.addEventListener('change',render);
-cat.addEventListener('change',render);
+
+
+
+destinationOptions.addEventListener('change',updateFilterLabels);
+categoryOptions.addEventListener('change',updateFilterLabels);
+document.getElementById('filterSearch').addEventListener('click',()=>{document.querySelectorAll('.multi-filter').forEach(el=>el.open=false);render();});
 loadTours();
 </script>
 </body>
