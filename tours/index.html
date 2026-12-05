@@ -54,7 +54,7 @@ const grid=document.getElementById('tourGrid'),search=document.getElementById('s
 const PAGE_SIZE=12;let visibleCount=PAGE_SIZE,tours=[];
 document.getElementById('year').textContent=new Date().getFullYear();
 const pick=(o,...keys)=>{for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&String(o[k]).trim()!=='')return String(o[k]).trim()}return ''};
-function categoryOf(t){return pick(t,'Categoría','Categoria','categoría','categoria')||'Otras experiencias'}
+function categoryOf(t){return pick(t,'categoria','Categoría','Categoria','categoría')||'Otras experiencias'}
 const unique=a=>[...new Set(a.map(x=>String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function parseCSV(text){
