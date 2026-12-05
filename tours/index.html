@@ -54,6 +54,7 @@ const grid=document.getElementById('tourGrid'),search=document.getElementById('s
 const PAGE_SIZE=12;let visibleCount=PAGE_SIZE,tours=[];
 document.getElementById('year').textContent=new Date().getFullYear();
 const pick=(o,...keys)=>{for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&String(o[k]).trim()!=='')return String(o[k]).trim()}return ''};
+function categoryOf(t){return pick(t,'Categoría','Categoria','categoría','categoria')||'Otras experiencias'}
 const unique=a=>[...new Set(a.map(x=>String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function parseCSV(text){
@@ -74,10 +75,10 @@ function fill(select,values,label){select.innerHTML='<option value="">'+label+'<
 function isActive(t){const v=pick(t,'Activo (Sí/No)','Activo');return !v||/^s[ií]|yes|true|1$/i.test(v)}
 function render(){
  const q=search.value.toLocaleLowerCase('es'),d=dest.value,c=cat.value;
- const filtered=tours.filter(t=>isActive(t)&&[pick(t,'Nombre comercial del tour'),pick(t,'Destino / zona'),pick(t,'Categoría'),pick(t,'Descripción corta para vendedores')].join(' ').toLocaleLowerCase('es').includes(q)&&(!d||pick(t,'Destino / zona')===d)&&(!c||pick(t,'Categoría')===c));
+ const filtered=tours.filter(t=>isActive(t)&&[pick(t,'Nombre comercial del tour'),pick(t,'Destino / zona'),categoryOf(t),pick(t,'Descripción corta para vendedores')].join(' ').toLocaleLowerCase('es').includes(q)&&(!d||pick(t,'Destino / zona')===d)&&(!c||categoryOf(t)===c));
  const active=Boolean(q||d||c);count.textContent=active?(filtered.length+' '+(filtered.length===1?'experiencia encontrada':'experiencias encontradas')):(tours.filter(isActive).length+' experiencias en nuestro catálogo');grid.hidden=!active;
  grid.innerHTML=filtered.slice(0,visibleCount).map(t=>{
-  const name=pick(t,'Nombre comercial del tour')||'Experiencia',destination=pick(t,'Destino / zona')||'Caribe Mexicano',category=pick(t,'Categoría')||'Tour';
+  const name=pick(t,'Nombre comercial del tour')||'Experiencia',destination=pick(t,'Destino / zona')||'Caribe Mexicano',category=categoryOf(t)||'Tour';
   const desc=pick(t,'Descripción corta para vendedores','Descripción completa')||'Solicita información sobre esta experiencia.';
   const photo=driveImage(pick(t,'Fotos (enlace)')),video=pick(t,'Video (enlace)'),duration=pick(t,'Duración');
   const price=pick(t,'Precio público adulto'),currency=pick(t,'Moneda')||'MXN',unit=pick(t,'Unidad de cobro')||'por persona';
@@ -91,7 +92,7 @@ function slug(value){return String(value).normalize('NFD').replace(/[\u0300-\u03
 function driveImage(url){const u=String(url||'');const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900':(/^https?:\/\//i.test(u)&&!u.includes('drive.google.com/drive/folders')?u:'')}
 function renderCategoryCatalog(){
  const host=document.getElementById('categoryGroups'),nav=document.getElementById('categoryNav'),groups=new Map();
- tours.filter(isActive).forEach(t=>{const c=pick(t,'Categoría')||'Otras experiencias';if(!groups.has(c))groups.set(c,[]);groups.get(c).push(t)});
+ tours.filter(isActive).forEach(t=>{const c=categoryOf(t)||'Otras experiencias';if(!groups.has(c))groups.set(c,[]);groups.get(c).push(t)});
  const ordered=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es'));
  nav.innerHTML=ordered.map(([category,items])=>{const photo=items.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean);const anchor='categoria-'+slug(category);const msg='Hola, quiero cotizar experiencias de la categoría '+category+'.';return '<article class="category-tile"><a href="#'+anchor+'" style="text-decoration:none">'+(photo?'<img src="'+esc(photo)+'" alt="'+esc(category)+'" loading="lazy">':'<div class="category-placeholder" aria-hidden="true"></div>')+'<div class="category-tile-title">'+esc(category)+'</div></a><div class="category-tile-actions"><a class="btn btn-primary" href="'+WA+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Cotizar</a></div></article>'}).join('');
  host.innerHTML=ordered.map(([category,items])=>{const photo=items.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean);const anchor='categoria-'+slug(category);const links=items.map(t=>{const name=pick(t,'Nombre comercial del tour'),destination=pick(t,'Destino / zona');const msg='Hola, quiero información y cotizar '+name+' en '+destination+'.';const href=name.toLowerCase()==='turtle cenotes'?'/tours/turtle-cenotes/':WA+encodeURIComponent(msg);return '<a href="'+href+'"'+(href.startsWith('https:')?' target="_blank" rel="noopener"':'')+'>'+esc(name)+' ↗</a>'}).join('');const quote='Hola, quiero cotizar experiencias de la categoría '+category+'.';return '<section class="category-block" id="'+anchor+'"><div>'+(photo?'<img class="category-thumb" src="'+esc(photo)+'" alt="'+esc(category)+'" loading="lazy">':'<div class="category-placeholder" aria-hidden="true"></div>')+'</div><div class="category-content"><div class="category-heading"><h3>'+esc(category)+'</h3><a class="btn btn-primary category-quote" href="'+WA+encodeURIComponent(quote)+'" target="_blank" rel="noopener">Cotizar</a></div><div class="tour-links">'+links+'</div></div></section>'}).join('');
@@ -117,7 +118,7 @@ async function loadTours(){
    if(!rows.length || !pick(rows[0],'ID interno','ID')) throw new Error('El catálogo no contiene encabezados o registros válidos');
    tours=rows;
    fill(dest,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'Todos los destinos');
-   fill(cat,unique(tours.map(t=>pick(t,'Categoría','Categoria'))),'Todas las categorías');
+   fill(cat,unique(tours.map(t=>categoryOf(t))),'Todas las categorías');
    render();
    return;
   }catch(error){lastError=error;}
@@ -134,7 +135,7 @@ async function loadTours(){
    'Unidad de cobro':'por persona','Fotos (enlace)':t.foto_principal,'Video (enlace)':t.video_url
   }));
   fill(dest,unique(tours.map(t=>pick(t,'Destino / zona'))),'Todos los destinos');
-  fill(cat,unique(tours.map(t=>pick(t,'Categoría'))),'Todas las categorías');
+  fill(cat,unique(tours.map(t=>categoryOf(t))),'Todas las categorías');
   render();
   count.textContent=tours.length+' experiencias · catálogo de respaldo; sincronización pendiente';
  }catch(error){
