@@ -91,7 +91,7 @@ function renderCategoryCatalog(){
  tours.filter(isActive).forEach(t=>{const c=categoryOf(t);if(!allGroups.has(c))allGroups.set(c,[]);allGroups.get(c).push(t)});
  const ordered=[...allGroups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es'));
  nav.innerHTML=ordered.map(([name,items])=>{
-  const photo=items.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean)||'';
+  const photo=items.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean)||tours.map(t=>driveImage(pick(t,'Fotos (enlace)'))).find(Boolean)||'';
   const anchor='categoria-'+slug(name);
   return '<a class="category-tile" href="#'+anchor+'">'+(photo?'<img src="'+esc(photo)+'" alt="Imagen de '+esc(name)+'" loading="lazy">':'<div class="category-placeholder" role="img" aria-label="Imagen representativa de '+esc(name)+'"></div>')+'<span class="category-tile-title">'+esc(name)+'</span></a>';
  }).join('');
