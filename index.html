@@ -604,6 +604,29 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
         .home-tours-button:hover{background:#db7621;transform:translateY(-1px)}
         @media(max-width:650px){.home-tours-cta{flex-direction:column;text-align:center;padding:28px 7%}.home-tours-button{width:100%;justify-content:center}}
 
+    
+/* Navegación móvil compacta: tres accesos principales y menú secundario */
+.menu-toggle{display:none;border:1px solid #dce5ed;border-radius:10px;background:#fff;color:#1e3a5f;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.more-nav{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.more-nav a{color:#294663;text-decoration:none;font-size:12px;font-weight:700;padding:9px 10px;border-radius:18px}
+.more-nav a:hover,.more-nav a:focus{background:#edf3f8;color:#e17d25}
+.hero-scarcity{margin:-17px 0 18px!important;color:#f7f9fc!important;font-size:12px!important;font-weight:600;letter-spacing:.2px}
+@media(max-width:650px){
+ .site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky}
+ .site-header .brand-container{order:0}
+ .site-header .brand-logo{height:42px}
+ .site-header .main-nav{order:1;display:flex;flex:1 1 auto;width:auto;justify-content:flex-end;gap:4px;overflow:visible;padding:0}
+ .site-header .main-nav a{font-size:12px;padding:9px 10px}
+ .site-header .mobile-quote-link{display:inline-flex}
+ .menu-toggle{display:inline-flex;align-items:center;gap:5px;order:2;white-space:nowrap}
+ .more-nav{display:none;order:3;flex:0 0 100%;width:100%;padding:10px 4px 6px;border-top:1px solid #edf0f3;justify-content:flex-start;align-items:stretch}
+ .site-header.menu-open .more-nav{display:flex}
+ .more-nav a{flex:1 1 42%;padding:10px 9px;background:#f6f8fa;border-radius:8px}
+ .more-nav .language-control{display:block;flex:1 1 100%;margin:6px 0 0}
+ .more-nav .language-control select{width:100%}
+}
+@media(min-width:651px){.menu-toggle{display:none}.more-nav{display:flex!important}}
+
     </style>
 </head>
 <body>
@@ -611,9 +634,13 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
     <header id="top" class="site-header">
   <div class="brand-container"><a href="#inicio" aria-label="Traveler Club Solutions, inicio"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions" class="brand-logo"></a></div>
   <nav class="main-nav" aria-label="Navegación principal">
-    <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="/tours/">Tours</a><a href="/riviera-maya/">Riviera Maya</a><a href="/viajes-internacionales/">Internacionales</a><a href="#sobre-mi">Sobre mí</a><a href="#experiencias">Opiniones</a><a href="#registro-turistico">Registro RNT</a><a href="#preguntas">FAQ</a><a href="#contacto">Contacto</a>
+    <a href="#inicio">Inicio</a><a href="/tours/">Tours</a><a class="mobile-quote-link" href="/cotizar/">Cotizar</a>
   </nav>
-  <label class="language-control"><span class="sr-only">Idioma</span><select id="languageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="en">EN · English</option><option value="fr">FR · Français</option></select></label>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="moreNav" aria-label="Abrir menú">☰ <span>Menú</span></button>
+  <nav class="more-nav" id="moreNav" aria-label="Más opciones">
+    <a href="#servicios">Servicios</a><a href="/riviera-maya/">Riviera Maya</a><a href="/viajes-internacionales/">Internacionales</a><a href="#sobre-mi">Sobre mí</a><a href="#experiencias">Opiniones</a><a href="#registro-turistico">Registro RNT</a><a href="#preguntas">FAQ</a><a href="#contacto">Contacto</a>
+    <label class="language-control"><span class="sr-only">Idioma</span><select id="languageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="en">EN · English</option><option value="fr">FR · Français</option></select></label>
+  </nav>
 </header>
 
     <section class="hero" id="inicio">
@@ -623,11 +650,12 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
             <div class="hero-actions">
                 <a href="https://wa.me/529987216507?text=Hola%20Alfredo%2C%20quiero%20cotizar%20Canc%C3%BAn%20Todo%20Incluido%20desde%20%248%2C500%20MXN%20por%20persona." class="hero-whatsapp" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
             </div>
+            <p class="hero-scarcity">Solo 5 lugares por fecha con este precio</p>
             <p class="hero-deposit">Aparta con $500 y paga poco a poco</p>
             <div class="hero-benefits" aria-label="Ventajas de reservar con Traveler Club Solutions">
-                <article class="hero-benefit"><span class="benefit-icon">✓</span><h2>Sin vueltas</h2></article>
+                <article class="hero-benefit"><span class="benefit-icon">✓</span><h2>Todo incluido, sin cargos escondidos</h2></article>
                 <article class="hero-benefit"><span class="benefit-icon">👤</span><h2>Te atiendo yo</h2><p>Alfredo, no un robot</p></article>
-                <article class="hero-benefit"><span class="benefit-icon">🔒</span><h2>Apartas con poco</h2></article>
+                <article class="hero-benefit"><span class="benefit-icon">🔒</span><h2>Pagos a meses, sin tarjeta</h2></article>
             </div>
             <p class="hero-rating" aria-label="Calificación 4.9 de 5 estrellas. Más de 200 familias viajaron con nosotros.">⭐ 4.9 - Más de 200 familias viajaron con nosotros</p>
         </div>
@@ -971,18 +999,18 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
     'Cotiza Cancún Todo Incluido desde $8,500 MXN':'Get an All-Inclusive Cancún quote from MXN $8,500',
     '4 días / 3 noches para 2 personas. Hotel, vuelos y traslados. Te cotizo por WhatsApp en 5 minutos.':'4 days / 3 nights for 2 people. Hotel, flights and transfers. Get a WhatsApp quote in 5 minutes.',
     '💬 Cotizar por WhatsApp':'💬 Get a WhatsApp Quote','Ver paquetes':'View packages',
-    'Sin vueltas':'Straightforward','Precio final, sin letras chiquitas.':'Final price, no fine print.',
+    'Todo incluido, sin cargos escondidos':'All-inclusive, no hidden fees','Solo 5 lugares por fecha con este precio':'Only 5 spots per date at this price',
     'Te atiendo yo':'I will help you personally','Alfredo, no un robot.':'Alfredo, not a robot.',
-    'Apartas con poco':'Reserve with a small deposit','Aparta tu viaje y paga poco a poco.':'Reserve your trip and pay over time.'
+    'Pagos a meses, sin tarjeta':'Monthly payments, no credit card'
   });
   Object.assign(translations.fr,{
     'ESCÁPATE AL CARIBE MEXICANO':'ÉVADEZ-VOUS DANS LES CARAÏBES MEXICAINES',
     'Cotiza Cancún Todo Incluido desde $8,500 MXN':'Demandez un devis tout compris à Cancún dès 8 500 MXN',
     '4 días / 3 noches para 2 personas. Hotel, vuelos y traslados. Te cotizo por WhatsApp en 5 minutos.':'4 jours / 3 nuits pour 2 personnes. Hôtel, vols et transferts. Devis WhatsApp en 5 minutes.',
     '💬 Cotizar por WhatsApp':'💬 Devis sur WhatsApp','Ver paquetes':'Voir les forfaits',
-    'Sin vueltas':'En toute transparence','Precio final, sin letras chiquitas.':'Prix final, sans frais cachés.',
+    'Todo incluido, sin cargos escondidos':'Tout compris, sans frais cachés','Solo 5 lugares por fecha con este precio':'Seulement 5 places par date à ce prix'
     'Te atiendo yo':'Un contact direct','Alfredo, no un robot.':'Alfredo, pas un robot.',
-    'Apartas con poco':'Réservez avec un petit acompte','Aparta tu viaje y paga poco a poco.':'Réservez votre voyage et payez progressivement.'
+    'Pagos a meses, sin tarjeta':'Paiement mensuel, sans carte bancaire'
   });
 
   Object.assign(translations.en,{
@@ -1076,6 +1104,27 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
     language.setAttribute('aria-label','Language: '+labels[lang]);
   }
   language.addEventListener('change',()=>setLanguage(language.value));
+})();
+</script>
+
+
+<script>
+(function(){
+ const header=document.querySelector('.site-header');
+ const toggle=document.querySelector('.menu-toggle');
+ if(!header||!toggle)return;
+ toggle.addEventListener('click',()=>{
+   const open=header.classList.toggle('menu-open');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+   toggle.innerHTML=open?'✕ <span>Cerrar</span>':'☰ <span>Menú</span>';
+ });
+ header.querySelectorAll('.more-nav a').forEach(link=>link.addEventListener('click',()=>{
+   header.classList.remove('menu-open');
+   toggle.setAttribute('aria-expanded','false');
+   toggle.setAttribute('aria-label','Abrir menú');
+   toggle.innerHTML='☰ <span>Menú</span>';
+ }));
 })();
 </script>
 
