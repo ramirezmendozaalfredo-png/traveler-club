@@ -88,7 +88,7 @@ function driveImage(url){
  if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w900';
  return /^https?:\/\//i.test(u)?u:'';
 }
-function landingUrl(name){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(key.includes('turtle cenotes'))return '/tours/turtle-cenotes/';const hasCenote=/\bcenotes?\b/.test(key),hasTurtles=/\bturtles?\b|\btortugas?\b/.test(key),hasBeach=/\bbeach\b|\bclub de playa\b/.test(key);if(hasCenote&&hasTurtles&&hasBeach)return '/tours/cenote-turtles-beach-club/';return '';}
+function landingUrl(name){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(key.includes('turtle cenotes'))return '/tours/turtle-cenotes/';const hasCenote=key.includes('cenote'),hasTurtles=key.includes('turtle')||key.includes('tortuga'),hasBeach=key.includes('beach')||key.includes('club de playa');if(hasCenote&&hasTurtles&&hasBeach)return '/tours/cenote-turtles-beach-club/';return '';}
 function renderCategoryCatalog(){
  const host=document.getElementById('categoryGroups'),nav=document.getElementById('categoryNav'),groups=new Map();
  tours.filter(isActive).forEach(t=>{const category=categoryOf(t);if(!groups.has(category))groups.set(category,[]);groups.get(category).push(t)});
