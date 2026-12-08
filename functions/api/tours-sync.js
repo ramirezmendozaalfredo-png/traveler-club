@@ -24,7 +24,8 @@ export async function onRequestPost({ request, env }) {
   const categoryHeader = headers.find(h => /^categor[ií]a$/i.test(h));
   const nameHeader = headers.find(h => /^nombre comercial del tour$/i.test(h)) || headers.find(h => /^nombre comercial/i.test(h));
   const destinationHeader = headers.find(h => /^destino \/ zona$/i.test(h));
-  const activeHeader = headers.find(h => /^activo/i.test(h));
+  const statusHeader = headers.find(h => /^estatus$/i.test(h));
+  if (!statusHeader) return json({ error: "No se encontró la columna Estatus. Verifica que el encabezado de la columna B sea exactamente Estatus. No se modificó D1." }, 400);
   const seen = new Set();
   const normalized = [];
 
@@ -35,8 +36,12 @@ export async function onRequestPost({ request, env }) {
     if (!id) return json({ error: "Hay una fila sin ID interno. No se modificó D1." }, 400);
     if (seen.has(id)) return json({ error: "ID interno duplicado: " + id + ". No se modificó D1." }, 400);
     seen.add(id);
-    const activeValue = activeHeader ? row[activeHeader] : "Sí";
-    const active = /^(s[ií]|si|yes|true|1|activo)$/i.test(activeValue);
+    const statusValue = String(row[statusHeader] || "").trim().toLowerCase();
+    const allowedStatuses = ["publicar", "incompleto", "pendiente", "descontinuado"];
+    if (!allowedStatuses.includes(statusValue)) {
+      return json({ error: "Estatus no válido para el tour " + id + ": \"" + (row[statusHeader] || "(vacío)") + "\". Usa publicar, incompleto, pendiente o descontinuado. No se modificó D1." }, 400);
+    }
+    const active = statusValue === "publicar";
     normalized.push({
       id,
       row_json: JSON.stringify(row),
