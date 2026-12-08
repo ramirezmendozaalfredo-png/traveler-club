@@ -152,10 +152,16 @@ export async function onRequestGet({ env, params }) {
   if (!requested) return new Response("Página no encontrada.", { status: 404 });
   try {
     const result = await env.DB.prepare("SELECT id, row_json FROM tours WHERE active = 1").all();
-    const match = (result.results || []).map(item => {
+    const entries = (result.results || []).map(item => {
       const row = JSON.parse(item.row_json || "{}");
-      return { row, id: clean(item.id), key: pageSlug(row, item.id) };
-    }).find(item => item.key === requested);
+      const id = clean(item.id);
+      const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || id;
+      return { row, id, key: pageSlug(row, id), nameKey: slug(name) };
+    });
+    // Acepta tanto la URL oficial con ID como la URL corta que ya se compartió para el piloto.
+    const exactMatch = entries.find(item => item.key === requested);
+    const aliasMatches = entries.filter(item => item.nameKey === requested);
+    const match = exactMatch || (aliasMatches.length === 1 ? aliasMatches[0] : null);
     if (!match) return new Response("Experiencia no encontrada.", { status: 404 });
     return new Response(render(match.row, match.id), {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=900", "X-Robots-Tag": "index, follow" }
