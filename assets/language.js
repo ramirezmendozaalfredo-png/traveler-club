@@ -564,6 +564,19 @@ de:{
 }
 };
 for(const [lang,dict] of Object.entries(AKUMAL_FULL)){TOUR_PAGE[lang]=Object.assign(TOUR_PAGE[lang]||{},dict);}
+
+const AKUMAL_SERVICE_NOTICE={
+en:"Services not listed as included must be confirmed before booking.",
+fr:"Les services non mentionnés comme inclus doivent être confirmés avant la réservation.",
+pt:"Os serviços não mencionados como incluídos devem ser confirmados antes da reserva.",
+ru:"Услуги, не указанные как включённые, необходимо уточнить до бронирования.",
+pl:"Usługi niewymienione jako wliczone należy potwierdzić przed rezerwacją.",
+ko:"포함 항목으로 명시되지 않은 서비스는 예약 전에 확인해야 합니다.",
+de:"Leistungen, die nicht ausdrücklich als inklusive aufgeführt sind, müssen vor der Buchung bestätigt werden."
+};
+for(const [lang,notice] of Object.entries(AKUMAL_SERVICE_NOTICE)){
+ TOUR_PAGE[lang]=Object.assign(TOUR_PAGE[lang]||{},{"Los servicios no mencionados como incluidos deben confirmarse antes de reservar.":notice});
+}
 /* Las descripciones usadas en distintos bloques también se traducen aunque el título cambie de idioma. */
 for(const [lang,dict] of Object.entries(AKUMAL_FULL)){
  const extras={
