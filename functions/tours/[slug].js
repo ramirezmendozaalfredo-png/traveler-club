@@ -53,13 +53,15 @@ function render(row, id) {
     imageUrl(pick(row, "Foto terciaria", "Imagen 3", "Foto 3")) || imageUrl(photosRaw[2])
   ].filter(Boolean);
 
-  const includes = items(pick(row, "Incluye", "Qué incluye", "Que incluye", "Servicios incluidos"));
+  let includes = items(pick(row, "Incluye", "Qué incluye", "Que incluye", "Servicios incluidos"));
   const excludes = items(pick(row, "No incluye", "No incluido", "No incluído"));
   const itinerary = items(pick(row, "Itinerario", "Paradas", "Actividades"));
   const requirements = items(pick(row, "Requisitos", "Restricciones", "Recomendaciones"));
   const video = pick(row, "Video (enlace)", "Video", "URL video");
   const provider = pick(row, "Proveedor");
   const isPilot = clean(id).toUpperCase() === "CA-016" || slug(name).includes("cenote-turtles-beach-club");
+  // En el piloto, los importes se muestran en un único bloque de precio validado; evita duplicados o cifras antiguas provenientes de la columna Incluye del Sheet.
+  if (isPilot) includes = includes.filter(item => !/(US\\$|MXN|precio|cuota|\\$\\s*\\d)/i.test(item));
   // Fotografías aprobadas del piloto: se usan cuando la ficha proviene de D1.
   if (isPilot) {
     photos.splice(0, photos.length,
