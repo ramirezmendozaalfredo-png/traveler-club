@@ -600,13 +600,13 @@ function init(){
  if(!s){
   const lab=document.createElement("label");lab.className="tc-language-control";
   lab.innerHTML='<span>Idioma</span><select id="tcLanguageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="pt">BR · Português</option><option value="en">EN · English</option><option value="fr">FR · Français</option><option value="ru">RU · Русский</option><option value="pl">PL · Polski</option><option value="ko">KR · 한국어</option><option value="de">DE · Deutsch</option></select>';
-  h.appendChild(lab);s=lab.querySelector("select");
+  document.body.appendChild(lab);s=lab.querySelector("select");
  }else{
   const lab=s.closest("label");
-  if(lab&&lab.parentElement!==h)h.appendChild(lab);
+  if(lab&&lab.parentElement!==document.body)document.body.appendChild(lab);
  }
  if(!s.dataset.tcBound){s.addEventListener("change",()=>{setLanguage(s.value);apply();});s.dataset.tcBound="1";}
- s.value=get();setLanguage(s.value);apply();
+ lab.style.cssText="position:fixed!important;top:12px!important;right:12px!important;z-index:100000!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;width:auto!important;margin:0!important;padding:7px 10px!important;background:#fff!important;border:1px solid #dce4ec!important;border-radius:24px!important;box-shadow:0 3px 14px #17334d25!important;color:#173b5e!important";s.style.cssText="display:inline-block!important;visibility:visible!important;opacity:1!important;width:auto!important;min-height:34px!important;border:1px solid #dce4ec!important;border-radius:18px!important;background:#fff!important;color:#1e3a5f!important;padding:6px 10px!important;font-size:12px!important;font-weight:800!important";s.value=get();setLanguage(s.value);apply();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 new MutationObserver(()=>apply()).observe(document.documentElement,{childList:true,subtree:true});
