@@ -54,7 +54,6 @@ const SHEET_CSV='/api/tours';
 const WA='https://wa.me/529987216507?text=';
 const destinationOptions=document.getElementById('destinationOptions'),categoryOptions=document.getElementById('categoryOptions');
 let tours=[];
-document.getElementById('year').textContent=new Date().getFullYear();
 const pick=(o,...keys)=>{for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&String(o[k]).trim()!=='')return String(o[k]).trim()}return ''};
 function categoryOf(t){return pick(t,'categoria','Categoría','Categoria','categoría')||'Otras experiencias'}
 const unique=a=>[...new Set(a.map(x=>String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
@@ -90,7 +89,7 @@ function driveImage(url){
 }
 function landingUrl(name,id){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(key.includes('turtle cenotes'))return '/tours/turtle-cenotes/';const hasCenote=key.includes('cenote'),hasTurtles=key.includes('turtle')||key.includes('tortuga'),hasBeach=key.includes('beach')||key.includes('club de playa');if(hasCenote&&hasTurtles&&hasBeach)return '/tours/cenote-turtles-beach-club/';const makeSlug=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const tourSlug=makeSlug(name),idSlug=makeSlug(id);return tourSlug?'/tours/'+tourSlug+(idSlug?'-'+idSlug:'')+'/':'';}
 function categoryLogo(name,extraClass=''){
- const n=String(name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+ const n=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const fallback=[
   '<path d="M5 29c5-4 9-4 14 0s9 4 14 0 9-4 14 0"/><path d="M24 8v18M24 9l13 13H24"/>',
   '<path d="m6 38 13-23 7 13 5-8 11 18H6Z"/><path d="m18 15 4 5 4-5"/>',
