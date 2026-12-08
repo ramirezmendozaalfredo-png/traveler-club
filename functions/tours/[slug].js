@@ -144,7 +144,7 @@ function render(row, id) {
     detailSection + (gallery ? '<section class="section"><span class="kicker">Conoce la experiencia</span><h2>Imagina tu próximo día en el Caribe</h2>' + gallery + '</section>' : '') +
     itinerarySection + includeSection + fitSection + videoHtml + faqHtml +
     '<section class="cta"><div><span class="eyebrow">TRAVELER CLUB SOLUTIONS</span><h2>¿Listo para vivir esta experiencia?</h2><p>Envíanos tu fecha, hotel y número de viajeros. Te confirmamos tarifa, disponibilidad y condiciones antes de reservar.</p></div><div class="cta-actions"><a class="btn primary" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">Cotizar →</a><button class="btn recommend" type="button" data-tc-recommend>Recomendar</button></div></section></main><div class="sticky"><a data-tc-quote href="' + esc(wa) + '">Cotizar' + (adultPrice ? ' · ' + esc(adultPrice) : '') + '</a><button class="btn recommend" type="button" data-tc-recommend>Recomendar</button></div>' +
-    '<div id="tc-site-footer"></div><script src="/assets/site-footer.js" defer></script><script src="/assets/affiliate.js" defer></script></body></html>';
+    '<div id="tc-site-footer"></div><script src="/assets/language.js?v=20261208-1" defer></script><script src="/assets/site-footer.js" defer></script><script src="/assets/affiliate.js" defer></script></body></html>';
 }
 export async function onRequestGet({ env, params }) {
   if (!env.DB) return new Response("D1 no está enlazada.", { status: 503 });
