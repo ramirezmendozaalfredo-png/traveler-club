@@ -92,7 +92,9 @@ function categoryLogo(name,extraClass=''){
  const n=String(name||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
  // Cada familia usa un símbolo propio; no se reutiliza el icono de personas como comodín.
  let paths='<circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5M24 4v4M24 40v4M4 24h4m32 0h4"/>';
- if(/delfin|animal|fauna|tortug|snork|buce|acuatic|nado|encuentro|marin/.test(n)){
+ if(/parque|diversion|entreten|show|espectac|famil|nino|infantil|roller|acuatico/.test(n)){
+  paths='<path d="M7 40V27a6 6 0 0 1 12 0v13M19 27a6 6 0 0 1 12 0v13M31 27a5 5 0 0 1 10 0v13M5 40h38"/><path d="M13 21v-5m12 5v-9m11 9v-5"/>';
+ }else if(/delfin|animal|fauna|tortug|snork|buce|nado|encuentro|marin/.test(n)){
   paths='<path d="M7 25c5-9 16-13 27-7l7-5-1 10 4 7-10-2c-7 7-17 8-27-3Z"/><path d="M18 21c3 1 6 1 9 0m-5 8 3 5"/><circle cx="33" cy="21" r="1" fill="currentColor" stroke="none"/>';
  }else if(/isla|catamaran|barco|naveg|crucer|vela|lancha|ferry/.test(n)){
   paths='<path d="M5 29h38l-6 10H13L5 29Z"/><path d="M24 7v22M24 9 11 26h13m0-17 13 17H24"/><path d="M7 44c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/>';
