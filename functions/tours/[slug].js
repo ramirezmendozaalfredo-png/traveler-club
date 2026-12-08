@@ -52,7 +52,7 @@ function render(row, id) {
     imageUrl(pick(row, "Foto secundaria", "Imagen 2", "Foto 2")) || imageUrl(photosRaw[1]),
     imageUrl(pick(row, "Foto terciaria", "Imagen 3", "Foto 3")) || imageUrl(photosRaw[2])
   ].filter(Boolean);
-  const heroPhoto = photos[0] || "";
+
   const includes = items(pick(row, "Incluye", "Qué incluye", "Que incluye", "Servicios incluidos"));
   const excludes = items(pick(row, "No incluye", "No incluido", "No incluído"));
   const itinerary = items(pick(row, "Itinerario", "Paradas", "Actividades"));
@@ -60,6 +60,15 @@ function render(row, id) {
   const video = pick(row, "Video (enlace)", "Video", "URL video");
   const provider = pick(row, "Proveedor");
   const isPilot = clean(id).toUpperCase() === "CA-016" || slug(name).includes("cenote-turtles-beach-club");
+  // Fotografías aprobadas del piloto: se usan cuando la ficha proviene de D1.
+  if (isPilot) {
+    photos.splice(0, photos.length,
+      "https://cdn.sanity.io/images/atvntylo/production/512296e1d4d749868f98e2b42749042005eac7da-1080x1630.webp?auto=format&fit=clip&q=70&w=1500",
+      "https://cdn.sanity.io/images/atvntylo/production/2869edb87dc86ec8873948f610cb11a25fc2e92e-1080x1630.webp?auto=format&fit=clip&q=70&w=900",
+      "https://cdn.sanity.io/images/atvntylo/production/be52c17b3aa11a01637adc12bdfd8054d9bdab29-1080x1630.webp?auto=format&fit=clip&q=70&w=900"
+    );
+  }
+  const heroPhoto = photos[0] || "";
   const adultPrice = isPilot ? "US$179 total" : (adult ? currency + " " + adult + " " + unit : "");
   const childPrice = isPilot ? "US$159 total" : (child ? "Niño: " + currency + " " + child + " " + unit : "");
   const priceBreakdown = isPilot
