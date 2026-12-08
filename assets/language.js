@@ -297,8 +297,27 @@ pl:"Zanurz się w niezwykłym majańskim cenote",ko:"아름다운 마야 세노�
 de:"Tauchen Sie in eine beeindruckende Maya-Cenote ein"
 };
 for(const [language,headline] of Object.entries(AKUMAL_HEADLINE)){
- if(language!=="es"){TOUR_PAGE[language]=TOUR_PAGE[language]||{};TOUR_PAGE[language]["Descubre un cenote maya, busca tortugas en Akumal y relájate frente al Caribe."]=headline;}
+ if(language!=="es"){TOUR_PAGE[language]=TOUR_PAGE[language]||{};TOUR_PAGE[language][AKUMAL_HEADLINE.es]=headline;}
 }
+Object.assign(TOUR_PAGE.fr,{
+"◷ 4½ horas aprox. + traslados":"◷ Environ 4 h 30 + transferts",
+"📍 Salidas desde Cancún y Riviera Maya":"📍 Départs de Cancún et de la Riviera Maya",
+"👨‍👩‍👧 Desde 6 años":"👨‍👩‍👧 À partir de 6 ans",
+"total por adulto · aprox. $3,530 MXN":"total par adulte · env. 3 530 MXN",
+"US$159 total por niño · aprox. $3,140 MXN":"US$159 au total par enfant · env. 3 140 MXN",
+"Adulto: US$179 total (US$169 + cuota US$10). Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10). La cuota de US$10 por persona se entrega directamente al operador. Los importes en MXN son aproximados y pueden variar.":"Adulte : 179 US$ au total (169 US$ + frais de 10 US$). Enfant de 6 à 11 ans : 159 US$ au total (149 US$ + frais de 10 US$). Les frais de 10 US$ par personne sont remis directement au prestataire. Les montants en MXN sont approximatifs et peuvent varier.",
+"Transporte redondo incluido":"Transport aller-retour inclus",
+"Guía bilingüe":"Guide bilingue",
+"Equipo de snorkel":"Équipement de snorkeling",
+"Almuerzo incluido":"Déjeuner inclus",
+"Disponible desde Cancún y Riviera Maya. El punto y horario de recogida se confirman según tu hotel.":"Départs possibles de Cancún et de la Riviera Maya. Le lieu et l'heure de prise en charge sont confirmés selon votre hôtel.",
+"Una experiencia para recordar":"Une expérience inoubliable",
+"Sumérgete en un asombroso cenote maya":"Plongez dans un magnifique cénote maya",
+"Adulto:":"Adulte :",
+"Niño de 6 a 11 años:":"Enfant de 6 à 11 ans :",
+"total por adulto":"total par adulte",
+"US$159 total por niño":"US$159 au total par enfant"
+});
 for(const [language,translation] of Object.entries(REMEMBER_TRANSLATIONS)){TOUR_PAGE[language]=Object.assign(TOUR_PAGE[language]||{},{"Una experiencia para recordar":translation});}
 for(const [language,translation] of Object.entries(CENOTE_TRANSLATIONS)){TOUR_PAGE[language]=Object.assign(TOUR_PAGE[language]||{},{"Sumérgete en un asombroso cenote maya":translation});}
 
