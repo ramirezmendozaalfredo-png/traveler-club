@@ -88,7 +88,7 @@ function driveImage(url){
  if(id)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w900';
  return /^https?:\/\//i.test(u)?u:'';
 }
-function landingUrl(name){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(key.includes('turtle cenotes'))return '/tours/turtle-cenotes/';const hasCenote=key.includes('cenote'),hasTurtles=key.includes('turtle')||key.includes('tortuga'),hasBeach=key.includes('beach')||key.includes('club de playa');if(hasCenote&&hasTurtles&&hasBeach)return '/tours/cenote-turtles-beach-club/';return '';}
+function landingUrl(name,id){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(key.includes('turtle cenotes'))return '/tours/turtle-cenotes/';const hasCenote=key.includes('cenote'),hasTurtles=key.includes('turtle')||key.includes('tortuga'),hasBeach=key.includes('beach')||key.includes('club de playa');if(hasCenote&&hasTurtles&&hasBeach)return '/tours/cenote-turtles-beach-club/';const makeSlug=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const tourSlug=makeSlug(name),idSlug=makeSlug(id);return tourSlug?'/tours/'+tourSlug+(idSlug?'-'+idSlug:'')+'/':'';}
 function categoryLogo(name,extraClass=''){
  const n=String(name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
  const fallback=[
@@ -124,7 +124,7 @@ function renderCategoryCatalog(){
    const tourName=pick(t,'Nombre comercial del tour')||'Experiencia';
    const place=pick(t,'Destino / zona','Destino');
    const message='Hola, quiero información y cotizar '+tourName+(place?' en '+place:'')+'.';
-   const url=landingUrl(tourName)||WA+encodeURIComponent(message);
+   const url=landingUrl(tourName,pick(t,'ID interno','ID'))||WA+encodeURIComponent(message);
    return '<a href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener"':'')+'>'+esc(tourName)+' ↗</a>';
   }).join('');
   const quote='Hola, quiero cotizar experiencias de la categoría '+name+'.';
@@ -148,7 +148,7 @@ function renderSearchResults(){
   const destination=pick(t,'Destino / zona','Destino');
   const category=categoryOf(t);
   const message='Hola, quiero información y cotizar '+name+(destination?' en '+destination:'')+'.';
-  const url=landingUrl(name)||WA+encodeURIComponent(message);
+  const url=landingUrl(name,pick(t,'ID interno','ID'))||WA+encodeURIComponent(message);
   return '<a class="search-result-link" href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener"':'')+'><span>'+esc(name)+'<small>'+esc(destination)+(destination?' · ':'')+esc(category)+'</small></span><b>↗</b></a>';
  }).join('')||'<div class="empty">No hay tours que coincidan con tu selección.</div>';
 }
