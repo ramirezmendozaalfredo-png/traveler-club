@@ -2,13 +2,12 @@
   "use strict";
   const host=document.getElementById("tc-site-footer");
   if(!host||host.dataset.rendered==="1")return;
-  host.dataset.rendered="1";
 
   const style=document.createElement("style");
   style.textContent=String.raw`
-    .tc-footer{--navy:#173b5e;--orange:#ef7135;--ink:#25384b;--muted:#647789;background:#ededed;color:var(--ink);font-family:inherit;margin-top:0}
+    .tc-footer{display:block!important;visibility:visible!important;opacity:1!important;width:100%;padding:0!important;margin:0!important;--navy:#173b5e;--orange:#ef7135;--ink:#25384b;--muted:#647789;background:#ededed;color:var(--ink);font-family:inherit}
     .tc-footer *{box-sizing:border-box}.tc-footer a{color:inherit;text-decoration:none}.tc-footer a:hover{color:var(--orange);text-decoration:underline}
-    .tc-footer-inner{max-width:1510px;margin:0 auto;padding:58px clamp(22px,5vw,76px) 0}
+    .tc-footer-inner{display:block;width:100%;max-width:1510px;margin:0 auto;padding:58px clamp(22px,5vw,76px) 0}
     .tc-footer-top{display:grid;grid-template-columns:minmax(230px,1.4fr) repeat(4,minmax(125px,1fr));gap:clamp(22px,3vw,52px);align-items:start}
     .tc-footer-brand img{display:block;width:min(100%,260px);height:auto;max-height:72px;object-fit:contain;object-position:left center}
     .tc-footer-tagline{font-size:15px;font-weight:850;color:var(--navy);margin:16px 0 8px}
@@ -89,6 +88,7 @@
     </div>
   </footer>`;
   host.querySelector("[data-tc-year]").textContent=String(new Date().getFullYear());
+  host.dataset.rendered="1";
 
   const translations={
     en:{tagline:"Your trip. We take care of it.",brandDescription:"Personalized travel advice for vacations, hotels, packages, tours, transfers and trips in Mexico and around the world.",companyTitle:"Company",about:"Who we are",philosophy:"Vision, mission and values",affiliates:"Affiliate program",rnt:"National Tourism Registry",exploreTitle:"Explore",tours:"Tours and experiences",riviera:"Cancún and the Riviera Maya",world:"International travel",quote:"Plan your trip",policiesTitle:"Policies",supplierTerms:"Supplier conditions",pricesAvailability:"Prices and availability",dataConsent:"Personal data enquiries",helpTitle:"Help",faq:"Frequently asked questions",googleReview:"Google reviews",office:"Office",destinationsTitle:"Featured destinations",rights:"All rights reserved.",leaveReview:"Leave us a review"},
