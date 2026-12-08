@@ -16,6 +16,19 @@
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#29394c;background:#f5f7fa;line-height:1.65}header,main,footer{padding:24px max(20px,calc((100% - 980px)/2))}header,footer{background:#1e3a5f;color:#fff}header a,footer a{color:#fff}main{padding-top:48px;padding-bottom:48px}.panel{background:#fff;padding:28px;border-radius:16px;margin:20px 0;box-shadow:0 6px 24px #1e3a5f10}h1,h2{color:#1e3a5f}h1{font-size:clamp(30px,5vw,44px);line-height:1.15}.cta{display:inline-block;background:#1e3a5f;color:#fff;text-decoration:none;padding:13px 22px;border-radius:28px;font-weight:bold}.muted{color:#627286;font-size:14px}
+#identidad{padding:32px}
+#identidad>p{max-width:760px;color:#627286}
+.identity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.identity-card{padding:22px;border-radius:13px;background:linear-gradient(145deg,#f3f7fa,#eaf0f5);border:1px solid #dfe8ef}
+.identity-label{display:block;color:#315f83;font-size:11px;font-weight:800;letter-spacing:1.1px;margin-bottom:10px}
+.identity-card h3{margin:0;color:#1e3a5f;font-size:18px;line-height:1.45}
+.values{margin-top:25px}
+.values>h3{margin:0 0 13px;color:#1e3a5f;font-size:21px}
+.values-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.values-grid article{padding:16px 13px;border:1px solid #e4eaf0;border-radius:12px;background:#fff}
+.values-grid strong{display:block;color:#1e3a5f;font-size:14px}
+.values-grid p{margin:5px 0 0;color:#627286;font-size:13px;line-height:1.45}
+@media(max-width:700px){#identidad{padding:22px}.identity-grid{grid-template-columns:1fr}.values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.values-grid article:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -24,6 +37,30 @@
 <p class="muted">AGENCIA DE VIAJES · CANCÚN, QUINTANA ROO, MÉXICO</p>
 <h1>Conoce Traveler Club Solutions</h1>
 <p>Traveler Club Solutions es una agencia de viajes enfocada en ofrecer asesoría personalizada para organizar vacaciones, escapadas y experiencias en Cancún, la Riviera Maya y destinos nacionales e internacionales.</p>
+<section class="panel" id="identidad">
+<h2>Nuestra esencia</h2>
+<p>En Traveler Club Solutions trabajamos para que cada viaje se viva con confianza, tranquilidad y la seguridad de contar con asesoría personalizada.</p>
+<div class="identity-grid">
+<article class="identity-card">
+<span class="identity-label">VISIÓN · QUIÉN QUEREMOS SER</span>
+<h3>Ser el club de viajes en el que más confían los viajeros: la mejor opción para viajar por el mundo.</h3>
+</article>
+<article class="identity-card">
+<span class="identity-label">MISIÓN · CÓMO LO VAMOS A LOGRAR</span>
+<h3>Dar tranquilidad y seguridad al viajero, cubriendo todas sus necesidades vacacionales con membresías y una plataforma digital impulsada por IA y automatización.</h3>
+</article>
+</div>
+<div class="values">
+<h3>Nuestros valores</h3>
+<div class="values-grid">
+<article><strong>Honestidad</strong><p>Decimos la verdad, siempre.</p></article>
+<article><strong>Trabajo en equipo</strong><p>Juntos llegamos más lejos.</p></article>
+<article><strong>Cordialidad</strong><p>Tratamos a cada viajero como en casa.</p></article>
+<article><strong>Perseverancia</strong><p>No nos rendimos hasta lograrlo.</p></article>
+<article><strong>Iniciativa</strong><p>Actuamos antes de que nos lo pidan.</p></article>
+</div>
+</div>
+</section>
 <section class="panel">
 <h2>Qué puedes cotizar</h2>
 <p>Hospedaje y hoteles todo incluido, vuelos, paquetes vacacionales, cruceros, tours, excursiones, traslados y experiencias para parejas, familias y grupos. Cada propuesta se prepara de acuerdo con el destino, las fechas, el número de viajeros y las condiciones de los proveedores.</p>
