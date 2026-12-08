@@ -61,7 +61,7 @@ function render(row, id) {
   const provider = pick(row, "Proveedor");
   const isPilot = clean(id).toUpperCase() === "CA-016" || slug(name).includes("cenote-turtles-beach-club");
   // En el piloto, los importes se muestran en un único bloque de precio validado; evita duplicados o cifras antiguas provenientes de la columna Incluye del Sheet.
-  if (isPilot) includes = includes.filter(item => !/(US\\$|MXN|precio|cuota|\\$\\s*\\d)/i.test(item));
+  if (isPilot) includes = includes.filter(item => !/(US\$|MXN|precio|cuota|\$\s*\d)/i.test(item));
   // Fotografías aprobadas del piloto: se usan cuando la ficha proviene de D1.
   if (isPilot) {
     photos.splice(0, photos.length,
