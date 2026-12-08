@@ -348,7 +348,7 @@ function init(){
   if(lab&&lab.parentElement!==h)h.appendChild(lab);
  }
  if(!s.dataset.tcBound){s.addEventListener("change",()=>{setLanguage(s.value);apply();});s.dataset.tcBound="1";}
- s.value=get();apply();
+ s.value=get();setLanguage(s.value);apply();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 new MutationObserver(()=>apply()).observe(document.documentElement,{childList:true,subtree:true});
