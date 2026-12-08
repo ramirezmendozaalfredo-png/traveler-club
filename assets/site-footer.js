@@ -12,14 +12,14 @@
     .tc-footer-brand img{display:block;width:min(100%,260px);height:auto;max-height:72px;object-fit:contain;object-position:left center}
     .tc-footer-tagline{font-size:15px;font-weight:850;color:var(--navy);margin:16px 0 8px}
     .tc-footer-description{font-size:13px;line-height:1.7;color:var(--muted);max-width:300px;margin:0 0 18px}
-    .tc-footer-social{display:flex;gap:10px;flex-wrap:wrap}.tc-footer-social a{width:42px;height:42px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--orange);font-weight:900;transition:transform .18s ease,box-shadow .18s ease}
+    .tc-footer-social{display:flex;gap:10px;flex-wrap:wrap}.tc-footer-social a{width:42px;height:42px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--navy);font-weight:900;transition:transform .18s ease,box-shadow .18s ease}
     .tc-footer-social a:hover{transform:translateY(-2px);box-shadow:0 5px 15px #173b5e18;text-decoration:none}.tc-footer-social svg{width:18px;height:18px;display:block;fill:currentColor}
-    .tc-footer-col h3,.tc-footer-destinations h3{margin:0 0 18px;color:var(--orange);font-size:13px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+    .tc-footer-col h3,.tc-footer-destinations h3{margin:0 0 18px;color:var(--navy);font-size:13px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
     .tc-footer-col ul,.tc-footer-destinations ul{padding:0;margin:0;list-style:none;display:grid;gap:14px}
     .tc-footer-col li,.tc-footer-destinations li{font-size:14px;line-height:1.4}
     .tc-footer-destinations{margin:34px 0 0;padding:27px 0 48px;border-top:1px solid #d2d2d2}
     .tc-footer-destinations ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 32px}
-    .tc-footer-bottom{border-top:4px solid var(--orange);padding:18px 0 24px;display:grid;grid-template-columns:1fr 1.25fr 1.2fr;gap:18px;align-items:center}
+    .tc-footer-bottom{border-top:4px solid var(--navy);padding:18px 0 24px;display:grid;grid-template-columns:1fr 1.25fr 1.2fr;gap:18px;align-items:center}
     .tc-footer-bottom p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
     .tc-footer-legal{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}.tc-footer-legal a,.tc-footer-legal span{font-size:12px}
     .tc-footer-contact{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end}.tc-footer-contact a{font-size:12px;font-weight:750}
