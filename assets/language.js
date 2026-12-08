@@ -274,10 +274,65 @@ const AKUMAL_FR={
 };
 Object.assign(TOUR_PAGE.en,AKUMAL_EN); Object.assign(TOUR_PAGE.fr,AKUMAL_FR);
 
+
+/* Texto principal unificado y traducciones de la portada del tour. */
+const AKUMAL_HEADLINE={
+es:"Descubre un cenote maya, observa tortugas marinas en su hábitat natural en Akumal y relájate frente al Caribe.",
+en:"Discover a Mayan cenote, observe sea turtles in their natural habitat in Akumal and relax by the Caribbean Sea.",
+fr:"Découvrez un cénote maya, observez les tortues marines dans leur habitat naturel à Akumal et détendez-vous face aux Caraïbes.",
+pt:"Descubra um cenote maia, observe tartarugas marinhas em seu habitat natural em Akumal e relaxe diante do Caribe.",
+ru:"Откройте для себя сенот майя, понаблюдайте за морскими черепахами в их естественной среде в Акумале и отдохните у Карибского моря.",
+pl:"Odkryj majański cenote, obserwuj żółwie morskie w ich naturalnym środowisku w Akumal i odpocznij nad Morzem Karaibskim.",
+ko:"마야 세노테를 발견하고 아쿠말의 자연 서식지에서 바다거북을 관찰한 뒤 카리브해에서 휴식을 즐겨보세요.",
+de:"Entdecken Sie eine Maya-Cenote, beobachten Sie Meeresschildkröten in ihrem natürlichen Lebensraum in Akumal und entspannen Sie am Karibischen Meer."
+};
+const REMEMBER_TRANSLATIONS={
+en:"An experience to remember",fr:"Une expérience inoubliable",pt:"Uma experiência para recordar",
+ru:"Впечатление, которое запомнится",pl:"Niezapomniane przeżycie",ko:"오래 기억에 남을 경험",de:"Ein unvergessliches Erlebnis"
+};
+const CENOTE_TRANSLATIONS={
+en:"Immerse yourself in an amazing Mayan cenote",fr:"Plongez dans un magnifique cénote maya",
+pt:"Mergulhe em um cenote maia impressionante",ru:"Погрузитесь в удивительный сенот майя",
+pl:"Zanurz się w niezwykłym majańskim cenote",ko:"아름다운 마야 세노테에 몸을 담가 보세요",
+de:"Tauchen Sie in eine beeindruckende Maya-Cenote ein"
+};
+for(const [language,headline] of Object.entries(AKUMAL_HEADLINE)){
+ if(language!=="es"){TOUR_PAGE[language]=TOUR_PAGE[language]||{};TOUR_PAGE[language]["Descubre un cenote maya, busca tortugas en Akumal y relájate frente al Caribe."]=headline;}
+}
+for(const [language,translation] of Object.entries(REMEMBER_TRANSLATIONS)){TOUR_PAGE[language]=Object.assign(TOUR_PAGE[language]||{},{"Una experiencia para recordar":translation});}
+for(const [language,translation] of Object.entries(CENOTE_TRANSLATIONS)){TOUR_PAGE[language]=Object.assign(TOUR_PAGE[language]||{},{"Sumérgete en un asombroso cenote maya":translation});}
+
 const get=()=>localStorage.getItem(K)||"es";
-function apply(root=document.body){const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{}),all=[D,EXTRA,CATALOG,TOUR_PAGE];const canonical=s=>{for(const group of all){for(const dict of Object.values(group)){for(const [source,target] of Object.entries(dict||{})){if(target===s)return source;}}}return s;};const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.__tcOriginal)n.__tcOriginal=n.nodeValue;const raw=n.__tcOriginal,t=canonical(raw.trim());if(l==="es")n.nodeValue=raw;else if(m[t])n.nodeValue=raw.replace(raw.trim(),m[t]);}document.documentElement.lang=l;}
-function init(){const h=document.querySelector("header");if(!h)return;let s=document.getElementById("tcLanguageSelect");if(!s){const lab=document.createElement("label");lab.className="tc-language-control";lab.innerHTML='<span>Idioma</span><select id="tcLanguageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="pt">BR · Português</option><option value="en">EN · English</option><option value="fr">FR · Français</option><option value="ru">RU · Русский</option><option value="pl">PL · Polski</option><option value="ko">KR · 한국어</option><option value="de">DE · Deutsch</option></select>';h.appendChild(lab);s=lab.querySelector("select");}if(!s.dataset.tcBound){s.addEventListener("change",()=>{localStorage.setItem(K,s.value);apply();});s.dataset.tcBound="1";}s.value=get();apply();}
+function apply(root=document.body){
+ const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){
+  if(!n.__tcOriginal)n.__tcOriginal=n.nodeValue;
+  const raw=n.__tcOriginal, key=raw.trim();
+  const translated=l==="es"?raw:(m[key]!==undefined?m[key]:raw);
+  if(l==="es")n.nodeValue=raw;
+  else if(m[key]!==undefined)n.nodeValue=raw.replace(key,m[key]);
+ }
+ document.documentElement.lang=l;
+ const selector=document.getElementById("tcLanguageSelect");
+ if(selector&&selector.value!==l)selector.value=l;
+}
+function init(){
+ const h=document.querySelector("header");if(!h)return;
+ let s=document.getElementById("tcLanguageSelect");
+ if(!s){
+  const lab=document.createElement("label");lab.className="tc-language-control";
+  lab.innerHTML='<span>Idioma</span><select id="tcLanguageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="pt">BR · Português</option><option value="en">EN · English</option><option value="fr">FR · Français</option><option value="ru">RU · Русский</option><option value="pl">PL · Polski</option><option value="ko">KR · 한국어</option><option value="de">DE · Deutsch</option></select>';
+  h.appendChild(lab);s=lab.querySelector("select");
+ }else{
+  const lab=s.closest("label");
+  if(lab&&lab.parentElement!==h)h.appendChild(lab);
+ }
+ if(!s.dataset.tcBound){s.addEventListener("change",()=>{localStorage.setItem(K,s.value);apply();});s.dataset.tcBound="1";}
+ s.value=get();apply();
+}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 new MutationObserver(()=>apply()).observe(document.documentElement,{childList:true,subtree:true});
 window.addEventListener("pageshow",init);
+window.addEventListener("storage",event=>{if(event.key===K){const s=document.getElementById("tcLanguageSelect");if(s)s.value=get();apply();}});
 })();
