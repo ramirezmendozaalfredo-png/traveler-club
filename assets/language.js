@@ -320,7 +320,8 @@ Object.assign(TOUR_PAGE.fr,{
 for(const [language,translation] of Object.entries(REMEMBER_TRANSLATIONS)){TOUR_PAGE[language]=Object.assign(TOUR_PAGE[language]||{},{"Una experiencia para recordar":translation});}
 for(const [language,translation] of Object.entries(CENOTE_TRANSLATIONS)){TOUR_PAGE[language]=Object.assign(TOUR_PAGE[language]||{},{"Sumérgete en un asombroso cenote maya":translation});}
 
-const get=()=>localStorage.getItem(K)||"es";
+const get=()=>{try{const local=localStorage.getItem(K);if(local)return local;}catch(e){}const match=document.cookie.match(/(?:^|;\\s*)tc-language=([^;]+)/);return match?decodeURIComponent(match[1]):"es";};
+ const setLanguage=value=>{try{localStorage.setItem(K,value);}catch(e){}document.cookie="tc-language="+encodeURIComponent(value)+"; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure";};
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
@@ -346,7 +347,7 @@ function init(){
   const lab=s.closest("label");
   if(lab&&lab.parentElement!==h)h.appendChild(lab);
  }
- if(!s.dataset.tcBound){s.addEventListener("change",()=>{localStorage.setItem(K,s.value);apply();});s.dataset.tcBound="1";}
+ if(!s.dataset.tcBound){s.addEventListener("change",()=>{setLanguage(s.value);apply();});s.dataset.tcBound="1";}
  s.value=get();apply();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
