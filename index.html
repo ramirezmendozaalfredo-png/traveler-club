@@ -1150,7 +1150,7 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
     const labels={es:'Español',en:'English',fr:'Français'};
     language.setAttribute('aria-label','Language: '+labels[lang]);
   }
-  language.addEventListener('change',()=>setLanguage(language.value));
+  language.addEventListener('change',()=>{localStorage.setItem('tc-language',language.value);setLanguage(language.value)}); const savedLanguage=localStorage.getItem('tc-language'); if(savedLanguage){language.value=savedLanguage;setLanguage(savedLanguage);}
 })();
 </script>
 
