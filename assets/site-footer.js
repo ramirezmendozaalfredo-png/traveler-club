@@ -5,7 +5,7 @@
   host.dataset.rendered="1";
 
   const style=document.createElement("style");
-  style.textContent=String.raw\`
+  style.textContent=String.raw`
     .tc-footer{--navy:#173b5e;--orange:#ef7135;--ink:#25384b;--muted:#647789;background:#ededed;color:var(--ink);font-family:inherit;margin-top:0}
     .tc-footer *{box-sizing:border-box}.tc-footer a{color:inherit;text-decoration:none}.tc-footer a:hover{color:var(--orange);text-decoration:underline}
     .tc-footer-inner{max-width:1510px;margin:0 auto;padding:58px clamp(22px,5vw,76px) 0}
@@ -28,10 +28,10 @@
     @media(max-width:1120px){.tc-footer-top{grid-template-columns:repeat(4,minmax(0,1fr))}.tc-footer-brand{grid-column:1/-1;display:grid;grid-template-columns:minmax(180px,240px) 1fr;column-gap:28px;align-items:center}.tc-footer-brand img{grid-row:span 2}.tc-footer-tagline{margin:0 0 5px}.tc-footer-description{max-width:650px;margin:0 0 12px}.tc-footer-social{grid-column:1/-1;margin-top:10px}}
     @media(max-width:700px){.tc-footer-inner{padding:38px 22px 0}.tc-footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.tc-footer-brand{grid-column:1/-1;display:block}.tc-footer-brand img{width:min(78%,250px);margin-bottom:14px}.tc-footer-tagline{margin:0 0 7px}.tc-footer-description{margin-bottom:15px}.tc-footer-col h3,.tc-footer-destinations h3{font-size:12px;letter-spacing:2px;margin-bottom:13px}.tc-footer-col ul{gap:12px}.tc-footer-col li,.tc-footer-destinations li{font-size:13px}.tc-footer-destinations{margin-top:30px;padding:24px 0 32px}.tc-footer-destinations ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.tc-footer-bottom{grid-template-columns:1fr;gap:12px;padding:18px 0 24px}.tc-footer-legal{justify-content:flex-start}.tc-footer-contact{justify-content:flex-start}}
     @media(prefers-reduced-motion:reduce){.tc-footer-social a{transition:none}}
-  \`;
+  `;
   document.head.appendChild(style);
 
-  host.innerHTML=String.raw\`<footer class="tc-footer" aria-label="Pie de página de Traveler Club Solutions">
+  host.innerHTML=String.raw`<footer class="tc-footer" aria-label="Pie de página de Traveler Club Solutions">
     <div class="tc-footer-inner">
       <div class="tc-footer-top">
         <section class="tc-footer-brand" aria-label="Traveler Club Solutions">
@@ -87,7 +87,7 @@
         <div class="tc-footer-contact"><a href="https://wa.me/529987216507" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:contacto@traveler-club.com">Email</a><a href="tel:+529986889128" data-i18n="office">Oficina</a></div>
       </div>
     </div>
-  </footer>\`;
+  </footer>`;
   host.querySelector("[data-tc-year]").textContent=String(new Date().getFullYear());
 
   const translations={
