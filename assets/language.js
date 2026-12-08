@@ -320,7 +320,7 @@ Object.assign(TOUR_PAGE.fr,{
 for(const [language,translation] of Object.entries(REMEMBER_TRANSLATIONS)){TOUR_PAGE[language]=Object.assign(TOUR_PAGE[language]||{},{"Una experiencia para recordar":translation});}
 for(const [language,translation] of Object.entries(CENOTE_TRANSLATIONS)){TOUR_PAGE[language]=Object.assign(TOUR_PAGE[language]||{},{"Sumérgete en un asombroso cenote maya":translation});}
 
-const get=()=>{try{const local=localStorage.getItem(K);if(local)return local;}catch(e){}const match=document.cookie.match(/(?:^|;\\s*)tc-language=([^;]+)/);return match?decodeURIComponent(match[1]):"es";};
+const get=()=>{const match=document.cookie.match(/(?:^|;\s*)tc-language=([^;]+)/);if(match)return decodeURIComponent(match[1]);try{return localStorage.getItem(K)||"es";}catch(e){return "es";}};
  const setLanguage=value=>{try{localStorage.setItem(K,value);}catch(e){}document.cookie="tc-language="+encodeURIComponent(value)+"; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure";};
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
