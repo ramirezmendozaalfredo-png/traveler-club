@@ -48,7 +48,7 @@ footer{background:var(--navy);color:#dce5ed;text-align:center;padding:28px 20px;
 <section class="category-catalog" id="categoryCatalog" aria-label="Catálogo de tours por categoría"><h2>Todos los tours</h2><p class="catalog-intro">Encuentra tu próxima experiencia y solicita información por WhatsApp.</p><div id="categoryGroups"></div></section>
 <p class="note">Los precios, horarios y disponibilidad están sujetos a confirmación al momento de reservar. Las fotografías y descripciones definitivas se mostrarán conforme se incorporen los tours validados por nuestros proveedores.</p>
 </main>
-<div id="tc-site-footer"></div><script src="/assets/language.js?v=20261208-2" defer></script><script src="/assets/site-footer.js" defer></script>
+<div id="tc-site-footer"></div><script src="/assets/language.js?v=20261208-3" defer></script><script src="/assets/site-footer.js" defer></script>
 <script>
 const SHEET_CSV='/api/tours';
 const WA='https://wa.me/529987216507?text=';
@@ -90,24 +90,22 @@ function driveImage(url){
 function landingUrl(name,id){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(key.includes('turtle cenotes'))return '/tours/turtle-cenotes/';const hasCenote=key.includes('cenote'),hasTurtles=key.includes('turtle')||key.includes('tortuga'),hasBeach=key.includes('beach')||key.includes('club de playa');if(hasCenote&&hasTurtles&&hasBeach)return '/tours/cenote-turtles-beach-club/';const makeSlug=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const tourSlug=makeSlug(name),idSlug=makeSlug(id);return tourSlug?'/tours/'+tourSlug+(idSlug?'-'+idSlug:'')+'/':'';}
 function categoryLogo(name,extraClass=''){
  const n=String(name||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
- // Cada familia usa un símbolo propio; no se reutiliza el icono de personas como comodín.
- let paths='<circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5M24 4v4M24 40v4M4 24h4m32 0h4"/>';
- if(/parque|diversion|entreten|show|espectac|famil|nino|infantil|roller|acuatico/.test(n)){
-  paths='<path d="M7 40V27a6 6 0 0 1 12 0v13M19 27a6 6 0 0 1 12 0v13M31 27a5 5 0 0 1 10 0v13M5 40h38"/><path d="M13 21v-5m12 5v-9m11 9v-5"/>';
- }else if(/delfin|animal|fauna|tortug|snork|buce|nado|encuentro|marin/.test(n)){
-  paths='<path d="M7 25c5-9 16-13 27-7l7-5-1 10 4 7-10-2c-7 7-17 8-27-3Z"/><path d="M18 21c3 1 6 1 9 0m-5 8 3 5"/><circle cx="33" cy="21" r="1" fill="currentColor" stroke="none"/>';
- }else if(/isla|catamaran|barco|naveg|crucer|vela|lancha|ferry/.test(n)){
-  paths='<path d="M5 29h38l-6 10H13L5 29Z"/><path d="M24 7v22M24 9 11 26h13m0-17 13 17H24"/><path d="M7 44c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/>';
- }else if(/parque|diversion|entreten|show|espectac|famil|nino|infantil|roller|acuatico/.test(n)){
-  paths='<path d="M7 40V27a6 6 0 0 1 12 0v13M19 27a6 6 0 0 1 12 0v13M31 27a5 5 0 0 1 10 0v13M5 40h38"/><path d="M13 21v-5m12 5v-9m11 9v-5"/>';
- }else if(/avent|adren|extrem|selva|tiroles|cenote|zipline|cuatrimoto|atv|jungla|expedicion/.test(n)){
-  paths='<path d="M5 40 20 12l8 14 5-8 10 22H5Z"/><path d="m16 21 4 4 4-4m-1 19V30"/>';
- }else if(/cultur|hist|arque|maya|chichen|ruin|ciudad|museo/.test(n)){
-  paths='<path d="M5 17 24 7l19 10H5ZM9 39h30M7 44h34M12 19v17m8-17v17m8-17v17m8-17v17"/>';
- }else if(/natur|ecotur|eco|flora|cenote|reserva|jardin|paisaje/.test(n)){
-  paths='<path d="M39 7C21 7 10 16 10 29c0 8 5 12 12 12C35 41 39 24 39 7Z"/><path d="M8 43c8-11 17-20 28-30M20 30l-1-9m9 2 7 1"/>';
- }else if(/hotel|hosped|aloj|resort|habitacion/.test(n)){
-  paths='<path d="M8 42V10h23v32M31 23h9v19M5 42h38M14 18h4m6 0h1m-11 9h4m6 0h1m-11 9h4m6 0h1m11-8h3m-3 8h3"/>';
+ // Iconos del Caribe Mexicano: sin picos de montaña ni arquitectura ajena a la región.
+ let paths='<path d="M5 29c5-7 10-7 15 0s10 7 15 0 8-5 8-5M5 38c5-7 10-7 15 0s10 7 15 0 8-5 8-5"/><circle cx="24" cy="13" r="6"/>';
+ if(/cultur|hist|arque|maya|chichen|ruin|museo|tradicion/.test(n)){
+  paths='<path d="M5 39h38M9 39v-7h30v7M14 32v-7h20v7M18 25v-7h12v7M22 18v-6h4v6"/><path d="M24 5v7"/>';
+ }else if(/avent|adren|extrem|selva|tiroles|zipline|cuatrimoto|atv|jungla|expedicion|buggy|jeep/.test(n)){
+  paths='<path d="M7 30h34l-4-11H16l-9 11Z"/><path d="M5 30h38v7H5z"/><circle cx="14" cy="38" r="4"/><circle cx="35" cy="38" r="4"/><path d="M18 19l3-7h10l5 7"/>';
+ }else if(/natur|ecotur|eco|flora|cenote|reserva|manglar|jardin|paisaje|biosfera/.test(n)){
+  paths='<path d="M37 7C19 7 9 16 9 29c0 8 5 12 12 12C34 41 38 23 37 7Z"/><path d="M6 44c9-12 18-22 31-34M17 31l-1-9m10 2 7 1"/>';
+ }else if(/delfin|animal|fauna|tortug|snork|buce|nado|encuentro|marin|acuario|pez|submar/.test(n)){
+  paths='<path d="M5 25c8-10 20-13 31-6l7-5-1 10 4 7-10-2c-9 7-21 6-31-4Z"/><path d="M17 22c4 2 8 2 12 0m-8 8 3 4"/><circle cx="34" cy="21" r="1" fill="currentColor" stroke="none"/>';
+ }else if(/isla|catamaran|barco|naveg|crucer|vela|lancha|ferry|marit|paseo en barco/.test(n)){
+  paths='<path d="M5 30h38l-6 9H13L5 30Z"/><path d="M24 6v24M24 9 11 27h13m0-18 13 18H24"/><path d="M7 44c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/>';
+ }else if(/parque|diversion|entreten|show|espectac|famil|nino|infantil|roller|acuatico|water|xcaret|xelha/.test(n)){
+  paths='<path d="M8 39V25a7 7 0 0 1 14 0v14M22 25a7 7 0 0 1 14 0v14M5 40h38"/><path d="M15 18c-4-5-1-9 3-12m12 12c-4-5-1-9 3-12"/><path d="M8 45c4-3 8-3 12 0s8 3 12 0 6-2 8-1"/>';
+ }else if(/combinacion|combo/.test(n)){
+  paths='<path d="M5 25c8-10 20-13 31-6l7-5-1 10 4 7-10-2c-9 7-21 6-31-4Z"/><path d="M17 22c4 2 8 2 12 0"/>';
  }
  return '<span class="category-logo '+extraClass+'" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg></span>';
 }
