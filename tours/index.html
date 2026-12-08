@@ -89,25 +89,27 @@ function driveImage(url){
 }
 function landingUrl(name,id){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(key.includes('turtle cenotes'))return '/tours/turtle-cenotes/';const hasCenote=key.includes('cenote'),hasTurtles=key.includes('turtle')||key.includes('tortuga'),hasBeach=key.includes('beach')||key.includes('club de playa');if(hasCenote&&hasTurtles&&hasBeach)return '/tours/cenote-turtles-beach-club/';const makeSlug=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const tourSlug=makeSlug(name),idSlug=makeSlug(id);return tourSlug?'/tours/'+tourSlug+(idSlug?'-'+idSlug:'')+'/':'';}
 function categoryLogo(name,extraClass=''){
- const n=String(name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
- // Iconos semánticos, sin asignaciones aleatorias.
- let paths='<circle cx="24" cy="13" r="6"/><circle cx="10" cy="19" r="4.5"/><circle cx="38" cy="19" r="4.5"/><path d="M12 39v-5c0-7 5-11 12-11s12 4 12 11v5M3 38v-4c0-5 3-9 8-9m34 13v-4c0-5-3-9-8-9"/>';
- if(/avent|adren|extrem|selva|tiroles|cenote|zipline|cuatrimoto|atv|jungla/.test(n)){
-  // Aventura: cenote y entorno selvático de la Riviera Maya.
-  paths='<path d="M6 36h36M9 36c3-10 8-15 15-15s12 5 15 15M12 21l5-9 5 9m9 0 5-9 5 9M18 36v-6m12 6v-6"/><path d="M24 21v15"/>';
- }else if(/mar|acuatic|agua|snork|buce|playa|isla|naveg|barco|crucer|catamaran/.test(n)){
-  paths='<path d="M6 29h36l-5 9H13l-7-9Z"/><path d="M24 8v21m0-19L11 26h13m0-16 13 16H24"/><path d="M6 42c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/>';
- }else if(/cultur|hist|arque|maya|chichen|ruin|ciudad/.test(n)){
-  paths='<path d="M6 38h36M10 34h28M13 30h22M16 26h16M19 22h10M22 18h4M8 14l16-8 16 8H8Z"/><path d="M22 38V30h4v8"/>';
- }else if(/natur|ecotur|animal|tortug|delfin|conserv|eco/.test(n)){
-  paths='<path d="M39 8C22 8 10 16 10 29c0 7 5 11 11 11 13 0 18-15 18-32Z"/><path d="M9 40c7-10 14-16 26-25M20 30l-1-9m9 2 7 1"/>';
- }else if(/famil|nino|infantil|entreten|show|parque|diversion/.test(n)){
-  paths='<circle cx="24" cy="13" r="6"/><circle cx="10" cy="19" r="4.5"/><circle cx="38" cy="19" r="4.5"/><path d="M12 39v-5c0-7 5-11 12-11s12 4 12 11v5M3 38v-4c0-5 3-9 8-9m34 13v-4c0-5-3-9-8-9"/>';
- }else if(/hotel|hosped|aloj|resort/.test(n)){
-  paths='<path d="M8 40V13h22v27M30 22h10v18M5 40h38M14 20h4m6 0h1m-11 8h4m6 0h1m-11 8h4m6 0h1m11-8h3m-3 8h3"/>';
+ const n=String(name||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+ // Cada familia usa un símbolo propio; no se reutiliza el icono de personas como comodín.
+ let paths='<circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 5M24 4v4M24 40v4M4 24h4m32 0h4"/>';
+ if(/delfin|animal|fauna|tortug|snork|buce|acuatic|nado|encuentro|marin/.test(n)){
+  paths='<path d="M7 25c5-9 16-13 27-7l7-5-1 10 4 7-10-2c-7 7-17 8-27-3Z"/><path d="M18 21c3 1 6 1 9 0m-5 8 3 5"/><circle cx="33" cy="21" r="1" fill="currentColor" stroke="none"/>';
+ }else if(/isla|catamaran|barco|naveg|crucer|vela|lancha|ferry/.test(n)){
+  paths='<path d="M5 29h38l-6 10H13L5 29Z"/><path d="M24 7v22M24 9 11 26h13m0-17 13 17H24"/><path d="M7 44c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/>';
+ }else if(/parque|diversion|entreten|show|espectac|famil|nino|infantil|roller|acuatico/.test(n)){
+  paths='<path d="M7 40V27a6 6 0 0 1 12 0v13M19 27a6 6 0 0 1 12 0v13M31 27a5 5 0 0 1 10 0v13M5 40h38"/><path d="M13 21v-5m12 5v-9m11 9v-5"/>';
+ }else if(/avent|adren|extrem|selva|tiroles|cenote|zipline|cuatrimoto|atv|jungla|expedicion/.test(n)){
+  paths='<path d="M5 40 20 12l8 14 5-8 10 22H5Z"/><path d="m16 21 4 4 4-4m-1 19V30"/>';
+ }else if(/cultur|hist|arque|maya|chichen|ruin|ciudad|museo/.test(n)){
+  paths='<path d="M5 17 24 7l19 10H5ZM9 39h30M7 44h34M12 19v17m8-17v17m8-17v17m8-17v17"/>';
+ }else if(/natur|ecotur|eco|flora|cenote|reserva|jardin|paisaje/.test(n)){
+  paths='<path d="M39 7C21 7 10 16 10 29c0 8 5 12 12 12C35 41 39 24 39 7Z"/><path d="M8 43c8-11 17-20 28-30M20 30l-1-9m9 2 7 1"/>';
+ }else if(/hotel|hosped|aloj|resort|habitacion/.test(n)){
+  paths='<path d="M8 42V10h23v32M31 23h9v19M5 42h38M14 18h4m6 0h1m-11 9h4m6 0h1m-11 9h4m6 0h1m11-8h3m-3 8h3"/>';
  }
  return '<span class="category-logo '+extraClass+'" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg></span>';
-}function renderCategoryCatalog(){
+}
+function renderCategoryCatalog(){
  const host=document.getElementById('categoryGroups'),nav=document.getElementById('categoryNav'),groups=new Map();
  tours.filter(isActive).forEach(t=>{const category=categoryOf(t);if(!groups.has(category))groups.set(category,[]);groups.get(category).push(t)});
  const ordered=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es'));
