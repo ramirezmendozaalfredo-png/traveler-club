@@ -591,7 +591,7 @@ for(const [lang,dict] of Object.entries(AKUMAL_FULL)){
  if(extras["Los servicios no mencionados como incluidos deben confirmarse antes de reservar."])Object.assign(TOUR_PAGE[lang],extras);
 }
 
-const get=()=>{const match=document.cookie.match(/(?:^|;\s*)tc-language=([^;]+)/);if(match)return decodeURIComponent(match[1]);try{return localStorage.getItem(K)||"es";}catch(e){return "es";}};
+const get=()=>{try{const saved=localStorage.getItem(K);if(saved)return saved;}catch(e){}const match=document.cookie.match(/(?:^|;\s*)tc-language=([^;]+)/);return match?decodeURIComponent(match[1]):"es";};
  const setLanguage=value=>{try{localStorage.setItem(K,value);}catch(e){}document.cookie="tc-language="+encodeURIComponent(value)+"; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure";};
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
@@ -610,12 +610,12 @@ function apply(root=document.body){
 function init(){
  const h=document.querySelector("header");if(!h)return;
  let s=document.getElementById("tcLanguageSelect");
+ let lab=s?s.closest("label"):null;
  if(!s){
-  const lab=document.createElement("label");lab.className="tc-language-control";
+  lab=document.createElement("label");lab.className="tc-language-control";
   lab.innerHTML='<span>Idioma</span><select id="tcLanguageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="pt">BR · Português</option><option value="en">EN · English</option><option value="fr">FR · Français</option><option value="ru">RU · Русский</option><option value="pl">PL · Polski</option><option value="ko">KR · 한국어</option><option value="de">DE · Deutsch</option></select>';
   document.body.appendChild(lab);s=lab.querySelector("select");
  }else{
-  const lab=s.closest("label");
   if(lab&&lab.parentElement!==document.body)document.body.appendChild(lab);
  }
  if(!s.dataset.tcBound){s.addEventListener("change",()=>{setLanguage(s.value);apply();});s.dataset.tcBound="1";}
