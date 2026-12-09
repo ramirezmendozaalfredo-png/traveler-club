@@ -1028,6 +1028,20 @@ Object.assign(TOUR_PAGE.pt,{
 "Get a quote · US$179":"Solicitar orçamento · US$179"
 });
 
+
+/* Normalized Portuguese keys: apply() trims text-node boundaries before lookup. */
+Object.assign(TOUR_PAGE.pt,{
+"US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"US$179 no total (US$169 + taxa de US$10), aprox. $3.530 MXN.",
+"US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"US$159 no total (US$149 + taxa de US$10), aprox. $3.140 MXN.",
+"transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"transporte de ida e volta, guia, acesso ao local, snorkel, colete, lanche, água e almoço no beach club.",
+"bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"bebidas adicionais (inclusive alcoólicas), fotos, gorjetas ou compras pessoais.",
+"✓ Transporte redondo incluido":"✓ Transporte de ida e volta incluído",
+"✓ Guía bilingüe":"✓ Guia bilíngue",
+"✓ Equipo de snorkel":"✓ Equipamento de snorkel",
+"✓ Almuerzo incluido":"✓ Almoço incluído",
+"Cancún y Riviera Maya.":"Cancún e Riviera Maya."
+});
+
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
