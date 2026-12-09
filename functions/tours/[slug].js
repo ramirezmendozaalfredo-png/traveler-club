@@ -99,6 +99,13 @@ function render(row, id) {
     (pick(row, "Titular de beneficio", "Titular comercial", "Titular para landing", "Beneficio principal") || name);
   const cancellationPolicy = pick(row, "Política de cancelación", "Politica de cancelacion", "Condiciones de cancelación", "Condiciones de cancelacion") ||
     "Las condiciones de cambios, cancelación y reembolso dependen del operador. Solicita la política específica por escrito antes de realizar el pago.";
+  const priceBreakdown = isPilot
+    ? "Adulto: US$179 total (US$169 + cuota US$10). Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10). La cuota de US$10 por persona se entrega directamente al operador."
+    : pick(row, "Desglose de precio", "Notas de precio", "Cuota adicional", "Condiciones de precio");
+  const age = isPilot ? "Edad mínima: 6 años · Altura mínima: 120 cm" : pick(row, "Edad mínima", "Edad", "Restricción de edad");
+  const operation = isPilot ? "Salidas desde Cancún y Riviera Maya. El punto y horario de recogida se confirman según el hotel." :
+    pick(row, "Zona de operación", "Punto de salida", "Salida", "Punto de encuentro");
+  const durationLabel = isPilot ? "4½ horas de actividades + traslados" : duration;
   const fitYes = isPilot ? "Te gusta nadar, descubrir paisajes naturales, practicar snorkel y combinar aventura con descanso en la playa." : pick(row, "Ideal para", "Para quién es", "Perfil ideal");
   const fitNo = isPilot ? "No es la mejor opción para personas con movilidad reducida o que no se sientan cómodas en el agua. Consulta condiciones de salud y seguridad con el operador." : pick(row, "No recomendado para", "No es para", "Restricciones");
   const tcContent=isPilot?{}:{
@@ -137,13 +144,6 @@ function render(row, id) {
   const heroPhoto = photos[0] || "";
   const adultPrice = isPilot ? "US$179 total" : (adult ? currency + " " + adult + " " + unit : "");
   const childPrice = isPilot ? "US$159 total" : (child ? "Niño: " + currency + " " + child + " " + unit : "");
-  const priceBreakdown = isPilot
-    ? "Adulto: US$179 total (US$169 + cuota US$10). Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10). La cuota de US$10 por persona se entrega directamente al operador."
-    : pick(row, "Desglose de precio", "Notas de precio", "Cuota adicional", "Condiciones de precio");
-  const age = isPilot ? "Edad mínima: 6 años · Altura mínima: 120 cm" : pick(row, "Edad mínima", "Edad", "Restricción de edad");
-  const operation = isPilot ? "Salidas desde Cancún y Riviera Maya. El punto y horario de recogida se confirman según el hotel." :
-    pick(row, "Zona de operación", "Punto de salida", "Salida", "Punto de encuentro");
-  const durationLabel = isPilot ? "4½ horas de actividades + traslados" : duration;
   const canonical = BASE + "/tours/" + pageSlug(row, id) + "/";
   const waText = "Hola Traveler Club, quiero información y cotizar " + name +
     (destination ? " en " + destination : "") + ". Fecha: ____. Adultos: ____. Niños: ____. Hotel: ____.";
