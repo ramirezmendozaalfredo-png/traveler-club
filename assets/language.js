@@ -1093,6 +1093,7 @@ Object.assign(TOUR_PAGE.pl,{"Idioma":"Język"});
 Object.assign(TOUR_PAGE.ko,{"Idioma":"언어"});
 Object.assign(TOUR_PAGE.de,{"Idioma":"Sprache"});
 
+const isAkumalPage=window.location.pathname.indexOf('/tours/cenote-turtles-beach-club')===0;
 let observer=null;
 
 const AKUMAL_ALT={
@@ -1155,7 +1156,7 @@ de:{
 };
 
 function apply(root=document.body){
- if(observer)observer.disconnect();
+ if(observer&&isAkumalPage)observer.disconnect();
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
  const inlineTags=new Set(["A","ABBR","B","BDI","BDO","CITE","CODE","EM","I","LABEL","MARK","Q","S","SMALL","SPAN","STRONG","SUB","SUP","U","BR"]);
