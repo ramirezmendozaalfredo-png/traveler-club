@@ -1,7 +1,7 @@
 const BASE = "https://traveler-club.com";
 function clean(value) { return String(value ?? "").trim(); }
 function slug(value) {
-  return clean(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  return clean(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 function escXml(value) {
@@ -11,7 +11,7 @@ function escXml(value) {
 function landingPath(row, fallbackId) {
   const name = clean(row["Nombre comercial del tour"] || row.Nombre || row.Tour || fallbackId);
   const id = clean(row["ID interno"] || row.ID || fallbackId);
-  const normalized = name.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const normalized = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   if (normalized.includes("cenote") &&
       (normalized.includes("turtle") || normalized.includes("tortuga")) &&
       (normalized.includes("beach") || normalized.includes("club de playa"))) {
