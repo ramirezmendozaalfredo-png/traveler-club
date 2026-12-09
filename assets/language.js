@@ -1042,6 +1042,36 @@ Object.assign(TOUR_PAGE.pt,{
 "Cancún y Riviera Maya.":"Cancún e Riviera Maya."
 });
 
+
+/* Completar etiquetas visibles de Akumal que aparecen como fragmentos independientes. */
+Object.assign(TOUR_PAGE.ru,{
+"total por adulto · aprox. $3,530 MXN":"за взрослого · около 3 530 MXN",
+"US$159 total por niño · aprox. $3,140 MXN":"159 долларов США за ребёнка · около 3 140 MXN",
+"Así se vive":"Как проходит экскурсия",
+"Tres paradas, tres formas de disfrutar la Riviera Maya":"Три остановки — три способа насладиться Ривьерой-Майя",
+"01 · CENOTE MAYA":"01 · МАЙЯНСКИЙ СЕНОТ",
+"02 · AKUMAL":"02 · АКУМАЛЬ",
+"03 · BEACH CLUB":"03 · ПЛЯЖНЫЙ КЛУБ"
+});
+Object.assign(TOUR_PAGE.pl,{
+"total por adulto · aprox. $3,530 MXN":"za osobę dorosłą · ok. 3 530 MXN",
+"US$159 total por niño · aprox. $3,140 MXN":"159 USD za dziecko · ok. 3 140 MXN",
+"Así se vive":"Jak wygląda wycieczka",
+"Tres paradas, tres formas de disfrutar la Riviera Maya":"Trzy przystanki i trzy sposoby na odkrywanie Riwiery Majów",
+"01 · CENOTE MAYA":"01 · MAJAŃSKIE CENOTE",
+"02 · AKUMAL":"02 · AKUMAL",
+"03 · BEACH CLUB":"03 · KLUB PLAŻOWY"
+});
+Object.assign(TOUR_PAGE.ko,{
+"total por adulto · aprox. $3,530 MXN":"성인 1인 · 약 3,530 MXN",
+"US$159 total por niño · aprox. $3,140 MXN":"어린이 1인 US$159 · 약 3,140 MXN",
+"Así se vive":"투어 진행 방식",
+"Tres paradas, tres formas de disfrutar la Riviera Maya":"리비에라 마야를 즐기는 세 가지 코스",
+"01 · CENOTE MAYA":"01 · 마야 세노테",
+"02 · AKUMAL":"02 · 아쿠말",
+"03 · BEACH CLUB":"03 · 비치 클럽"
+});
+
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
