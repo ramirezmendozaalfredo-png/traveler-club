@@ -1051,10 +1051,10 @@ function apply(root=document.body){
   return Array.from(el.querySelectorAll("*")).every(child=>inlineTags.has(child.tagName));
  });
  /* Restaurar el HTML original antes de cada cambio de idioma evita traducciones encadenadas. */
- candidates.forEach(el=>{if(el.__tcOriginalHTML!==undefined)el.innerHTML=el.__tcOriginalHTML;else el.__tcOriginalHTML=el.innerHTML;});
+ candidates.forEach(el=>{if(el.__tcOriginalHTML!==undefined)el.innerHTML=el.__tcOriginalHTML;else{el.__tcOriginalHTML=el.innerHTML;el.__tcOriginalText=el.textContent||"";}});
  if(l!=="es"){
   for(let i=candidates.length-1;i>=0;i--){
-   const el=candidates[i],raw=el.textContent||"",key=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
+   const el=candidates[i],raw=el.__tcOriginalText||"",key=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
    if(Object.prototype.hasOwnProperty.call(m,key))el.textContent=m[key];
   }
  }
