@@ -28,12 +28,17 @@ function items(value) {
 function tcNorm(s){return clean(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 function tcLocalized(row,bases,lang){
  if(lang==="es")return "";
- const code=lang.toUpperCase(),candidates=[];
- for(const b of bases)candidates.push(b+" "+code,b+" ("+code+")",code+" "+b,b+" "+lang,b+" ("+lang+")");
- const en={"Descripción corta para vendedores":["Short description","Short description for sellers"],"Descripción corta":["Short description"],"Descripción completa":["Full description","Long description"],"Incluye":["Includes","What's included"],"No incluye":["Excludes","Not included"],"Política de cancelación":["Cancellation policy"],"Itinerario":["Itinerary","Stops","Activities"],"Requisitos":["Requirements","Restrictions","Recommendations"]};
- for(const b of bases)for(const e of (en[b]||[]))candidates.push(e+" "+code,e+" ("+code+")");
+ const code=lang.toUpperCase(),names={en:["English","Inglés","Ingles"],fr:["French","Francés","Francais"],pt:["Portuguese","Portugués","Portugues"],de:["German","Alemán","Aleman"],ru:["Russian","Ruso"],pl:["Polish","Polaco"],ko:["Korean","Coreano"]};
+ const candidates=[];
+ for(const b of bases){
+  candidates.push(b+" "+code,b+" ("+code+")",code+" "+b,b+" "+lang,b+" ("+lang+")",b+" - "+code,code+" - "+b,b+"_"+code);
+  for(const n of (names[lang]||[]))candidates.push(b+" "+n,b+" ("+n+")",n+" "+b,b+" - "+n);
+ }
+ const en={"Descripción corta para vendedores":["Short description","Short description for sellers"],"Descripción corta":["Short description"],"Descripción":["Description"],"Descripción completa":["Full description","Long description"],"Descripción larga":["Long description","Full description"],"Incluye":["Includes","What's included"],"Qué incluye":["Includes","What's included"],"No incluye":["Excludes","Not included"],"Política de cancelación":["Cancellation policy"],"Itinerario":["Itinerary","Stops","Activities"],"Requisitos":["Requirements","Restrictions","Recommendations"],"Nombre comercial del tour":["Tour name","Commercial tour name"],"Duración":["Duration"],"Edad mínima":["Minimum age","Age requirement"],"Destino / zona":["Destination","Location"],"Titular de beneficio":["Benefit headline","Main benefit"]};
+ for(const b of bases)for(const e of (en[b]||[]))candidates.push(e+" "+code,e+" ("+code+")",code+" "+e);
  const headers=new Map(Object.keys(row||{}).map(k=>[tcNorm(k),k]));
- for(const c of candidates){const k=headers.get(tcNorm(c));if(k&&clean(row[k]))return clean(row[k]);}return "";
+ for(const c of candidates){const k=headers.get(tcNorm(c));if(k&&clean(row[k]))return clean(row[k]);}
+ return "";
 }
 function tcPack(row,bases,value,list){const out={es:list?items(value):clean(value)};for(const l of ["en","fr","pt","de","ru","pl","ko"]){const v=tcLocalized(row,bases,l);if(v)out[l]=list?items(v):v;}return out;}
 function isPublishable(row) {
@@ -95,10 +100,19 @@ function render(row, id) {
   const cancellationPolicy = pick(row, "Política de cancelación", "Politica de cancelacion", "Condiciones de cancelación", "Condiciones de cancelacion") ||
     "Las condiciones de cambios, cancelación y reembolso dependen del operador. Solicita la política específica por escrito antes de realizar el pago.";
   const tcContent=isPilot?{}:{
+    name:tcPack(row,["Nombre comercial del tour","Nombre","Tour"],name,false),
+    category:tcPack(row,["Categoría","Categoria"],category,false),
+    destination:tcPack(row,["Destino / zona","Destino","Ubicación"],destination,false),
     short:tcPack(row,["Descripción corta para vendedores","Descripción corta","Descripción"],short,false),
-    full:tcPack(row,["Descripción completa","Descripción larga"],full,false),
+    full:tcPack(row,["Descripción completa","Descripción larga","Itinerario","Detalle del tour"],full,false),
+    duration:tcPack(row,["Duración","Duracion","Duración del tour"],duration,false),
+    age:tcPack(row,["Edad mínima","Edad","Restricción de edad"],age,false),
+    operation:tcPack(row,["Zona de operación","Punto de salida","Salida","Punto de encuentro"],operation,false),
+    fitYes:tcPack(row,["Ideal para","Para quién es","Perfil ideal"],fitYes,false),
+    fitNo:tcPack(row,["No recomendado para","No es para","Restricciones"],fitNo,false),
+    priceBreakdown:tcPack(row,["Desglose de precio","Notas de precio","Cuota adicional","Condiciones de precio"],priceBreakdown,false),
     includes:tcPack(row,["Incluye","Qué incluye","Que incluye","Servicios incluidos"],includes,true),
-    excludes:tcPack(row,["No incluye","No incluido"],excludes,true),
+    excludes:tcPack(row,["No incluye","No incluido","No incluído"],excludes,true),
     cancellation:tcPack(row,["Política de cancelación","Politica de cancelacion","Condiciones de cancelación"],cancellationPolicy,false),
     itinerary:tcPack(row,["Itinerario","Paradas","Actividades"],itinerary,true),
     requirements:tcPack(row,["Requisitos","Restricciones","Recomendaciones"],requirements,true)
@@ -182,7 +196,7 @@ function render(row, id) {
     '</style></head><body><header><a class="logo" href="/"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions"></a><nav class="nav"><a href="/">Inicio</a><a href="/tours/">Todos los tours</a><a href="/riviera-maya/">Riviera Maya</a><a href="/#contacto">Contacto</a></nav><div class="header-actions"><a class="header-quote" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">Cotizar</a><button class="header-recommend" type="button" data-tc-recommend>Compartir</button></div></header>' +
     '<section class="hero">' + (heroPhoto ? '<img class="hero-bg" src="' + esc(heroPhoto) + '" alt="" aria-hidden="true" fetchpriority="high" decoding="async" onerror="this.remove()">' : '') + '<div class="inner"><span class="eyebrow">' + esc(category) + (destination ? ' · ' + esc(destination) : '') + '</span><h1>' + esc(heroTitle) + '</h1><p' + tcAttr("short") + '>' + esc(short) + '</p><div class="facts">' + facts.map(x => '<span>' + esc(x) + '</span>').join("") + '</div>' +
     priceDisplay + (priceBreakdown ? '<p class="price-note">' + esc(priceBreakdown) + '</p>' : '') + '<div class="hero-actions"><a class="btn primary" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">Cotizar por WhatsApp →</a><button class="btn recommend" type="button" data-tc-recommend>Compartir</button></div><p class="affiliate-note" data-tc-affiliate-note hidden></p><div class="trust"><span>✓ Atención personalizada</span><span>✓ Confirmación antes de reservar</span></div></div></section><main><a class="back" href="/tours/">← Volver a todos los tours</a>' +
-    detailSection + (gallery ? '<section class="section"><span class="kicker">Conoce la experiencia</span><h2>Imagina tu próximo día en el Caribe</h2>' + gallery + '</section>' : '') +
+    detailSection + (gallery ? '<section class="section"><h2>Imagina tu próximo día en el Caribe</h2>' + gallery + '</section>' : '') +
     itinerarySection + includeSection + fitSection + videoHtml + faqHtml +
     '<section class="cta"><div><span class="eyebrow">TRAVELER CLUB SOLUTIONS</span><h2>¿Listo para vivir esta experiencia?</h2><p>Envíanos tu fecha, hotel y número de viajeros. Te confirmamos tarifa, disponibilidad y condiciones antes de reservar.</p></div><div class="cta-actions"><a class="btn primary" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">Cotizar →</a><button class="btn recommend" type="button" data-tc-recommend>Compartir</button></div></section></main><div class="sticky"><a data-tc-quote href="' + esc(wa) + '">Cotizar' + (adultPrice ? ' · ' + esc(adultPrice) : '') + '</a><button class="btn recommend" type="button" data-tc-recommend>Compartir</button></div>' +
     tcScript +
