@@ -99,6 +99,8 @@ function render(row, id) {
     (pick(row, "Titular de beneficio", "Titular comercial", "Titular para landing", "Beneficio principal") || name);
   const cancellationPolicy = pick(row, "Política de cancelación", "Politica de cancelacion", "Condiciones de cancelación", "Condiciones de cancelacion") ||
     "Las condiciones de cambios, cancelación y reembolso dependen del operador. Solicita la política específica por escrito antes de realizar el pago.";
+  const fitYes = isPilot ? "Te gusta nadar, descubrir paisajes naturales, practicar snorkel y combinar aventura con descanso en la playa." : pick(row, "Ideal para", "Para quién es", "Perfil ideal");
+  const fitNo = isPilot ? "No es la mejor opción para personas con movilidad reducida o que no se sientan cómodas en el agua. Consulta condiciones de salud y seguridad con el operador." : pick(row, "No recomendado para", "No es para", "Restricciones");
   const tcContent=isPilot?{}:{
     name:tcPack(row,["Nombre comercial del tour","Nombre","Tour"],name,false),
     hero:tcPack(row,["Titular de beneficio","Titular comercial","Titular para landing","Beneficio principal"],heroTitle,false),
@@ -157,8 +159,6 @@ function render(row, id) {
     '<img src="' + esc(p) + '" alt="' + esc(name) + ' · imagen ' + (i+1) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">').join("") + '</div>' : "";
   const itinerarySection = itinerary.length ? '<section class="section"><span class="kicker">Así se vive</span><h2>Momentos de tu experiencia</h2><div class="story-grid"' + tcAttr("itinerary") + ' data-tc-i18n-list="story">' + itinerary.map((step,i) => '<article class="story-card"><span class="step">' + String(i+1).padStart(2,"0") + '</span><p>' + esc(step) + '</p></article>').join("") + '</div></section>' : "";
   const detailSection = full ? '<section class="section"><span class="kicker">Conoce la experiencia</span><h2>Una experiencia para recordar</h2><p class="lead"' + tcAttr("full") + '>' + esc(full) + '</p></section>' : "";
-  const fitYes = isPilot ? "Te gusta nadar, descubrir paisajes naturales, practicar snorkel y combinar aventura con descanso en la playa." : pick(row, "Ideal para", "Para quién es", "Perfil ideal");
-  const fitNo = isPilot ? "No es la mejor opción para personas con movilidad reducida o que no se sientan cómodas en el agua. Consulta condiciones de salud y seguridad con el operador." : pick(row, "No recomendado para", "No es para", "Restricciones");
   const fitSection = (fitYes || fitNo) ? '<section class="section"><span class="kicker">Antes de elegir</span><h2>¿Esta experiencia es para ti?</h2><div class="fit-grid">' + (fitYes ? '<article class="panel"><h3>Te va a encantar si…</h3><p>' + esc(fitYes) + '</p></article>' : '') + (fitNo ? '<article class="panel"><h3>Ten en cuenta si…</h3><p>' + esc(fitNo) + '</p></article>' : '') + '</div></section>' : "";
   const includeSection = '<section class="section included"><div class="panel"><span class="kicker">Tu experiencia</span><h2>¿Qué incluye?</h2><div' + tcAttr("includes") + '>' + listHtml(includes) + '</div></div>' +
     '<div class="panel"><span class="kicker">Antes de reservar</span><h2>Información importante</h2>' +
