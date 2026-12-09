@@ -722,7 +722,7 @@ de:{
 };
 for(const [lang,dict] of Object.entries(AKUMAL_VISIBLE_PATCH)){TOUR_PAGE[lang]=Object.assign(TOUR_PAGE[lang]||{},dict);}
 
-const get=()=>{try{const saved=localStorage.getItem(K);if(saved)return saved;}catch(e){}const match=document.cookie.match(/(?:^|;\s*)tc-language=([^;]+)/);return match?decodeURIComponent(match[1]):"es";};
+const get=()=>{const match=document.cookie.match(/(?:^|;\\s*)tc-language=([^;]+)/);if(match)return decodeURIComponent(match[1]);try{const saved=localStorage.getItem(K);if(saved)return saved;}catch(e){}return "es";};
  const setLanguage=value=>{try{localStorage.setItem(K,value);}catch(e){}document.cookie="tc-language="+encodeURIComponent(value)+"; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure";};
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
