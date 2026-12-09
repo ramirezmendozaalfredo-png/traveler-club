@@ -11,12 +11,8 @@ function escXml(value) {
 function landingPath(row, fallbackId) {
   const name = clean(row["Nombre comercial del tour"] || row.Nombre || row.Tour || fallbackId);
   const id = clean(row["ID interno"] || row.ID || fallbackId);
-  const normalized = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  if (normalized.includes("cenote") &&
-      (normalized.includes("turtle") || normalized.includes("tortuga")) &&
-      (normalized.includes("beach") || normalized.includes("club de playa"))) {
-    return "/tours/cenote-turtles-beach-club/";
-  }
+  // Solo CA-016 conserva la URL del piloto aprobado; los demás tours mantienen su URL única.
+  if (id.toUpperCase() === "CA-016") return "/tours/cenote-turtles-beach-club/";
   return "/tours/" + slug(name) + "-" + slug(id) + "/";
 }
 export async function onRequestGet({ env }) {
