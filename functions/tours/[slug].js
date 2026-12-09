@@ -146,9 +146,13 @@ function render(row, id) {
     '<section class="cta"><div><span class="eyebrow">TRAVELER CLUB SOLUTIONS</span><h2>¿Listo para vivir esta experiencia?</h2><p>Envíanos tu fecha, hotel y número de viajeros. Te confirmamos tarifa, disponibilidad y condiciones antes de reservar.</p></div><div class="cta-actions"><a class="btn primary" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">Cotizar →</a><button class="btn recommend" type="button" data-tc-recommend>Recomendar</button></div></section></main><div class="sticky"><a data-tc-quote href="' + esc(wa) + '">Cotizar' + (adultPrice ? ' · ' + esc(adultPrice) : '') + '</a><button class="btn recommend" type="button" data-tc-recommend>Recomendar</button></div>' +
     '<div id="tc-site-footer"></div><script src="/assets/language.js?v=20261208-3" defer></script><script src="/assets/site-footer.js" defer></script><script src="/assets/affiliate.js" defer></script></body></html>';
 }
-export async function onRequestGet({ env, params }) {
-  if (!env.DB) return new Response("D1 no está enlazada.", { status: 503 });
+export async function onRequestGet(context) {
+  const { env, params } = context;
   const requested = clean(params?.slug);
+  // El piloto tiene una landing estática editorial. Evita que el renderizador D1
+  // intercepte esta URL y muestre la plantilla antigua; deja pasar al asset de Pages.
+  if (requested === "cenote-turtles-beach-club") return context.next();
+  if (!env.DB) return new Response("D1 no está enlazada.", { status: 503 });
   if (!requested) return new Response("Página no encontrada.", { status: 404 });
   try {
     const result = await env.DB.prepare("SELECT id, row_json FROM tours WHERE active = 1").all();
