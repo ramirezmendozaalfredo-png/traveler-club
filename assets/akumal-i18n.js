@@ -25,7 +25,7 @@ function translateText(raw,dict,keys){
  if(Object.prototype.hasOwnProperty.call(dict,trimmed))return raw.replace(raw.trim(),dict[trimmed]);
  let out=raw;
  for(const key of keys){
-  if(key.length<8||!/[\\s:¿?¡!.,;()]/.test(key))continue;
+  if(key.length<8||!/[\s:¿?¡!.,;()]/.test(key))continue;
   if(!out.includes(key))continue;
   out=out.replace(new RegExp(escapeRegExp(key),"g"),dict[key]);
  }
