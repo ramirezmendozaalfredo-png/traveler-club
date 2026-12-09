@@ -1044,13 +1044,26 @@ Object.assign(TOUR_PAGE.pt,{
 
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
+ /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
+ const inlineTags=new Set(["A","ABBR","B","BDI","BDO","CITE","CODE","EM","I","LABEL","MARK","Q","S","SMALL","SPAN","STRONG","SUB","SUP","U","BR"]);
+ const candidates=Array.from(root.querySelectorAll("*")).filter(el=>{
+  if(!el.children.length)return false;
+  return Array.from(el.querySelectorAll("*")).every(child=>inlineTags.has(child.tagName));
+ });
+ /* Restaurar el HTML original antes de cada cambio de idioma evita traducciones encadenadas. */
+ candidates.forEach(el=>{if(el.__tcOriginalHTML!==undefined)el.innerHTML=el.__tcOriginalHTML;else el.__tcOriginalHTML=el.innerHTML;});
+ if(l!=="es"){
+  for(let i=candidates.length-1;i>=0;i--){
+   const el=candidates[i],raw=el.textContent||"",key=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
+   if(Object.prototype.hasOwnProperty.call(m,key))el.textContent=m[key];
+  }
+ }
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){
   if(!n.__tcOriginal)n.__tcOriginal=n.nodeValue;
-  const raw=n.__tcOriginal, key=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
-  const translated=l==="es"?raw:(m[key]!==undefined?m[key]:raw);
+  const raw=n.__tcOriginal,key=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
   if(l==="es")n.nodeValue=raw;
-  else if(m[key]!==undefined)n.nodeValue=raw.replace(raw.trim(),m[key]);
+  else if(Object.prototype.hasOwnProperty.call(m,key))n.nodeValue=raw.replace(raw.trim(),m[key]);
  }
  document.documentElement.lang=l;
  const selector=document.getElementById("tcLanguageSelect");
