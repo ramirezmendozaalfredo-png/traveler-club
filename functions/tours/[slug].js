@@ -47,12 +47,25 @@ function render(row, id) {
   const child = pick(row, "Precio público niño", "Precio niño", "Precio menor");
   const currency = pick(row, "Moneda", "Divisa") || "USD";
   const unit = pick(row, "Unidad de cobro", "Unidad") || "por persona";
-  const photosRaw = items(pick(row, "Fotos (enlace)", "Galería de fotos", "Galeria de fotos"));
-  const photos = [
-    imageUrl(pick(row, "Foto principal", "Imagen", "URL imagen", "Fotografía")) || imageUrl(photosRaw[0]),
-    imageUrl(pick(row, "Foto secundaria", "Imagen 2", "Foto 2")) || imageUrl(photosRaw[1]),
-    imageUrl(pick(row, "Foto terciaria", "Imagen 3", "Foto 3")) || imageUrl(photosRaw[2])
-  ].filter(Boolean);
+  // Recupera fotografías desde cualquier columna cuyo encabezado identifique una imagen.
+  // Así el generador no depende de que la hoja use un único nombre exacto para la columna.
+  const photoHeader = /(foto|fotograf|imagen|image|photo|galer[ií]a)/i;
+  const photoCandidates = [];
+  const addPhoto = value => {
+    for (const candidate of items(value)) {
+      const url = imageUrl(candidate);
+      if (url && !photoCandidates.includes(url)) photoCandidates.push(url);
+    }
+  };
+  // Primero respeta los campos estándar y después detecta encabezados alternativos.
+  addPhoto(pick(row, "Foto principal", "Imagen", "URL imagen", "Fotografía"));
+  addPhoto(pick(row, "Foto secundaria", "Imagen 2", "Foto 2"));
+  addPhoto(pick(row, "Foto terciaria", "Imagen 3", "Foto 3"));
+  addPhoto(pick(row, "Fotos (enlace)", "Galería de fotos", "Galeria de fotos"));
+  for (const [header, value] of Object.entries(row || {})) {
+    if (photoHeader.test(header)) addPhoto(value);
+  }
+  const photos = photoCandidates.slice(0, 8);
 
   let includes = items(pick(row, "Incluye", "Qué incluye", "Que incluye", "Servicios incluidos"));
   const excludes = items(pick(row, "No incluye", "No incluido", "No incluído"));
