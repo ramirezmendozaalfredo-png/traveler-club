@@ -7,12 +7,10 @@ function slug(value) {
 }
 function landingPath(row, id) {
   const name = String(row["Nombre comercial del tour"] || row.Nombre || id);
-  const normalized = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  if (normalized.includes("cenote") &&
-      (normalized.includes("turtle") || normalized.includes("tortuga")) &&
-      (normalized.includes("beach") || normalized.includes("club de playa"))) {
-    return "/tours/cenote-turtles-beach-club/";
-  }
+  // Solo el registro CA-016 conserva la URL del piloto aprobado.
+  // Otros tours con palabras similares deben conservar su slug e ID propios.
+  const internalId = String(row["ID interno"] || row.ID || id).trim().toUpperCase();
+  if (internalId === "CA-016") return "/tours/cenote-turtles-beach-club/";
   return "/tours/" + slug(name) + "-" + slug(id) + "/";
 }
 export async function onRequestGet({ env }) {
