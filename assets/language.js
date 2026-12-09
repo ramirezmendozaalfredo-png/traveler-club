@@ -591,6 +591,137 @@ for(const [lang,dict] of Object.entries(AKUMAL_FULL)){
  if(extras["Los servicios no mencionados como incluidos deben confirmarse antes de reservar."])Object.assign(TOUR_PAGE[lang],extras);
 }
 
+/* Final visible-text coverage for Akumal landing. */
+const AKUMAL_VISIBLE_PATCH={
+en:{
+"🌐 Idioma":"🌐 Language",
+"Descubre un cenote maya, observa tortugas marinas en su hábitat natural en Akumal y relájate frente al Caribe.":"Discover a Mayan cenote, observe sea turtles in their natural habitat in Akumal, and relax by the Caribbean Sea.",
+"En una sola salida disfruta un cenote de aguas cristalinas, snorkel guiado en Akumal y un almuerzo junto al mar. Transporte, guía y equipo incluidos para que tú solo te ocupes de disfrutar.":"Enjoy a crystal-clear cenote, guided snorkeling in Akumal, and lunch by the sea in one trip. Transportation, a guide, and equipment are included so you can simply enjoy the experience.",
+"✓ Transporte redondo incluido":"✓ Round-trip transportation included",
+"✓ Guía bilingüe":"✓ Bilingual guide",
+"✓ Equipo de snorkel":"✓ Snorkeling equipment",
+"✓ Almuerzo incluido":"✓ Lunch included",
+"← Volver a todos los tours":"← Back to all tours",
+"US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"US$179 total (US$169 + US$10 fee), approx. MXN $3,530.",
+"US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"US$159 total (US$149 + US$10 fee), approx. MXN $3,140.",
+"Cancún y Riviera Maya.":"Cancún and the Riviera Maya.",
+"transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"round-trip transportation, guide, site access, snorkeling, life jacket, snack, water, and lunch at the beach club.",
+"bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"additional drinks (including alcoholic beverages), photos, tips, or personal purchases.",
+"Sumérgete en aguas cristalinas":"Dive into crystal-clear waters",
+"Observa tortugas en su hábitat":"Observe turtles in their natural habitat",
+"Termina el día frente al mar":"End the day by the sea"
+},
+fr:{
+"🌐 Idioma":"🌐 Langue",
+"Descubre un cenote maya, observa tortugas marinas en su hábitat natural en Akumal y relájate frente al Caribe.":"Découvrez un cénote maya, observez les tortues marines dans leur habitat naturel à Akumal et détendez-vous face aux Caraïbes.",
+"En una sola salida disfruta un cenote de aguas cristalinas, snorkel guiado en Akumal y un almuerzo junto al mar. Transporte, guía y equipo incluidos para que tú solo te ocupes de disfrutar.":"Profitez en une seule sortie d’un cénote aux eaux cristallines, d’une séance de snorkeling guidée à Akumal et d’un déjeuner au bord de la mer. Transport, guide et équipement inclus.",
+"✓ Transporte redondo incluido":"✓ Transport aller-retour inclus",
+"✓ Guía bilingüe":"✓ Guide bilingue",
+"✓ Equipo de snorkel":"✓ Équipement de snorkeling",
+"✓ Almuerzo incluido":"✓ Déjeuner inclus",
+"← Volver a todos los tours":"← Retour à toutes les excursions",
+"US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"179 US$ au total (169 US$ + frais de 10 US$), environ 3 530 MXN.",
+"US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"159 US$ au total (149 US$ + frais de 10 US$), environ 3 140 MXN.",
+"Cancún y Riviera Maya.":"Cancún et la Riviera Maya.",
+"transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"transport aller-retour, guide, accès au site, snorkeling, gilet de sauvetage, collation, eau et déjeuner au beach club.",
+"bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"boissons supplémentaires (y compris alcoolisées), photos, pourboires ou achats personnels.",
+"Sumérgete en aguas cristalinas":"Plongez dans des eaux cristallines",
+"Observa tortugas en su hábitat":"Observez les tortues dans leur habitat",
+"Termina el día frente al mar":"Terminez la journée face à la mer"
+},
+pt:{
+"🌐 Idioma":"🌐 Idioma",
+"Descubre un cenote maya, observa tortugas marinas en su hábitat natural en Akumal y relájate frente al Caribe.":"Conheça um cenote maia, observe tartarugas marinhas em seu habitat natural em Akumal e relaxe de frente para o Caribe.",
+"En una sola salida disfruta un cenote de aguas cristalinas, snorkel guiado en Akumal y un almuerzo junto al mar. Transporte, guía y equipo incluidos para que tú solo te ocupes de disfrutar.":"Em um único passeio, aproveite um cenote de águas cristalinas, snorkel guiado em Akumal e almoço à beira-mar. Transporte, guia e equipamento incluídos.",
+"✓ Transporte redondo incluido":"✓ Transporte de ida e volta incluído",
+"✓ Guía bilingüe":"✓ Guia bilíngue",
+"✓ Equipo de snorkel":"✓ Equipamento de snorkel",
+"✓ Almuerzo incluido":"✓ Almoço incluído",
+"← Volver a todos los tours":"← Voltar para todos os passeios",
+"US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"US$179 no total (US$169 + taxa de US$10), aprox. MXN $3.530.",
+"US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"US$159 no total (US$149 + taxa de US$10), aprox. MXN $3.140.",
+"Cancún y Riviera Maya.":"Cancún e Riviera Maya.",
+"transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"transporte de ida e volta, guia, acesso ao local, snorkel, colete salva-vidas, lanche, água e almoço no beach club.",
+"bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"bebidas extras (inclusive alcoólicas), fotos, gorjetas ou compras pessoais.",
+"Sumérgete en aguas cristalinas":"Mergulhe em águas cristalinas",
+"Observa tortugas en su hábitat":"Observe tartarugas em seu habitat",
+"Termina el día frente al mar":"Termine o dia de frente para o mar"
+},
+ru:{
+"🌐 Idioma":"🌐 Язык",
+"Descubre un cenote maya, observa tortugas marinas en su hábitat natural en Akumal y relájate frente al Caribe.":"Откройте для себя майянский сенот, понаблюдайте за морскими черепахами в их естественной среде в Акумале и отдохните у Карибского моря.",
+"En una sola salida disfruta un cenote de aguas cristalinas, snorkel guiado en Akumal y un almuerzo junto al mar. Transporte, guía y equipo incluidos para que tú solo te ocupes de disfrutar.":"За одну поездку вы посетите сенот с кристально чистой водой, займётесь сноркелингом с гидом в Акумале и пообедаете у моря. Трансфер, гид и оборудование включены.",
+"✓ Transporte redondo incluido":"✓ Трансфер туда и обратно включён",
+"✓ Guía bilingüe":"✓ Двуязычный гид",
+"✓ Equipo de snorkel":"✓ Оборудование для сноркелинга",
+"✓ Almuerzo incluido":"✓ Обед включён",
+"← Volver a todos los tours":"← Ко всем экскурсиям",
+"US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Итого 179 US$ (169 US$ + сбор 10 US$), примерно 3 530 MXN.",
+"US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Итого 159 US$ (149 US$ + сбор 10 US$), примерно 3 140 MXN.",
+"Cancún y Riviera Maya.":"Канкун и Ривьера-Майя.",
+"transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"трансфер туда и обратно, гид, вход на территорию, сноркелинг, спасательный жилет, перекус, вода и обед в пляжном клубе.",
+"bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"дополнительные напитки (в том числе алкогольные), фотографии, чаевые и личные покупки.",
+"Sumérgete en aguas cristalinas":"Погрузитесь в кристально чистую воду",
+"Observa tortugas en su hábitat":"Понаблюдайте за черепахами в их среде обитания",
+"Termina el día frente al mar":"Завершите день у моря"
+},
+pl:{
+"🌐 Idioma":"🌐 Język",
+"Descubre un cenote maya, observa tortugas marinas en su hábitat natural en Akumal y relájate frente al Caribe.":"Odkryj majański cenote, obserwuj żółwie morskie w ich naturalnym środowisku w Akumal i odpocznij nad Morzem Karaibskim.",
+"En una sola salida disfruta un cenote de aguas cristalinas, snorkel guiado en Akumal y un almuerzo junto al mar. Transporte, guía y equipo incluidos para que tú solo te ocupes de disfrutar.":"Podczas jednej wycieczki odwiedzisz cenote o krystalicznie czystej wodzie, weźmiesz udział w snorkelingu z przewodnikiem w Akumal i zjesz lunch nad morzem. Transport, przewodnik i sprzęt są w cenie.",
+"✓ Transporte redondo incluido":"✓ Transport w obie strony w cenie",
+"✓ Guía bilingüe":"✓ Dwujęzyczny przewodnik",
+"✓ Equipo de snorkel":"✓ Sprzęt do snorkelingu",
+"✓ Almuerzo incluido":"✓ Lunch w cenie",
+"← Volver a todos los tours":"← Wróć do wszystkich wycieczek",
+"US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Łącznie 179 USD (169 USD + opłata 10 USD), około 3530 MXN.",
+"US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Łącznie 159 USD (149 USD + opłata 10 USD), około 3140 MXN.",
+"Cancún y Riviera Maya.":"Cancún i Riviera Maya.",
+"transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"transport w obie strony, przewodnik, wstęp na teren atrakcji, snorkeling, kamizelka ratunkowa, przekąska, woda i lunch w beach clubie.",
+"bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"dodatkowe napoje (w tym alkoholowe), zdjęcia, napiwki ani zakupy osobiste.",
+"Sumérgete en aguas cristalinas":"Zanurz się w krystalicznie czystej wodzie",
+"Observa tortugas en su hábitat":"Obserwuj żółwie w ich naturalnym środowisku",
+"Termina el día frente al mar":"Zakończ dzień nad morzem"
+},
+ko:{
+"🌐 Idioma":"🌐 언어",
+"Descubre un cenote maya, observa tortugas marinas en su hábitat natural en Akumal y relájate frente al Caribe.":"마야 세노테를 탐험하고 아쿠말의 자연 서식지에서 바다거북을 관찰한 뒤 카리브해 앞에서 휴식을 즐겨보세요.",
+"En una sola salida disfruta un cenote de aguas cristalinas, snorkel guiado en Akumal y un almuerzo junto al mar. Transporte, guía y equipo incluidos para que tú solo te ocupes de disfrutar.":"하루 일정으로 맑은 물의 세노테, 아쿠말 가이드 스노클링, 바닷가 점심을 모두 즐겨보세요. 교통편, 가이드, 장비가 포함되어 있습니다.",
+"✓ Transporte redondo incluido":"✓ 왕복 교통편 포함",
+"✓ Guía bilingüe":"✓ 이중 언어 가이드",
+"✓ Equipo de snorkel":"✓ 스노클링 장비",
+"✓ Almuerzo incluido":"✓ 점심 포함",
+"← Volver a todos los tours":"← 전체 투어로 돌아가기",
+"US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"총 US$179 (US$169 + 수수료 US$10), 약 MXN $3,530.",
+"US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"총 US$159 (US$149 + 수수료 US$10), 약 MXN $3,140.",
+"Cancún y Riviera Maya.":"칸쿤 및 리비에라 마야.",
+"transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"왕복 교통편, 가이드, 입장, 스노클링, 구명조끼, 간식, 물, 비치 클럽 점심.",
+"bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"추가 음료(주류 포함), 사진, 팁 및 개인 구매는 포함되지 않습니다.",
+"Sumérgete en aguas cristalinas":"맑고 투명한 물속으로 뛰어들어 보세요",
+"Observa tortugas en su hábitat":"자연 서식지의 바다거북을 관찰하세요",
+"Termina el día frente al mar":"바다를 바라보며 하루를 마무리하세요"
+},
+de:{
+"🌐 Idioma":"🌐 Sprache",
+"Descubre un cenote maya, observa tortugas marinas en su hábitat natural en Akumal y relájate frente al Caribe.":"Entdecken Sie eine Maya-Cenote, beobachten Sie Meeresschildkröten in ihrem natürlichen Lebensraum in Akumal und entspannen Sie am Karibischen Meer.",
+"En una sola salida disfruta un cenote de aguas cristalinas, snorkel guiado en Akumal y un almuerzo junto al mar. Transporte, guía y equipo incluidos para que tú solo te ocupes de disfrutar.":"Erleben Sie bei einem Ausflug eine Cenote mit kristallklarem Wasser, geführtes Schnorcheln in Akumal und ein Mittagessen am Meer. Transport, Reiseleitung und Ausrüstung sind inklusive.",
+"✓ Transporte redondo incluido":"✓ Hin- und Rücktransfer inklusive",
+"✓ Guía bilingüe":"✓ Zweisprachiger Guide",
+"✓ Equipo de snorkel":"✓ Schnorchelausrüstung",
+"✓ Almuerzo incluido":"✓ Mittagessen inklusive",
+"← Volver a todos los tours":"← Zurück zu allen Ausflügen",
+"US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Insgesamt 179 US-Dollar (169 US-Dollar + 10 US-Dollar Gebühr), ca. 3.530 MXN.",
+"US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Insgesamt 159 US-Dollar (149 US-Dollar + 10 US-Dollar Gebühr), ca. 3.140 MXN.",
+"Cancún y Riviera Maya.":"Cancún und Riviera Maya.",
+"transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"Hin- und Rücktransfer, Guide, Eintritt, Schnorcheln, Schwimmweste, Snack, Wasser und Mittagessen im Beach Club.",
+"bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"zusätzliche Getränke (einschließlich alkoholischer Getränke), Fotos, Trinkgelder oder persönliche Einkäufe.",
+"Sumérgete en aguas cristalinas":"Tauchen Sie in kristallklares Wasser ein",
+"Observa tortugas en su hábitat":"Beobachten Sie Schildkröten in ihrem natürlichen Lebensraum",
+"Termina el día frente al mar":"Lassen Sie den Tag am Meer ausklingen"
+}
+};
+for(const [lang,dict] of Object.entries(AKUMAL_VISIBLE_PATCH)){TOUR_PAGE[lang]=Object.assign(TOUR_PAGE[lang]||{},dict);}
+
 const get=()=>{try{const saved=localStorage.getItem(K);if(saved)return saved;}catch(e){}const match=document.cookie.match(/(?:^|;\s*)tc-language=([^;]+)/);return match?decodeURIComponent(match[1]):"es";};
  const setLanguage=value=>{try{localStorage.setItem(K,value);}catch(e){}document.cookie="tc-language="+encodeURIComponent(value)+"; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure";};
 function apply(root=document.body){
@@ -598,7 +729,7 @@ function apply(root=document.body){
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){
   if(!n.__tcOriginal)n.__tcOriginal=n.nodeValue;
-  const raw=n.__tcOriginal, key=raw.trim();
+  const raw=n.__tcOriginal, key=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
   const translated=l==="es"?raw:(m[key]!==undefined?m[key]:raw);
   if(l==="es")n.nodeValue=raw;
   else if(m[key]!==undefined)n.nodeValue=raw.replace(key,m[key]);
