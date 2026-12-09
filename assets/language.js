@@ -1084,6 +1084,15 @@ ko:{title:"아쿠말 세노테, 바다거북과 비치 클럽 | Traveler Club",d
 de:{title:"Cenote, Schildkröten und Beach Club in Akumal | Traveler Club",description:"Erleben Sie drei Highlights an der Riviera Maya: eine Maya-Cenote, geführtes Schnorcheln in Akumal und Mittagessen im Beach Club. Ab 179 US-Dollar pro Erwachsenem.",ogTitle:"Cenote, Schildkröten und Beach Club in Akumal | Traveler Club",ogDescription:"Drei Erlebnisse an einem Ausflugstag: Maya-Cenote, geführtes Schnorcheln in Akumal und Mittagessen am Karibischen Meer. Ab 179 US-Dollar pro Erwachsenem."}
 };
 
+
+Object.assign(TOUR_PAGE.en,{"Idioma":"Language"});
+Object.assign(TOUR_PAGE.fr,{"Idioma":"Langue"});
+Object.assign(TOUR_PAGE.pt,{"Idioma":"Idioma"});
+Object.assign(TOUR_PAGE.ru,{"Idioma":"Язык"});
+Object.assign(TOUR_PAGE.pl,{"Idioma":"Język"});
+Object.assign(TOUR_PAGE.ko,{"Idioma":"언어"});
+Object.assign(TOUR_PAGE.de,{"Idioma":"Sprache"});
+
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
