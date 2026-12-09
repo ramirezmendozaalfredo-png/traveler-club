@@ -997,6 +997,37 @@ Object.assign(TOUR_PAGE.de,{
 "Recomendar":"Weiterempfehlen"
 });
 
+
+/* Portuguese fixes: exact text fragments split by inline HTML elements in the Akumal landing. */
+Object.assign(TOUR_PAGE.pt,{
+"← Volver a todos los tours":"← Voltar a todos os passeios",
+" US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":" US$179 no total (US$169 + taxa de US$10), aprox. $3.530 MXN.",
+" US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":" US$159 no total (US$149 + taxa de US$10), aprox. $3.140 MXN.",
+" transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":" transporte de ida e volta, guia, acesso ao local, snorkel, colete, lanche, água e almoço no beach club.",
+" bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":" bebidas adicionais (inclusive alcoólicas), fotos, gorjetas ou compras pessoais.",
+"An experience to remember":"Uma experiência para recordar",
+"Immerse yourself in an amazing Mayan cenote":"Mergulhe em um impressionante cenote maia",
+"Important information":"Informações importantes",
+"Included in the experience":"Incluído na experiência",
+"Total price and service area":"Preço total e área de operação",
+"Departure area:":"Área de saída:",
+"Included / Not included":"Incluído / Não incluído",
+"Included:":"Inclui:",
+"Not included:":"Não inclui:",
+"Please note":"Atenção",
+"What you need to know":"O que você precisa saber",
+"How long is the tour?":"Quanto tempo dura o passeio?",
+"Where does it depart from and at what time?":"De onde sai e em que horário?",
+"Do I need to know how to swim?":"Preciso saber nadar?",
+"Are turtle sightings guaranteed?":"É garantido que veremos tartarugas?",
+"What is the total price?":"Qual é o preço total?",
+"What should I bring?":"O que devo levar?",
+"What is the change or cancellation policy?":"Qual é a política de alterações ou cancelamento?",
+"YOUR NEXT EXPERIENCE STARTS HERE":"SUA PRÓXIMA EXPERIÊNCIA COMEÇA AQUI",
+"Ready for a cenote, turtles and beach day?":"Pronto para conhecer cenote, tartarugas e praia?",
+"Get a quote · US$179":"Solicitar orçamento · US$179"
+});
+
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
