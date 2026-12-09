@@ -1232,7 +1232,6 @@ if(isAkumalPage){
 }
 
 function apply(root=document.body){
- if(isAkumalPage)return; // La landing Akumal utiliza su motor independiente.
  if(observer&&isAkumalPage)observer.disconnect();
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{},(isAkumalPage?(AKUMAL_VISIBLE_PATCH[l]||{}):{}));
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
@@ -1282,8 +1281,6 @@ function apply(root=document.body){
  if(observer&&isAkumalPage)observer.observe(document.documentElement,{childList:true,subtree:true});
 }
 function init(){
- // Esta landing tiene su propio motor i18n; evita que el traductor global duplique eventos o reescriba el selector.
- if(isAkumalPage)return;
  const h=document.querySelector("header");if(!h)return;
  let s=document.getElementById("tcLanguageSelect");
  let lab=s?s.closest("label"):null;
