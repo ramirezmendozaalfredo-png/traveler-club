@@ -5,6 +5,16 @@ function slug(value) {
   return String(value ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
+function landingPath(row, id) {
+  const name = String(row["Nombre comercial del tour"] || row.Nombre || id);
+  const normalized = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (normalized.includes("cenote") &&
+      (normalized.includes("turtle") || normalized.includes("tortuga")) &&
+      (normalized.includes("beach") || normalized.includes("club de playa"))) {
+    return "/tours/cenote-turtles-beach-club/";
+  }
+  return "/tours/" + slug(name) + "-" + slug(id) + "/";
+}
 export async function onRequestGet({ env }) {
   if (!env.DB) return json({ error: "D1 no está enlazada." }, 503);
   try {
@@ -16,7 +26,7 @@ export async function onRequestGet({ env }) {
       if (status !== "publicar" || Number(item.active) !== 1) return [];
       const name = String(row["Nombre comercial del tour"] || row.Nombre || item.id);
       const id = String(row["ID interno"] || row.ID || item.id);
-      return [{ id, name, status, url: "/tours/" + slug(name) + "-" + slug(id) + "/" }];
+      return [{ id, name, status, url: landingPath(row, id) }];
     });
     const meta = await env.DB.prepare("SELECT synced_at, row_count FROM tours_sync WHERE id = 1").first();
     return json({
