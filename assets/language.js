@@ -1093,6 +1093,15 @@ Object.assign(TOUR_PAGE.pl,{"Idioma":"Język"});
 Object.assign(TOUR_PAGE.ko,{"Idioma":"언어"});
 Object.assign(TOUR_PAGE.de,{"Idioma":"Sprache"});
 
+Object.assign(TOUR_PAGE.en,{"Seleccionar idioma":"Select language"});
+Object.assign(TOUR_PAGE.fr,{"Seleccionar idioma":"Choisir la langue"});
+Object.assign(TOUR_PAGE.pt,{"Seleccionar idioma":"Selecionar idioma"});
+Object.assign(TOUR_PAGE.ru,{"Seleccionar idioma":"Выбрать язык"});
+Object.assign(TOUR_PAGE.pl,{"Seleccionar idioma":"Wybierz język"});
+Object.assign(TOUR_PAGE.ko,{"Seleccionar idioma":"언어 선택"});
+Object.assign(TOUR_PAGE.de,{"Seleccionar idioma":"Sprache auswählen"});
+
+
 const isAkumalPage=window.location.pathname.indexOf('/tours/cenote-turtles-beach-club')===0;
 let observer=null;
 
@@ -1190,11 +1199,17 @@ function apply(root=document.body){
   const description=document.querySelector('meta[name="description"]');if(description)description.setAttribute("content",meta.description);
   const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute("content",meta.ogTitle);
   const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute("content",meta.ogDescription);
+  const ogLocale=document.querySelector('meta[property="og:locale"]');if(ogLocale)ogLocale.setAttribute("content",({es:"es_MX",en:"en_US",fr:"fr_FR",pt:"pt_BR",ru:"ru_RU",pl:"pl_PL",ko:"ko_KR",de:"de_DE"})[l]||"es_MX");
   root.querySelectorAll("[data-i18n-alt]").forEach(el=>{const key=el.getAttribute("data-i18n-alt");el.setAttribute("alt",l==="es"?key:((AKUMAL_ALT[l]||{})[key]||key));});
  }
 
  const selector=document.getElementById("tcLanguageSelect");
- if(selector&&selector.value!==l)selector.value=l;
+ if(selector){
+  if(selector.value!==l)selector.value=l;
+  const label=selector.closest("label");
+  if(label)label.setAttribute("aria-label",m["Idioma"]||"Idioma");
+  selector.setAttribute("aria-label",m["Seleccionar idioma"]||m["Idioma"]||"Idioma");
+ }
  if(observer&&isAkumalPage)observer.observe(document.documentElement,{childList:true,subtree:true});
 }
 function init(){
