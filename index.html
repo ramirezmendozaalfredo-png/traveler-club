@@ -955,7 +955,7 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
         </div>
     </section>
 
-    <div id="tc-site-footer"></div><script src="/assets/site-footer.js?v=20261207-2" defer></script>
+    <div id="tc-site-footer"></div><script src="/assets/site-footer.js?v=20261209-2" defer></script>
 
 
 
@@ -1203,6 +1203,7 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
     document.documentElement.lang=lang;
     const labels={es:'Español',en:'English',fr:'Français',pt:'Português (Brasil)',ru:'Русский',pl:'Polski',ko:'한국어',de:'Deutsch'};
     language.setAttribute('aria-label','Language: '+labels[lang]);
+    window.dispatchEvent(new CustomEvent('tc:language-change',{detail:{language:lang}}));
   }
   function persistLanguage(lang){localStorage.setItem('tc-language',lang);document.cookie='tc-language='+encodeURIComponent(lang)+'; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure';} language.addEventListener('change',()=>{persistLanguage(language.value);setLanguage(language.value)}); const savedLanguage=localStorage.getItem('tc-language')||(document.cookie.match(/(?:^|;\s*)tc-language=([^;]+)/)||[])[1]; if(savedLanguage){language.value=decodeURIComponent(savedLanguage);persistLanguage(language.value);setLanguage(language.value);}
 })();
