@@ -26,7 +26,9 @@ export async function onRequestGet({ env }) {
     const pages = allRows.flatMap(item => {
       const row = JSON.parse(item.row_json || "{}");
       const status = String(row["Estatus"] || row["estatus"] || "").trim().toLowerCase();
-      if (status !== "publicar" || Number(item.active) !== 1) return [];
+      const activeFlag = String(row["Activo (Sí/No)"] || row["Activo"] || row["activo"] || "").trim();
+      const publishable = status ? status === "publicar" : (!activeFlag || /^(s[ií]|si|yes|true|1)$/i.test(activeFlag));
+      if (!publishable || Number(item.active) !== 1) return [];
       const name = String(row["Nombre comercial del tour"] || row.Nombre || item.id);
       const id = String(row["ID interno"] || row.ID || item.id);
       return [{ id, name, status, url: landingPath(row, id) }];
