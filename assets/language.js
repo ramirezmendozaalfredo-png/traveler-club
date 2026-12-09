@@ -1164,7 +1164,13 @@ de:{
 "Beach club frente al mar Caribe":"Beach Club mit Blick auf das Karibische Meer"}
 };
 
+/* Hoja de datos compartida con el motor limpio de la landing Akumal. */
+if(isAkumalPage){
+ window.__TC_AKUMAL_TRANSLATIONS__={D,EXTRA,CATALOG,TOUR_PAGE,AKUMAL_VISIBLE_PATCH,AKUMAL_META,AKUMAL_ALT};
+}
+
 function apply(root=document.body){
+ if(isAkumalPage)return; // La landing Akumal utiliza su motor independiente.
  if(observer&&isAkumalPage)observer.disconnect();
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{},(isAkumalPage?(AKUMAL_VISIBLE_PATCH[l]||{}):{}));
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
