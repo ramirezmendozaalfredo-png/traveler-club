@@ -1252,12 +1252,21 @@ function apply(root=document.body){
    if(Object.prototype.hasOwnProperty.call(m,key))el.textContent=m[key];
   }
  }
+ const keys=Object.keys(m).filter(key=>typeof m[key]==="string"&&m[key]!==key&&key.length>=7).sort((a,b)=>b.length-a.length);
+ const translateNode=raw=>{
+  const normalized=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
+  if(Object.prototype.hasOwnProperty.call(m,normalized))return raw.replace(raw.trim(),m[normalized]);
+  let out=raw;
+  for(const key of keys){if(out.includes(key))out=out.split(key).join(m[key]);}
+  return out;
+ };
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){
+  const parent=n.parentElement;
+  if(!parent||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/i.test(parent.tagName)||parent.closest("select,[data-no-translate]"))continue;
   if(!n.__tcOriginal)n.__tcOriginal=n.nodeValue;
-  const raw=n.__tcOriginal,key=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
-  if(l==="es")n.nodeValue=raw;
-  else if(Object.prototype.hasOwnProperty.call(m,key))n.nodeValue=raw.replace(raw.trim(),m[key]);
+  const raw=n.__tcOriginal;
+  n.nodeValue=l==="es"?raw:translateNode(raw);
  }
  document.documentElement.lang=l;
  if(isAkumalPage){
