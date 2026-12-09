@@ -183,7 +183,7 @@ async function loadTours(){
     if(body.trim().startsWith('{')||body.trim().startsWith('[')) throw parseError;
     rows=parseCSV(body);
    }
-   if(!rows.length || !pick(rows[0],'ID interno','ID')) throw new Error('El catálogo no contiene encabezados o registros válidos');
+   if(!Array.isArray(rows)||!rows.length) throw new Error('La respuesta no contiene registros de tours');
    tours=rows;
    fillChecks(destinationOptions,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'destination');
    fillChecks(categoryOptions,unique(tours.map(t=>categoryOf(t))),'category');
