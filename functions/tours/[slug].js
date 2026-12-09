@@ -151,7 +151,7 @@ export async function onRequestGet(context) {
   const requested = clean(params?.slug);
   // El piloto tiene una landing estática editorial. Evita que el renderizador D1
   // intercepte esta URL y muestre la plantilla antigua; deja pasar al asset de Pages.
-  if (requested === "cenote-turtles-beach-club") return context.next();
+  if (requested === "cenote-turtles-beach-club" || requested === "cenote-turtles-beach-club-v2") return context.next();
   if (!env.DB) return new Response("D1 no está enlazada.", { status: 503 });
   if (!requested) return new Response("Página no encontrada.", { status: 404 });
   try {
