@@ -1295,7 +1295,7 @@ function init(){
  lab.style.cssText="position:relative!important;top:auto!important;right:auto!important;z-index:20!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;width:auto!important;margin:0 0 0 8px!important;padding:6px 9px!important;background:#fff!important;border:1px solid #dce4ec!important;border-radius:24px!important;box-shadow:0 2px 8px #17334d18!important;color:#173b5e!important;flex-shrink:0!important;pointer-events:auto!important";s.style.cssText="display:inline-block!important;visibility:visible!important;opacity:1!important;width:auto!important;min-height:34px!important;border:1px solid #dce4ec!important;border-radius:18px!important;background:#fff!important;color:#1e3a5f!important;padding:6px 10px!important;font-size:12px!important;font-weight:800!important";s.value=get();setLanguage(s.value);apply();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-observer=new MutationObserver(()=>apply());observer.observe(document.documentElement,{childList:true,subtree:true});
+let applyTimer=null;observer=new MutationObserver(()=>{clearTimeout(applyTimer);applyTimer=setTimeout(()=>{if(document.body)apply();},120)});observer.observe(document.documentElement,{childList:true,subtree:true});
 window.addEventListener("pageshow",init);
 window.addEventListener("storage",event=>{if(event.key===K){const s=document.getElementById("tcLanguageSelect");if(s)s.value=get();apply();}});
 })();
