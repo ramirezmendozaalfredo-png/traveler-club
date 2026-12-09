@@ -1,2 +1,3 @@
-# La carpeta /tours/ contiene su propio index.html.
-# Se deja que Cloudflare Pages resuelva la ruta estática de forma nativa.
+# Cloudflare Pages: serve the tours catalog at both URL forms
+/tours /tours/index.html 200
+/tours/ /tours/index.html 200
