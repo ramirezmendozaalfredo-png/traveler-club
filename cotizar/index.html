@@ -109,7 +109,7 @@ form.addEventListener('submit',async e=>{
    'Presupuesto / notas: '+(data.mensaje||'No indicado'),
    'Acepta contacto por WhatsApp: '+(data.whatsapp_consent?'Sí':'No'),
    'Folio: '+(result.id||'')
-  ].join('\\n');
+  ].join('\n');
   const whatsappLink=document.createElement('a');
   whatsappLink.href='https://wa.me/529987216507?text='+encodeURIComponent(whatsappMessage);
   whatsappLink.target='_blank';
