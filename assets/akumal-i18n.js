@@ -6,6 +6,7 @@ const LANGS=["es","en","pt","fr","ru","pl","ko","de"];
 const DATA=window.__TC_AKUMAL_TRANSLATIONS__;
 if(!DATA){console.error("Akumal i18n: translation data was not loaded.");return;}
 const KEY="tc-language";
+let observer=null;
 const getLanguage=()=>{
  /* localStorage is the source of truth: duplicate host-only/domain cookies can
     leave an older tc-language value ahead of the newly selected language. */
@@ -101,7 +102,7 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 let scheduled=false;
-const observer=new MutationObserver(()=>{
+observer=new MutationObserver(()=>{
  if(scheduled)return;
  scheduled=true;
  queueMicrotask(()=>{scheduled=false;apply()});
