@@ -5,7 +5,7 @@ const DATA=window.TC_TOUR_V2_DATA;
 if(!DATA){console.error("Tour template v2: falta el diccionario independiente.");return;}
 const LANGS=["es","en","pt","fr","ru","pl","ko","de"],KEY="tc-language";
 const norm=s=>String(s||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
-const dictFor=lang=>Object.assign({},DATA.TOUR_PAGE[lang]||{},DATA.AKUMAL_VISIBLE_PATCH[lang]||{});
+const dictFor=lang=>Object.assign({},DATA.D[lang]||{},DATA.EXTRA[lang]||{},DATA.CATALOG[lang]||{},DATA.TOUR_PAGE[lang]||{},DATA.AKUMAL_VISIBLE_PATCH[lang]||{});
 const readLanguage=()=>{
  try{const v=localStorage.getItem(KEY);if(LANGS.includes(v))return v;}catch(_){}
  return "es";
