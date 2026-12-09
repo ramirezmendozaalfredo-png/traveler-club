@@ -965,7 +965,7 @@ Object.assign(TOUR_PAGE.ko,{
 "Niños de 6 a 11 años: US$159 total · aprox. $3,140 MXN. Adulto: US$179 total (US$169 + cuota US$10). Niño: US$159 total (US$149 + cuota US$10). La cuota se entrega directamente al operador.":"6~11세 어린이: 총 US$159 · 약 MXN $3,140. 성인: 총 US$179 (US$169 + 수수료 US$10). 어린이: 총 US$159 (US$149 + 수수료 US$10). 수수료는 운영자에게 직접 지불합니다."
 });
 
-const get=()=>{const c=document.cookie.split(";").map(x=>x.trim()).find(x=>x.startsWith("tc-language="));if(c)return decodeURIComponent(c.slice("tc-language=".length));try{const saved=localStorage.getItem(K);if(saved)return saved;}catch(e){}return "es";};
+const get=()=>{try{const saved=localStorage.getItem(K);if(["es","en","pt","fr","ru","pl","ko","de"].includes(saved))return saved;}catch(e){}const cookies=document.cookie.split(";").map(x=>x.trim()).filter(x=>x.startsWith("tc-language="));for(const c of cookies){try{const value=decodeURIComponent(c.slice("tc-language=".length));if(["es","en","pt","fr","ru","pl","ko","de"].includes(value))return value;}catch(e){}}return "es";};
  const setLanguage=value=>{try{localStorage.setItem(K,value);}catch(e){}document.cookie="tc-language="+encodeURIComponent(value)+"; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure";};
 
 /* Traducción alemana alineada con el contenido real publicado en la landing de Akumal. */
