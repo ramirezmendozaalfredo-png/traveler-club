@@ -1072,6 +1072,18 @@ Object.assign(TOUR_PAGE.ko,{
 "03 · BEACH CLUB":"03 · 비치 클럽"
 });
 
+
+const AKUMAL_META={
+es:{title:"Cenote, tortugas y Beach Club en Akumal | Traveler Club",description:"Vive 3 experiencias en Riviera Maya: cenote maya, snorkel guiado en Akumal y almuerzo en beach club. Desde US$179 por adulto.",ogTitle:"Cenote, tortugas y Beach Club en Akumal | Traveler Club",ogDescription:"Tres experiencias en una salida: cenote maya, snorkel guiado en Akumal y almuerzo frente al Caribe. Desde US$179 por adulto."},
+en:{title:"Cenote, Turtles & Beach Club in Akumal | Traveler Club",description:"Enjoy 3 Riviera Maya experiences: a Mayan cenote, guided snorkeling in Akumal and lunch at a beach club. From US$179 per adult.",ogTitle:"Cenote, Turtles & Beach Club in Akumal | Traveler Club",ogDescription:"Three experiences in one trip: a Mayan cenote, guided snorkeling in Akumal and lunch by the Caribbean. From US$179 per adult."},
+fr:{title:"Cénote, tortues et Beach Club à Akumal | Traveler Club",description:"Profitez de 3 expériences sur la Riviera Maya : cénote maya, snorkeling guidé à Akumal et déjeuner dans un beach club. Dès 179 $ US par adulte.",ogTitle:"Cénote, tortues et Beach Club à Akumal | Traveler Club",ogDescription:"Trois expériences en une sortie : cénote maya, snorkeling guidé à Akumal et déjeuner face aux Caraïbes. Dès 179 $ US par adulte."},
+pt:{title:"Cenote, tartarugas e Beach Club em Akumal | Traveler Club",description:"Viva 3 experiências na Riviera Maya: cenote maia, snorkel guiado em Akumal e almoço em um beach club. A partir de US$179 por adulto.",ogTitle:"Cenote, tartarugas e Beach Club em Akumal | Traveler Club",ogDescription:"Três experiências em um único passeio: cenote maia, snorkel guiado em Akumal e almoço de frente para o Caribe. A partir de US$179 por adulto."},
+ru:{title:"Сенот, черепахи и пляжный клуб в Акумале | Traveler Club",description:"Три впечатления на Ривьере-Майя: майянский сенот, сноркелинг с гидом в Акумале и обед в пляжном клубе. От 179 долларов США за взрослого.",ogTitle:"Сенот, черепахи и пляжный клуб в Акумале | Traveler Club",ogDescription:"Три впечатления за одну поездку: майянский сенот, сноркелинг с гидом в Акумале и обед у Карибского моря. От 179 долларов США за взрослого."},
+pl:{title:"Cenote, żółwie i Beach Club w Akumal | Traveler Club",description:"Poznaj 3 atrakcje Riwiery Majów: majańskie cenote, snorkeling z przewodnikiem w Akumal i lunch w klubie plażowym. Od 179 USD za osobę dorosłą.",ogTitle:"Cenote, żółwie i Beach Club w Akumal | Traveler Club",ogDescription:"Trzy atrakcje podczas jednej wycieczki: majańskie cenote, snorkeling z przewodnikiem w Akumal i lunch nad Morzem Karaibskim. Od 179 USD za osobę dorosłą."},
+ko:{title:"아쿠말 세노테, 바다거북과 비치 클럽 | Traveler Club",description:"리비에라 마야에서 마야 세노테, 아쿠말 가이드 스노클링, 비치 클럽 점심까지 세 가지 경험을 즐겨보세요. 성인 1인 US$179부터.",ogTitle:"아쿠말 세노테, 바다거북과 비치 클럽 | Traveler Club",ogDescription:"한 번의 여행으로 마야 세노테, 아쿠말 가이드 스노클링, 카리브해 앞 비치 클럽 점심을 즐겨보세요. 성인 1인 US$179부터."},
+de:{title:"Cenote, Schildkröten und Beach Club in Akumal | Traveler Club",description:"Erleben Sie drei Highlights an der Riviera Maya: eine Maya-Cenote, geführtes Schnorcheln in Akumal und Mittagessen im Beach Club. Ab 179 US-Dollar pro Erwachsenem.",ogTitle:"Cenote, Schildkröten und Beach Club in Akumal | Traveler Club",ogDescription:"Drei Erlebnisse an einem Ausflugstag: Maya-Cenote, geführtes Schnorcheln in Akumal und Mittagessen am Karibischen Meer. Ab 179 US-Dollar pro Erwachsenem."}
+};
+
 function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
@@ -1096,6 +1108,11 @@ function apply(root=document.body){
   else if(Object.prototype.hasOwnProperty.call(m,key))n.nodeValue=raw.replace(raw.trim(),m[key]);
  }
  document.documentElement.lang=l;
+ const meta=AKUMAL_META[l]||AKUMAL_META.es;
+ document.title=meta.title;
+ const description=document.querySelector('meta[name="description"]');if(description)description.setAttribute("content",meta.description);
+ const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute("content",meta.ogTitle);
+ const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute("content",meta.ogDescription);
  const selector=document.getElementById("tcLanguageSelect");
  if(selector&&selector.value!==l)selector.value=l;
 }
