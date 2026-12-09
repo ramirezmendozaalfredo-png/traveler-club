@@ -92,10 +92,15 @@
     if(dialog.showModal)dialog.showModal();else window.alert(status.textContent);
   }
   function bindButtons(){
-    document.querySelectorAll("[data-tc-recommend]").forEach(button=>{
-      if(button.dataset.tcBound==="1")return;
-      button.dataset.tcBound="1";
-      button.addEventListener("click",()=>active?share():showDialog());
+    // Delegación: el catálogo crea botones de compartir después de cargar D1.
+    // Un listener en document también atiende botones insertados dinámicamente.
+    if(document.documentElement.dataset.tcAffiliateDelegated==="1")return;
+    document.documentElement.dataset.tcAffiliateDelegated="1";
+    document.addEventListener("click",event=>{
+      const button=event.target&&event.target.closest?event.target.closest("[data-tc-recommend]"):null;
+      if(!button)return;
+      event.preventDefault();
+      active?share():showDialog();
     });
   }
   function styles(){
