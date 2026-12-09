@@ -10,7 +10,7 @@ export async function onRequestGet({ env }) {
   try {
     const result = await env.DB.prepare("SELECT row_json, category FROM tours WHERE active = 1 ORDER BY name COLLATE NOCASE, id").all();
     const meta = await env.DB.prepare("SELECT synced_at, row_count FROM tours_sync WHERE id = 1").first();
-    const rows = (result.results || []).map(item => ({ ...JSON.parse(item.row_json), categoria: String(item.category || "").trim() }));
+    const rows = (result.results || []).map(item => ({ ...JSON.parse(item.row_json), id: String(item.id || ""), categoria: String(item.category || "").trim() }));
     return json({ ok: true, rows, count: rows.length, synced_at: meta?.synced_at || null });
   } catch (error) {
     console.error("Tours D1 read error:", error);
