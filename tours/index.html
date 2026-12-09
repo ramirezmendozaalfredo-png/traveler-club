@@ -134,10 +134,10 @@ function renderCategoryCatalog(){
  host.innerHTML=shown.map(([name,items])=>{
   const anchor='categoria-'+slug(name);
   const links=items.map(t=>{
-   const tourName=pick(t,'Nombre comercial del tour')||'Experiencia';
+   const tourId=pick(t,'ID interno','ID','id');const tourName=pick(t,'Nombre comercial del tour','Nombre','Tour')||tourId||'Experiencia';
    const place=pick(t,'Destino / zona','Destino');
    const message='Hola, quiero información y cotizar '+tourName+(place?' en '+place:'')+'.';
-   const url=landingUrl(tourName,pick(t,'ID interno','ID','id'))||WA+encodeURIComponent(message);
+   const url=landingUrl(tourName,tourId)||WA+encodeURIComponent(message);
    return '<a href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener"':'')+'>'+esc(tourName)+' ↗</a>';
   }).join('');
   const quote='Hola, quiero cotizar experiencias de la categoría '+name+'.';
@@ -157,11 +157,11 @@ function renderSearchResults(){
  heading.textContent='Resultados de búsqueda ('+matches.length+')';
  intro.textContent=matches.length?'Estas experiencias coinciden con los filtros seleccionados. Selecciona cualquier resultado para solicitar información o cotizar.':'No encontramos coincidencias. Prueba con otro destino o categoría.';
  host.innerHTML=matches.map(t=>{
-  const name=pick(t,'Nombre comercial del tour')||'Experiencia';
+  const tourId=pick(t,'ID interno','ID','id');const name=pick(t,'Nombre comercial del tour','Nombre','Tour')||tourId||'Experiencia';
   const destination=pick(t,'Destino / zona','Destino');
   const category=categoryOf(t);
   const message='Hola, quiero información y cotizar '+name+(destination?' en '+destination:'')+'.';
-  const url=landingUrl(name,pick(t,'ID interno','ID','id'))||WA+encodeURIComponent(message);
+  const url=landingUrl(name,tourId)||WA+encodeURIComponent(message);
   return '<a class="search-result-link" href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener"':'')+'><span>'+esc(name)+'<small>'+esc(destination)+(destination?' · ':'')+esc(category)+'</small></span><b>↗</b></a>';
  }).join('')||'<div class="empty">No hay tours que coincidan con tu selección.</div>';
 }
