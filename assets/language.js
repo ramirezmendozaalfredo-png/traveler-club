@@ -1232,12 +1232,12 @@ if(isAkumalPage){
 }
 
 function apply(root=document.body){
- if(observer&&isAkumalPage)observer.disconnect();
+ if(observer)observer.disconnect();
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{},(isAkumalPage?(AKUMAL_VISIBLE_PATCH[l]||{}):{}));
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
  const inlineTags=new Set(["A","ABBR","B","BDI","BDO","CITE","CODE","EM","I","LABEL","MARK","Q","S","SMALL","SPAN","STRONG","SUB","SUP","U","BR"]);
  const candidates=[];
- if(isAkumalPage){
+ {
   const all=Array.from(root.querySelectorAll("*")).filter(el=>{
    if(!el.children.length)return false;
    return Array.from(el.querySelectorAll("*")).every(child=>inlineTags.has(child.tagName));
@@ -1278,7 +1278,7 @@ function apply(root=document.body){
   selector.setAttribute("aria-label",m["Seleccionar idioma"]||m["Idioma"]||"Idioma");
  }
  window.dispatchEvent(new CustomEvent("tc:language-change",{detail:{language:l}}));
- if(observer&&isAkumalPage)observer.observe(document.documentElement,{childList:true,subtree:true});
+ if(observer)observer.observe(document.documentElement,{childList:true,subtree:true});
 }
 function init(){
  const h=document.querySelector("header");if(!h)return;
