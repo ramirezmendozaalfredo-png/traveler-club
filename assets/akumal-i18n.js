@@ -84,6 +84,7 @@ function apply(){
  const label=select&&select.closest("label");
  if(label)label.setAttribute("aria-label",dict["Idioma"]||"Idioma");
  if(select)select.setAttribute("aria-label",dict["Seleccionar idioma"]||dict["Idioma"]||"Idioma");
+ window.dispatchEvent(new CustomEvent("tc:language-change",{detail:{language:lang}}));
  window.TC_AKUMAL_I18N_AUDIT={language:lang,untranslatedSpanish:[...new Set(unmatched)]};
  if(observer)observer.observe(document.documentElement,{childList:true,subtree:true});
 }
