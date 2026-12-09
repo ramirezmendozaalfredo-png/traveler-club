@@ -34,12 +34,31 @@ function translateText(raw,dict,keys){
 function apply(){
  const lang=getLanguage(),dict=dictionaryFor(lang);
  const keys=Object.keys(dict).filter(k=>typeof dict[k]==="string"&&dict[k]!==k).sort((a,b)=>b.length-a.length);
+ /* Primero se traducen bloques completos. Esto resuelve textos repartidos entre <strong>, <em> y otras etiquetas inline. */
+ const blocks=Array.from(document.body.querySelectorAll("h1,h2,h3,h4,p,li,summary"));
+ for(const el of blocks){
+  if(el.closest("[data-no-translate]"))continue;
+  if(!Object.prototype.hasOwnProperty.call(el,"__tcAkumalOriginalHTML"))el.__tcAkumalOriginalHTML=el.innerHTML;
+  el.innerHTML=el.__tcAkumalOriginalHTML;
+ }
+ for(const el of blocks){
+  if(el.closest("[data-no-translate]"))continue;
+  const original=normalize(el.textContent||"");
+  const translated=lang==="es"?original:translateText(original,dict,keys);
+  if(translated!==original){
+   el.textContent=translated;
+   el.setAttribute("data-tc-akumal-block-translated","1");
+  }else{
+   el.removeAttribute("data-tc-akumal-block-translated");
+  }
+ }
+ /* Los fragmentos sueltos que no forman parte de un bloque también se traducen. */
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;const unmatched=[];
  while((node=walker.nextNode())){
   const parent=node.parentElement;
   if(!parent||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/i.test(parent.tagName))continue;
-  if(parent.closest("[data-no-translate]"))continue;
+  if(parent.closest("[data-no-translate],[data-tc-akumal-block-translated]"))continue;
   if(!Object.prototype.hasOwnProperty.call(node,"__tcAkumalOriginal"))node.__tcAkumalOriginal=node.nodeValue;
   const original=node.__tcAkumalOriginal;
   const translated=lang==="es"?original:translateText(original,dict,keys);
