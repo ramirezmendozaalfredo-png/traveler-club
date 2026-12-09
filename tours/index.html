@@ -166,48 +166,42 @@ function renderSearchResults(){
  }).join('')||'<div class="empty">No hay tours que coincidan con tu selección.</div>';
 }
 async function loadTours(){
- const sources=[SHEET_CSV,'https://docs.google.com/spreadsheets/d/1tKtLz_vIVBbpQ6NQ3qe2QTHiP9cXkx8dPUOhvk6UwJQ/export?format=csv'];
- let lastError=null;
- for(const url of sources){
-  try{
-   const response=await fetch(url,{cache:'no-store'});
-   if(!response.ok) throw new Error('HTTP '+response.status);
-   const body=await response.text();
-   if(/<!doctype html|<html[\s>]/i.test(body)) throw new Error('La ruta devolvió HTML en lugar del catálogo');
-   let rows=[];
-   try{
-    const data=JSON.parse(body);
-    if(Array.isArray(data.rows)) rows=data.rows;
-    else throw new Error(data.error||'Respuesta JSON sin filas');
-   }catch(parseError){
-    if(body.trim().startsWith('{')||body.trim().startsWith('[')) throw parseError;
-    rows=parseCSV(body);
-   }
-   if(!Array.isArray(rows)||!rows.length) throw new Error('La respuesta no contiene registros de tours');
-   tours=rows;
-   fillChecks(destinationOptions,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'destination');
-   fillChecks(categoryOptions,unique(tours.map(t=>categoryOf(t))),'category');
-    updateFilterLabels();render();
-   return;
-  }catch(error){lastError=error;}
- }
+ // La landing consulta únicamente D1. No espera una segunda descarga de Google Sheets,
+ // que podía dejar la página esperando indefinidamente en móviles.
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),10000);
  try{
-  const response=await fetch('/data/tours.json',{cache:'no-store'});
-  if(!response.ok) throw new Error('No se pudo leer el catálogo de respaldo');
+  const response=await fetch(SHEET_CSV,{cache:'no-store',signal:controller.signal});
+  if(!response.ok) throw new Error('HTTP '+response.status);
   const data=await response.json();
-  tours=(data.tours||[]).map(t=>({
-   'ID interno':t.id,'Activo (Sí/No)':t.activo,'Categoría':t.categoria,
-   'Nombre comercial del tour':t.nombre,'Destino / zona':t.destino,'Proveedor':t.proveedor,
-   'Descripción corta para vendedores':t.descripcion_corta,'Descripción completa':t.descripcion,
-   'Duración':t.duracion,'Precio público adulto':t.precio_publico,'Moneda':'MXN',
-   'Unidad de cobro':'por persona','Fotos (enlace)':t.foto_principal,'Video (enlace)':t.video_url
-  }));
+  if(!Array.isArray(data.rows)||!data.rows.length) throw new Error(data.error||'D1 no devolvió tours publicados');
+  tours=data.rows;
   fillChecks(destinationOptions,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'destination');
   fillChecks(categoryOptions,unique(tours.map(t=>categoryOf(t))),'category');
-    updateFilterLabels();render();
+  updateFilterLabels();
+  render();
  }catch(error){
-  console.error('No fue posible cargar el catálogo',lastError||error);
-  document.getElementById('categoryGroups').innerHTML='<div class="empty"><strong>El catálogo no está disponible temporalmente.</strong>Escríbenos por WhatsApp y te compartimos las experiencias disponibles.</div>';
+  console.error('No fue posible cargar el catálogo D1:',error);
+  try{
+   const fallback=await fetch('/data/tours.json',{cache:'force-cache'});
+   if(!fallback.ok) throw new Error('No se pudo leer el catálogo de respaldo');
+   const data=await fallback.json();
+   tours=(data.tours||[]).map(t=>({
+    'ID interno':t.id,'Activo (Sí/No)':t.activo,'Categoría':t.categoria,
+    'Nombre comercial del tour':t.nombre,'Destino / zona':t.destino,'Proveedor':t.proveedor,
+    'Descripción corta para vendedores':t.descripcion_corta,'Descripción completa':t.descripcion,
+    'Duración':t.duracion,'Precio público adulto':t.precio_publico,'Moneda':'MXN',
+    'Unidad de cobro':'por persona','Fotos (enlace)':t.foto_principal,'Video (enlace)':t.video_url
+   }));
+   fillChecks(destinationOptions,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'destination');
+   fillChecks(categoryOptions,unique(tours.map(t=>categoryOf(t))),'category');
+   updateFilterLabels();
+   render();
+  }catch(fallbackError){
+   document.getElementById('categoryGroups').innerHTML='<div class="empty"><strong>El catálogo no está disponible temporalmente.</strong>Escríbenos por WhatsApp y te compartimos las experiencias disponibles.</div>';
+  }
+ }finally{
+  clearTimeout(timeout);
  }
 }
 
