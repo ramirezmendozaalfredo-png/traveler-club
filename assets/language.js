@@ -1219,6 +1219,8 @@ function apply(root=document.body){
  if(observer&&isAkumalPage)observer.observe(document.documentElement,{childList:true,subtree:true});
 }
 function init(){
+ // Esta landing tiene su propio motor i18n; evita que el traductor global duplique eventos o reescriba el selector.
+ if(isAkumalPage)return;
  const h=document.querySelector("header");if(!h)return;
  let s=document.getElementById("tcLanguageSelect");
  let lab=s?s.closest("label"):null;
