@@ -32,6 +32,7 @@ function translateText(raw,dict,keys){
  return out;
 }
 function apply(){
+ if(observer)observer.disconnect();
  const lang=getLanguage(),dict=dictionaryFor(lang);
  const keys=Object.keys(dict).filter(k=>typeof dict[k]==="string"&&dict[k]!==k).sort((a,b)=>b.length-a.length);
  /* Primero se traducen bloques completos. Esto resuelve textos repartidos entre <strong>, <em> y otras etiquetas inline. */
@@ -83,6 +84,7 @@ function apply(){
  if(label)label.setAttribute("aria-label",dict["Idioma"]||"Idioma");
  if(select)select.setAttribute("aria-label",dict["Seleccionar idioma"]||dict["Idioma"]||"Idioma");
  window.TC_AKUMAL_I18N_AUDIT={language:lang,untranslatedSpanish:[...new Set(unmatched)]};
+ if(observer)observer.observe(document.documentElement,{childList:true,subtree:true});
 }
 function init(){
  const select=document.getElementById("tcLanguageSelect");
