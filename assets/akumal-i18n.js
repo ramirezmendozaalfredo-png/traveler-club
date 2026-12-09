@@ -7,9 +7,16 @@ const DATA=window.__TC_AKUMAL_TRANSLATIONS__;
 if(!DATA){console.error("Akumal i18n: translation data was not loaded.");return;}
 const KEY="tc-language";
 const getLanguage=()=>{
- const cookie=document.cookie.split(";").map(x=>x.trim()).find(x=>x.startsWith(KEY+"="));
- const saved=cookie?decodeURIComponent(cookie.slice(KEY.length+1)):(()=>{try{return localStorage.getItem(KEY)}catch(e){return null}})();
- return LANGS.includes(saved)?saved:"es";
+ /* localStorage is the source of truth: duplicate host-only/domain cookies can
+    leave an older tc-language value ahead of the newly selected language. */
+ let saved=null;
+ try{saved=localStorage.getItem(KEY)}catch(e){}
+ if(LANGS.includes(saved))return saved;
+ const cookies=document.cookie.split(";").map(x=>x.trim()).filter(x=>x.startsWith(KEY+"="));
+ for(const item of cookies){
+  try{const value=decodeURIComponent(item.slice(KEY.length+1));if(LANGS.includes(value))return value;}catch(e){}
+ }
+ return "es";
 };
 const saveLanguage=lang=>{
  if(!LANGS.includes(lang))return;
