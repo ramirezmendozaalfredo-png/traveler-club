@@ -1159,10 +1159,10 @@ function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
  const inlineTags=new Set(["A","ABBR","B","BDI","BDO","CITE","CODE","EM","I","LABEL","MARK","Q","S","SMALL","SPAN","STRONG","SUB","SUP","U","BR"]);
- const candidates=Array.from(root.querySelectorAll("*")).filter(el=>{
+ const candidates=isAkumalPage?Array.from(root.querySelectorAll("*")).filter(el=>{
   if(!el.children.length)return false;
   return Array.from(el.querySelectorAll("*")).every(child=>inlineTags.has(child.tagName));
- });
+ }):[];
  /* Restaurar el HTML original antes de cada cambio de idioma evita traducciones encadenadas. */
  candidates.forEach(el=>{if(el.__tcOriginalHTML!==undefined)el.innerHTML=el.__tcOriginalHTML;else{el.__tcOriginalHTML=el.innerHTML;el.__tcOriginalText=el.textContent||"";}});
  if(l!=="es"){
@@ -1179,15 +1179,18 @@ function apply(root=document.body){
   else if(Object.prototype.hasOwnProperty.call(m,key))n.nodeValue=raw.replace(raw.trim(),m[key]);
  }
  document.documentElement.lang=l;
- const meta=AKUMAL_META[l]||AKUMAL_META.es;
- document.title=meta.title;
- const description=document.querySelector('meta[name="description"]');if(description)description.setAttribute("content",meta.description);
- const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute("content",meta.ogTitle);
- const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute("content",meta.ogDescription);
- root.querySelectorAll("[data-i18n-alt]").forEach(el=>{const key=el.getAttribute("data-i18n-alt");el.setAttribute("alt",l==="es"?key:((AKUMAL_ALT[l]||{})[key]||key));});
+ if(isAkumalPage){
+  const meta=AKUMAL_META[l]||AKUMAL_META.es;
+  document.title=meta.title;
+  const description=document.querySelector('meta[name="description"]');if(description)description.setAttribute("content",meta.description);
+  const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute("content",meta.ogTitle);
+  const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute("content",meta.ogDescription);
+  root.querySelectorAll("[data-i18n-alt]").forEach(el=>{const key=el.getAttribute("data-i18n-alt");el.setAttribute("alt",l==="es"?key:((AKUMAL_ALT[l]||{})[key]||key));});
+ }
+
  const selector=document.getElementById("tcLanguageSelect");
  if(selector&&selector.value!==l)selector.value=l;
- if(observer)observer.observe(document.documentElement,{childList:true,subtree:true});
+ if(observer&&isAkumalPage)observer.observe(document.documentElement,{childList:true,subtree:true});
 }
 function init(){
  const h=document.querySelector("header");if(!h)return;
