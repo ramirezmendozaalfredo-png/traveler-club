@@ -732,7 +732,7 @@ function apply(root=document.body){
   const raw=n.__tcOriginal, key=raw.replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
   const translated=l==="es"?raw:(m[key]!==undefined?m[key]:raw);
   if(l==="es")n.nodeValue=raw;
-  else if(m[key]!==undefined)n.nodeValue=raw.replace(key,m[key]);
+  else if(m[key]!==undefined)n.nodeValue=raw.replace(raw.trim(),m[key]);
  }
  document.documentElement.lang=l;
  const selector=document.getElementById("tcLanguageSelect");
