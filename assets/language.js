@@ -1278,6 +1278,7 @@ function apply(root=document.body){
   if(label)label.setAttribute("aria-label",m["Idioma"]||"Idioma");
   selector.setAttribute("aria-label",m["Seleccionar idioma"]||m["Idioma"]||"Idioma");
  }
+ window.dispatchEvent(new CustomEvent("tc:language-change",{detail:{language:l}}));
  if(observer&&isAkumalPage)observer.observe(document.documentElement,{childList:true,subtree:true});
 }
 function init(){
