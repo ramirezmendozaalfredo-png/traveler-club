@@ -51,7 +51,9 @@ footer{background:var(--navy);color:#dce5ed;text-align:center;padding:28px 20px;
 </main>
 <div id="tc-site-footer"></div><script src="/assets/language.js?v=20261209-6" defer></script><script src="/assets/site-footer.js" defer></script>
 <script>
-const SHEET_CSV='/api/tours';
+// Las vistas preview de Cloudflare Pages no siempre tienen enlazada D1.
+// En preview, consultar el catálogo publicado en producción (API con CORS abierto).
+const SHEET_CSV=location.hostname.endsWith('.pages.dev')?'https://traveler-club.com/api/tours':'/api/tours';
 const WA='https://wa.me/529987216507?text=';
 const destinationOptions=document.getElementById('destinationOptions'),categoryOptions=document.getElementById('categoryOptions');
 let tours=[];
