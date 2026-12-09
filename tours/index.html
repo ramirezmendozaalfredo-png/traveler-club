@@ -76,7 +76,7 @@ function parseCSV(text){
 function fillChecks(host,values,name){host.innerHTML=values.map((v,i)=>'<label><input type="checkbox" name="'+name+'" value="'+esc(v)+'"> <span>'+esc(v)+'</span></label>').join('')}
  function selected(host){return [...host.querySelectorAll('input:checked')].map(el=>el.value)}
  function updateFilterLabels(){const d=selected(destinationOptions),c=selected(categoryOptions);document.getElementById('destinationSummary').textContent=d.length?d.length+' destinos seleccionados':'Todos los destinos';document.getElementById('categorySummary').textContent=c.length?c.length+' categorías seleccionadas':'Todas las categorías'}
-function isActive(t){const v=pick(t,'Activo (Sí/No)','Activo');return !v||/^s[ií]|yes|true|1$/i.test(v)}
+function isActive(t){const status=pick(t,'Estatus','estatus').trim().toLowerCase();if(status)return status==='publicar';const v=pick(t,'Activo (Sí/No)','Activo');return !v||/^(s[ií]|si|yes|true|1)$/i.test(v)}
 function render(){renderCategoryCatalog()}
 function slug(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g)}
 function driveImage(url){
