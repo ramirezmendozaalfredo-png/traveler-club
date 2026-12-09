@@ -50,9 +50,9 @@
     document.querySelectorAll('a[href*="wa.me/'+agencyWa+'"]').forEach(link=>{
       try{
         const u=new URL(link.href,location.origin);
-        const msg=akumalPage?tr("quote"):(u.searchParams.get("text")||"Hola Traveler Club, quiero información.");
-        u.searchParams.set("text",active?msg+"\nAfiliado: "+active.name+" ("+active.id+").":msg);
-        link.href=u.toString();
+        let msg=akumalPage?tr("quote"):(u.searchParams.get("text")||"Hola Traveler Club, quiero información.");
+        if(active&&!/Afiliado:\s*/i.test(msg))msg+="\nAfiliado: "+active.name+" ("+active.id+").";
+        u.searchParams.set("text",msg);link.href=u.toString();
       }catch(_){}
     });
   }
@@ -113,6 +113,8 @@
     active=find(validId(getCookie(COOKIE)));
     if(params.has("v")){params.delete("v");const query=params.toString();history.replaceState({},"",location.pathname+(query?"?"+query:"")+location.hash);}
     styles();updateQuoteLinks();note();bindButtons();
+    const languageSelect=document.getElementById("tcLanguageSelect");
+    if(languageSelect)languageSelect.addEventListener("change",()=>{updateQuoteLinks();note();});
     document.addEventListener("click",event=>{
       const link=event.target.closest('a[href*="wa.me/'+agencyWa+'"]');
       if(link&&active)track("quote_click");
