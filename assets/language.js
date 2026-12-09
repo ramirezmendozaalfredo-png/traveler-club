@@ -1094,6 +1094,66 @@ Object.assign(TOUR_PAGE.ko,{"Idioma":"언어"});
 Object.assign(TOUR_PAGE.de,{"Idioma":"Sprache"});
 
 let observer=null;
+
+const AKUMAL_ALT={
+en:{
+"Cenote maya de aguas cristalinas en la experiencia de Akumal":"Crystal-clear Mayan cenote in the Akumal experience",
+"Interior de un cenote maya con formaciones naturales":"Inside a Mayan cenote with natural rock formations",
+"Tortuga marina en las aguas de Akumal":"Sea turtle in the waters of Akumal",
+"Playa y zona de descanso del beach club":"Beach and relaxation area at the beach club",
+"Cenote de agua dulce y formaciones rocosas":"Freshwater cenote with rock formations",
+"Tortuga marina en Akumal":"Sea turtle in Akumal",
+"Beach club frente al mar Caribe":"Beach club overlooking the Caribbean Sea"},
+fr:{
+"Cenote maya de aguas cristalinas en la experiencia de Akumal":"Cénote maya aux eaux cristallines dans l'expérience d'Akumal",
+"Interior de un cenote maya con formaciones naturales":"Intérieur d'un cénote maya aux formations naturelles",
+"Tortuga marina en las aguas de Akumal":"Tortue marine dans les eaux d'Akumal",
+"Playa y zona de descanso del beach club":"Plage et espace détente du beach club",
+"Cenote de agua dulce y formaciones rocosas":"Cénote d'eau douce et formations rocheuses",
+"Tortuga marina en Akumal":"Tortue marine à Akumal",
+"Beach club frente al mar Caribe":"Beach club face à la mer des Caraïbes"},
+pt:{
+"Cenote maya de aguas cristalinas en la experiencia de Akumal":"Cenote maia de águas cristalinas na experiência de Akumal",
+"Interior de un cenote maya con formaciones naturales":"Interior de um cenote maia com formações naturais",
+"Tortuga marina en las aguas de Akumal":"Tartaruga marinha nas águas de Akumal",
+"Playa y zona de descanso del beach club":"Praia e área de descanso do beach club",
+"Cenote de agua dulce y formaciones rocosas":"Cenote de água doce e formações rochosas",
+"Tortuga marina en Akumal":"Tartaruga marinha em Akumal",
+"Beach club frente al mar Caribe":"Beach club de frente para o mar do Caribe"},
+ru:{
+"Cenote maya de aguas cristalinas en la experiencia de Akumal":"Кристально чистый майянский сенот в экскурсии по Акумалю",
+"Interior de un cenote maya con formaciones naturales":"Внутри майянского сенота с природными скальными образованиями",
+"Tortuga marina en las aguas de Akumal":"Морская черепаха в водах Акумаля",
+"Playa y zona de descanso del beach club":"Пляж и зона отдыха пляжного клуба",
+"Cenote de agua dulce y formaciones rocosas":"Пресноводный сенот и скальные образования",
+"Tortuga marina en Akumal":"Морская черепаха в Акумале",
+"Beach club frente al mar Caribe":"Пляжный клуб на берегу Карибского моря"},
+pl:{
+"Cenote maya de aguas cristalinas en la experiencia de Akumal":"Krystalicznie czyste majańskie cenote podczas wycieczki w Akumal",
+"Interior de un cenote maya con formaciones naturales":"Wnętrze majańskiego cenote z naturalnymi formacjami skalnymi",
+"Tortuga marina en las aguas de Akumal":"Żółw morski w wodach Akumal",
+"Playa y zona de descanso del beach club":"Plaża i strefa wypoczynku w klubie plażowym",
+"Cenote de agua dulce y formaciones rocosas":"Słodkowodne cenote i formacje skalne",
+"Tortuga marina en Akumal":"Żółw morski w Akumal",
+"Beach club frente al mar Caribe":"Klub plażowy nad Morzem Karaibskim"},
+ko:{
+"Cenote maya de aguas cristalinas en la experiencia de Akumal":"아쿠말 투어의 맑고 투명한 마야 세노테",
+"Interior de un cenote maya con formaciones naturales":"자연 암석 지형이 있는 마야 세노테 내부",
+"Tortuga marina en las aguas de Akumal":"아쿠말 바다의 바다거북",
+"Playa y zona de descanso del beach club":"비치 클럽의 해변과 휴식 공간",
+"Cenote de agua dulce y formaciones rocosas":"담수 세노테와 암석 지형",
+"Tortuga marina en Akumal":"아쿠말의 바다거북",
+"Beach club frente al mar Caribe":"카리브해를 마주한 비치 클럽"},
+de:{
+"Cenote maya de aguas cristalinas en la experiencia de Akumal":"Kristallklare Maya-Cenote beim Akumal-Erlebnis",
+"Interior de un cenote maya con formaciones naturales":"Im Inneren einer Maya-Cenote mit natürlichen Felsformationen",
+"Tortuga marina en las aguas de Akumal":"Meeresschildkröte in den Gewässern von Akumal",
+"Playa y zona de descanso del beach club":"Strand- und Ruhebereich des Beach Clubs",
+"Cenote de agua dulce y formaciones rocosas":"Süßwasser-Cenote mit Felsformationen",
+"Tortuga marina en Akumal":"Meeresschildkröte in Akumal",
+"Beach club frente al mar Caribe":"Beach Club mit Blick auf das Karibische Meer"}
+};
+
 function apply(root=document.body){
  if(observer)observer.disconnect();
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
@@ -1124,6 +1184,7 @@ function apply(root=document.body){
  const description=document.querySelector('meta[name="description"]');if(description)description.setAttribute("content",meta.description);
  const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute("content",meta.ogTitle);
  const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute("content",meta.ogDescription);
+ root.querySelectorAll("[data-i18n-alt]").forEach(el=>{const key=el.getAttribute("data-i18n-alt");el.setAttribute("alt",l==="es"?key:((AKUMAL_ALT[l]||{})[key]||key));});
  const selector=document.getElementById("tcLanguageSelect");
  if(selector&&selector.value!==l)selector.value=l;
  if(observer)observer.observe(document.documentElement,{childList:true,subtree:true});
