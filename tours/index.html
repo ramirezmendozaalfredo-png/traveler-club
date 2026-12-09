@@ -140,7 +140,7 @@ function renderCategoryCatalog(){
    const tourId=pick(t,'ID interno','ID','id');const tourName=pick(t,'Nombre comercial del tour','Nombre','Tour')||tourId||'Experiencia';
    const place=pick(t,'Destino / zona','Destino');
    const message='Hola, quiero información y cotizar '+tourName+(place?' en '+place:'')+'.';
-   const url=generatedLandingUrl(t)||WA+encodeURIComponent(message);
+   const url=generatedLandingUrl(t)||('/tours/'+String(tourName).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/');
    return '<a href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener"':'')+'>'+esc(tourName)+' ↗</a>';
   }).join('');
   const quote='Hola, quiero cotizar experiencias de la categoría '+name+'.';
@@ -164,7 +164,7 @@ function renderSearchResults(){
   const destination=pick(t,'Destino / zona','Destino');
   const category=categoryOf(t);
   const message='Hola, quiero información y cotizar '+name+(destination?' en '+destination:'')+'.';
-  const url=generatedLandingUrl(t)||WA+encodeURIComponent(message);
+  const url=generatedLandingUrl(t)||('/tours/'+String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/');
   return '<a class="search-result-link" href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener"':'')+'><span>'+esc(name)+'<small>'+esc(destination)+(destination?' · ':'')+esc(category)+'</small></span><b>↗</b></a>';
  }).join('')||'<div class="empty">No hay tours que coincidan con tu selección.</div>';
 }
