@@ -55,6 +55,9 @@ const SHEET_CSV='/api/tours';
 const WA='https://wa.me/529987216507?text=';
 const destinationOptions=document.getElementById('destinationOptions'),categoryOptions=document.getElementById('categoryOptions');
 let tours=[];
+let generatedLandingUrls=new Map();
+function generatedLandingUrl(tour){const id=pick(tour,'ID interno','ID','id').trim().toLowerCase();const name=pick(tour,'Nombre comercial del tour','Nombre','Tour').trim().toLowerCase();return generatedLandingUrls.get('id:'+id)||generatedLandingUrls.get('name:'+name)||'';}
+async function loadGeneratedLandingUrls(){try{const response=await fetch('/api/landings',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.pages))throw new Error('El generador no devolvió páginas');const map=new Map();for(const page of data.pages){if(page.url){if(page.id)map.set('id:'+String(page.id).trim().toLowerCase(),page.url);if(page.name)map.set('name:'+String(page.name).trim().toLowerCase(),page.url);}}generatedLandingUrls=map;return true;}catch(error){console.warn('No fue posible leer las URLs del generador:',error);return false;}}
 const pick=(o,...keys)=>{for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&String(o[k]).trim()!=='')return String(o[k]).trim()}return ''};
 function categoryOf(t){return pick(t,'categoria','Categoría','Categoria','categoría')||'Otras experiencias'}
 const unique=a=>[...new Set(a.map(x=>String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
@@ -137,7 +140,7 @@ function renderCategoryCatalog(){
    const tourId=pick(t,'ID interno','ID','id');const tourName=pick(t,'Nombre comercial del tour','Nombre','Tour')||tourId||'Experiencia';
    const place=pick(t,'Destino / zona','Destino');
    const message='Hola, quiero información y cotizar '+tourName+(place?' en '+place:'')+'.';
-   const url=landingUrl(tourName,tourId)||WA+encodeURIComponent(message);
+   const url=generatedLandingUrl(t)||landingUrl(tourName,tourId)||WA+encodeURIComponent(message);
    return '<a href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener"':'')+'>'+esc(tourName)+' ↗</a>';
   }).join('');
   const quote='Hola, quiero cotizar experiencias de la categoría '+name+'.';
@@ -161,7 +164,7 @@ function renderSearchResults(){
   const destination=pick(t,'Destino / zona','Destino');
   const category=categoryOf(t);
   const message='Hola, quiero información y cotizar '+name+(destination?' en '+destination:'')+'.';
-  const url=landingUrl(name,tourId)||WA+encodeURIComponent(message);
+  const url=generatedLandingUrl(t)||landingUrl(name,tourId)||WA+encodeURIComponent(message);
   return '<a class="search-result-link" href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener"':'')+'><span>'+esc(name)+'<small>'+esc(destination)+(destination?' · ':'')+esc(category)+'</small></span><b>↗</b></a>';
  }).join('')||'<div class="empty">No hay tours que coincidan con tu selección.</div>';
 }
@@ -176,6 +179,7 @@ async function loadTours(){
   const data=await response.json();
   if(!Array.isArray(data.rows)||!data.rows.length) throw new Error(data.error||'D1 no devolvió tours publicados');
   tours=data.rows;
+  await loadGeneratedLandingUrls();
   fillChecks(destinationOptions,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'destination');
   fillChecks(categoryOptions,unique(tours.map(t=>categoryOf(t))),'category');
   updateFilterLabels();
@@ -193,6 +197,7 @@ async function loadTours(){
     'Duración':t.duracion,'Precio público adulto':t.precio_publico,'Moneda':'MXN',
     'Unidad de cobro':'por persona','Fotos (enlace)':t.foto_principal,'Video (enlace)':t.video_url
    }));
+   await loadGeneratedLandingUrls();
    fillChecks(destinationOptions,unique(tours.map(t=>pick(t,'Destino / zona','Destino'))),'destination');
    fillChecks(categoryOptions,unique(tours.map(t=>categoryOf(t))),'category');
    updateFilterLabels();
