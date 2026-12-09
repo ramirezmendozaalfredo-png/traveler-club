@@ -64,6 +64,8 @@ function applyLanguage(lang){
   }
   const select=document.getElementById("tcLanguageSelect");
   if(select&&select.value!==lang)select.value=lang;
+  /* Sincroniza componentes compartidos (en particular el footer) con el idioma activo. */
+  window.dispatchEvent(new CustomEvent("tc:language-change",{detail:{language:lang}}));
   window.TC_TOUR_TEMPLATE_V2_AUDIT={language:lang,dictionaryKeys:keys.length,observer:"active"};
  }finally{
   if(observer&&document.body)observer.observe(document.body,{childList:true,subtree:true});
