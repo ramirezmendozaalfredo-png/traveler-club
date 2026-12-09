@@ -880,6 +880,68 @@ de:{
 "Termina el día frente al mar":"Lassen Sie den Tag am Meer ausklingen"
 }
 };
+
+/* Cobertura de navegación y líneas completas de precio/inclusiones tal como aparecen en el HTML. */
+const AKUMAL_COMPLETE_LINES={
+en:{
+"Riviera Maya":"Riviera Maya",
+"Adulto: US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Adult: US$179 total (US$169 + US$10 fee), approx. MXN $3,530.",
+"Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Child aged 6 to 11: US$159 total (US$149 + US$10 fee), approx. MXN $3,140.",
+"Zona de salida: Cancún y Riviera Maya.":"Departure area: Cancún and the Riviera Maya.",
+"Incluye: transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"Includes: round-trip transportation, guide, site admission, snorkeling, life jacket, snack, water, and lunch at the beach club.",
+"No incluye: bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"Not included: additional drinks (including alcoholic beverages), photos, tips, or personal purchases."
+},
+fr:{
+"Riviera Maya":"Riviera Maya",
+"Adulto: US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Adulte : 179 $ US au total (169 $ US + frais de 10 $ US), environ 3 530 MXN.",
+"Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Enfant de 6 à 11 ans : 159 $ US au total (149 $ US + frais de 10 $ US), environ 3 140 MXN.",
+"Zona de salida: Cancún y Riviera Maya.":"Zone de départ : Cancún et la Riviera Maya.",
+"Incluye: transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"Inclus : transport aller-retour, guide, accès au site, snorkeling, gilet de sauvetage, collation, eau et déjeuner au beach club.",
+"No incluye: bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"Non inclus : boissons supplémentaires (y compris alcoolisées), photos, pourboires et achats personnels."
+},
+pt:{
+"Riviera Maya":"Riviera Maya",
+"Adulto: US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Adulto: US$179 no total (US$169 + taxa de US$10), aprox. MXN $3.530.",
+"Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Criança de 6 a 11 anos: US$159 no total (US$149 + taxa de US$10), aprox. MXN $3.140.",
+"Zona de salida: Cancún y Riviera Maya.":"Região de saída: Cancún e Riviera Maya.",
+"Incluye: transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"Inclui: transporte de ida e volta, guia, acesso ao local, snorkel, colete salva-vidas, lanche, água e almoço no beach club.",
+"No incluye: bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"Não inclui: bebidas extras (inclusive alcoólicas), fotos, gorjetas ou compras pessoais."
+},
+ru:{
+"Riviera Maya":"Ривьера-Майя",
+"Adulto: US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Взрослый: 179 US$ всего (169 US$ + сбор 10 US$), примерно 3 530 MXN.",
+"Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Ребёнок от 6 до 11 лет: 159 US$ всего (149 US$ + сбор 10 US$), примерно 3 140 MXN.",
+"Zona de salida: Cancún y Riviera Maya.":"Место отправления: Канкун и Ривьера-Майя.",
+"Incluye: transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"Включено: трансфер туда и обратно, гид, вход на территорию, сноркелинг, спасательный жилет, перекус, вода и обед в пляжном клубе.",
+"No incluye: bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"Не включено: дополнительные напитки (в том числе алкогольные), фотографии, чаевые и личные покупки."
+},
+pl:{
+"Riviera Maya":"Riwiera Majów",
+"Adulto: US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Dorosły: 179 USD łącznie (169 USD + opłata 10 USD), ok. 3530 MXN.",
+"Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Dziecko w wieku 6–11 lat: 159 USD łącznie (149 USD + opłata 10 USD), ok. 3140 MXN.",
+"Zona de salida: Cancún y Riviera Maya.":"Miejsce wyjazdu: Cancún i Riwiera Majów.",
+"Incluye: transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"W cenie: transport w obie strony, przewodnik, wstęp, snorkeling, kamizelka ratunkowa, przekąska, woda i lunch w beach clubie.",
+"No incluye: bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"Cena nie obejmuje: dodatkowych napojów (w tym alkoholowych), zdjęć, napiwków ani zakupów osobistych."
+},
+ko:{
+"Riviera Maya":"리비에라 마야",
+"Adulto: US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"성인: 총 US$179 (US$169 + 수수료 US$10), 약 MXN $3,530.",
+"Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"6~11세 어린이: 총 US$159 (US$149 + 수수료 US$10), 약 MXN $3,140.",
+"Zona de salida: Cancún y Riviera Maya.":"출발 지역: 칸쿤 및 리비에라 마야.",
+"Incluye: transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"포함 사항: 왕복 교통편, 가이드, 입장료, 스노클링, 구명조끼, 간식, 물, 비치 클럽 점심.",
+"No incluye: bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"불포함 사항: 추가 음료(주류 포함), 사진, 팁 및 개인 구매."
+},
+de:{
+"Riviera Maya":"Riviera Maya",
+"Adulto: US$179 total (US$169 + cuota US$10), aprox. $3,530 MXN.":"Erwachsene: insgesamt 179 US-Dollar (169 US-Dollar + 10 US-Dollar Gebühr), ca. 3.530 MXN.",
+"Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10), aprox. $3,140 MXN.":"Kinder von 6 bis 11 Jahren: insgesamt 159 US-Dollar (149 US-Dollar + 10 US-Dollar Gebühr), ca. 3.140 MXN.",
+"Zona de salida: Cancún y Riviera Maya.":"Abfahrtsgebiet: Cancún und Riviera Maya.",
+"Incluye: transporte redondo, guía, acceso al sitio, snorkel, chaleco, snack, agua y almuerzo en beach club.":"Inklusive: Hin- und Rücktransfer, Guide, Eintritt, Schnorcheln, Schwimmweste, Snack, Wasser und Mittagessen im Beach Club.",
+"No incluye: bebidas adicionales (incluidas alcohólicas), fotos, propinas ni compras personales.":"Nicht inklusive: zusätzliche Getränke (einschließlich alkoholischer Getränke), Fotos, Trinkgelder und persönliche Einkäufe."
+}
+};
+for(const [lang,dict] of Object.entries(AKUMAL_COMPLETE_LINES)){TOUR_PAGE[lang]=Object.assign(TOUR_PAGE[lang]||{},dict);}
+
 for(const [lang,dict] of Object.entries(AKUMAL_VISIBLE_PATCH)){TOUR_PAGE[lang]=Object.assign(TOUR_PAGE[lang]||{},dict);}
 
 
