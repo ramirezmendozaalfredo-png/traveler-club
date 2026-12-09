@@ -25,7 +25,12 @@ function imageUrl(v) {
 function items(value) {
   return clean(value).split(/\r?\n|[•;|]+/).map(x => x.replace(/^\s*[-–—]\s*/, "").trim()).filter(Boolean);
 }
-function isPublishable(row) { return clean(pick(row, "Estatus", "estatus")).toLowerCase() === "publicar"; }
+function isPublishable(row) {
+  const status = clean(pick(row, "Estatus", "estatus")).toLowerCase();
+  if (status) return status === "publicar";
+  const active = clean(pick(row, "Activo (Sí/No)", "Activo", "activo"));
+  return !active || /^(s[ií]|si|yes|true|1)$/i.test(active);
+}
 function pageSlug(row, fallbackId) {
   const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || fallbackId;
   const id = pick(row, "ID interno", "ID") || fallbackId;
