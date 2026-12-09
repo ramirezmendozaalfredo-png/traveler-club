@@ -1263,7 +1263,8 @@ function apply(root=document.body){
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){
   const parent=n.parentElement;
-  if(!parent||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/i.test(parent.tagName)||parent.closest("select,[data-no-translate]")||parent.closest("*[__tcTranslatedWhole]"))continue;
+  let wholeTranslated=false;for(let el=parent;el;el=el.parentElement){if(el.__tcTranslatedWhole){wholeTranslated=true;break;}}
+  if(!parent||wholeTranslated||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/i.test(parent.tagName)||parent.closest("select,[data-no-translate]"))continue;
   if(!n.__tcOriginal)n.__tcOriginal=n.nodeValue;
   const raw=n.__tcOriginal;
   n.nodeValue=l==="es"?raw:translateNode(raw);
