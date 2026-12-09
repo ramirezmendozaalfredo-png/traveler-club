@@ -99,14 +99,21 @@
     ko:{tagline:"여행은 저희에게 맡기세요.",brandDescription:"멕시코와 전 세계의 휴가, 호텔, 패키지, 투어, 교통편 및 여행을 위한 맞춤형 상담을 제공합니다.",companyTitle:"회사 소개",about:"회사 소개",philosophy:"비전, 미션 및 가치",affiliates:"제휴 프로그램",rnt:"국가 관광 등록부",exploreTitle:"여행 둘러보기",tours:"투어 및 체험",riviera:"칸쿤 및 리비에라 마야",world:"해외 여행",quote:"여행 견적 문의",policiesTitle:"정책",supplierTerms:"공급업체 조건",pricesAvailability:"가격 및 이용 가능 여부",dataConsent:"개인정보 문의",helpTitle:"도움말",faq:"자주 묻는 질문",googleReview:"Google 리뷰",office:"사무실",destinationsTitle:"추천 여행지",rights:"모든 권리 보유.",leaveReview:"리뷰 남기기",destCancun:"칸쿤 및 리비에라 마야",destIsla:"이슬라 무헤레스",destHolbox:"홀보쉬",destPlaya:"플라야 델 카르멘",destTulum:"툴룸",destCozumel:"코수멜",destDisney:"디즈니 및 테마파크",destCruises:"카리브해 크루즈",destWorld:"유럽, 아시아 및 기타 여행지"},
     de:{tagline:"Ihre Reise. Wir kümmern uns um den Rest.",brandDescription:"Persönliche Beratung für Urlaube, Hotels, Pakete, Ausflüge, Transfers und Reisen in Mexiko und weltweit.",companyTitle:"Unternehmen",about:"Über uns",philosophy:"Vision, Mission und Werte",affiliates:"Partnerprogramm",rnt:"Nationales Tourismusregister",exploreTitle:"Entdecken",tours:"Ausflüge und Erlebnisse",riviera:"Cancún und Riviera Maya",world:"Internationale Reisen",quote:"Reiseangebot anfragen",policiesTitle:"Richtlinien",supplierTerms:"Bedingungen der Anbieter",pricesAvailability:"Preise und Verfügbarkeit",dataConsent:"Anfragen zu personenbezogenen Daten",helpTitle:"Hilfe",faq:"Häufig gestellte Fragen",googleReview:"Google-Bewertungen",office:"Büro",destinationsTitle:"Beliebte Reiseziele",rights:"Alle Rechte vorbehalten.",leaveReview:"Bewertung abgeben",destCancun:"Cancún und Riviera Maya",destIsla:"Isla Mujeres",destHolbox:"Holbox",destPlaya:"Playa del Carmen",destTulum:"Tulum",destCozumel:"Cozumel",destDisney:"Disney und Freizeitparks",destCruises:"Karibik-Kreuzfahrten",destWorld:"Europa, Asien und weitere Reiseziele"}
   };
+  const footerOriginals=new WeakMap();
   function setLanguage(lang){
     const dict=translations[lang]||{};
     host.querySelectorAll("[data-i18n]").forEach(node=>{
+      if(!footerOriginals.has(node))footerOriginals.set(node,node.textContent||"");
+      const original=footerOriginals.get(node);
       const value=dict[node.getAttribute("data-i18n")];
-      if(value)node.textContent=value;
+      node.textContent=lang==="es"?original:(value||original);
     });
   }
   const language=document.getElementById("tcLanguageSelect")||document.getElementById("languageSelect");
-  if(language){language.addEventListener("change",()=>setLanguage(language.value));setLanguage(language.value||"es");}
-  window.addEventListener("storage",event=>{if(event.key==="tc-language")setLanguage(localStorage.getItem("tc-language")||"es");});
+  if(language)language.addEventListener("change",()=>setLanguage(language.value));
+  window.addEventListener("tc:language-change",event=>setLanguage(event.detail?.language||"es"));
+  window.addEventListener("storage",event=>{if(event.key==="tc-language")setLanguage(event.newValue||"es");});
+  let initialLanguage="es";
+  try{initialLanguage=localStorage.getItem("tc-language")||language?.value||"es";}catch(_){}
+  setLanguage(initialLanguage);
 })();
