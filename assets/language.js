@@ -881,6 +881,27 @@ de:{
 };
 for(const [lang,dict] of Object.entries(AKUMAL_VISIBLE_PATCH)){TOUR_PAGE[lang]=Object.assign(TOUR_PAGE[lang]||{},dict);}
 
+
+/* Cobertura de textos largos de precio y recogida en ruso, polaco y coreano. */
+Object.assign(TOUR_PAGE.ru,{
+"Adulto: US$179 total (US$169 + cuota US$10). Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10). La cuota de US$10 por persona se entrega directamente al operador. Los importes en MXN son aproximados y pueden variar.":"Взрослый: 179 US$ всего (169 US$ + сбор 10 US$). Ребёнок от 6 до 11 лет: 159 US$ всего (149 US$ + сбор 10 US$). Сбор 10 US$ с человека оплачивается непосредственно оператору. Суммы в MXN приблизительные и могут меняться.",
+"Disponible desde Cancún y Riviera Maya. El punto y horario de recogida se confirman según tu hotel.":"Отправление из Канкуна и Ривьеры-Майя. Место и время встречи подтверждаются в зависимости от вашего отеля.",
+"Tu aventura desde US$179 por adulto · aprox. $3,530 MXN":"Ваше приключение от 179 US$ за взрослого · примерно 3 530 MXN",
+"Niños de 6 a 11 años: US$159 total · aprox. $3,140 MXN. Adulto: US$179 total (US$169 + cuota US$10). Niño: US$159 total (US$149 + cuota US$10). La cuota se entrega directamente al operador.":"Дети от 6 до 11 лет: 159 US$ всего · примерно 3 140 MXN. Взрослый: 179 US$ всего (169 US$ + сбор 10 US$). Ребёнок: 159 US$ всего (149 US$ + сбор 10 US$). Сбор оплачивается непосредственно оператору."
+});
+Object.assign(TOUR_PAGE.pl,{
+"Adulto: US$179 total (US$169 + cuota US$10). Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10). La cuota de US$10 por persona se entrega directamente al operador. Los importes en MXN son aproximados y pueden variar.":"Dorosły: 179 USD łącznie (169 USD + opłata 10 USD). Dziecko w wieku 6–11 lat: 159 USD łącznie (149 USD + opłata 10 USD). Opłata 10 USD za osobę jest przekazywana bezpośrednio operatorowi. Kwoty w MXN są orientacyjne i mogą się różnić.",
+"Disponible desde Cancún y Riviera Maya. El punto y horario de recogida se confirman según tu hotel.":"Wyjazdy dostępne z Cancún i Riviera Maya. Miejsce i godzina odbioru są potwierdzane w zależności od hotelu.",
+"Tu aventura desde US$179 por adulto · aprox. $3,530 MXN":"Twoja przygoda od 179 USD za osobę dorosłą · ok. 3530 MXN",
+"Niños de 6 a 11 años: US$159 total · aprox. $3,140 MXN. Adulto: US$179 total (US$169 + cuota US$10). Niño: US$159 total (US$149 + cuota US$10). La cuota se entrega directamente al operador.":"Dzieci w wieku 6–11 lat: 159 USD łącznie · ok. 3140 MXN. Dorosły: 179 USD łącznie (169 USD + opłata 10 USD). Dziecko: 159 USD łącznie (149 USD + opłata 10 USD). Opłata jest przekazywana bezpośrednio operatorowi."
+});
+Object.assign(TOUR_PAGE.ko,{
+"Adulto: US$179 total (US$169 + cuota US$10). Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10). La cuota de US$10 por persona se entrega directamente al operador. Los importes en MXN son aproximados y pueden variar.":"성인: 총 US$179 (US$169 + 수수료 US$10). 6~11세 어린이: 총 US$159 (US$149 + 수수료 US$10). 1인당 US$10 수수료는 운영자에게 직접 지불합니다. MXN 금액은 대략적인 금액이며 변동될 수 있습니다.",
+"Disponible desde Cancún y Riviera Maya. El punto y horario de recogida se confirman según tu hotel.":"칸쿤 및 리비에라 마야에서 출발합니다. 픽업 장소와 시간은 호텔에 따라 확인됩니다.",
+"Tu aventura desde US$179 por adulto · aprox. $3,530 MXN":"성인 1인 US$179부터 즐기는 모험 · 약 MXN $3,530",
+"Niños de 6 a 11 años: US$159 total · aprox. $3,140 MXN. Adulto: US$179 total (US$169 + cuota US$10). Niño: US$159 total (US$149 + cuota US$10). La cuota se entrega directamente al operador.":"6~11세 어린이: 총 US$159 · 약 MXN $3,140. 성인: 총 US$179 (US$169 + 수수료 US$10). 어린이: 총 US$159 (US$149 + 수수료 US$10). 수수료는 운영자에게 직접 지불합니다."
+});
+
 const get=()=>{const c=document.cookie.split(";").map(x=>x.trim()).find(x=>x.startsWith("tc-language="));if(c)return decodeURIComponent(c.slice("tc-language=".length));try{const saved=localStorage.getItem(K);if(saved)return saved;}catch(e){}return "es";};
  const setLanguage=value=>{try{localStorage.setItem(K,value);}catch(e){}document.cookie="tc-language="+encodeURIComponent(value)+"; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure";};
 function apply(root=document.body){
