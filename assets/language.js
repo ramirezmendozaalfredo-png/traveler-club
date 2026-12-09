@@ -1166,7 +1166,7 @@ de:{
 
 function apply(root=document.body){
  if(observer&&isAkumalPage)observer.disconnect();
- const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
+ const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{},(isAkumalPage?(AKUMAL_VISIBLE_PATCH[l]||{}):{}));
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
  const inlineTags=new Set(["A","ABBR","B","BDI","BDO","CITE","CODE","EM","I","LABEL","MARK","Q","S","SMALL","SPAN","STRONG","SUB","SUP","U","BR"]);
  const candidates=[];
