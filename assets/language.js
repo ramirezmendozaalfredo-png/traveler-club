@@ -1160,10 +1160,14 @@ function apply(root=document.body){
  const l=get(),m=Object.assign({},D[l]||{},EXTRA[l]||{},CATALOG[l]||{},TOUR_PAGE[l]||{});
  /* Primero traducimos frases completas aunque el HTML las haya dividido con <strong>, <em> o <span>. */
  const inlineTags=new Set(["A","ABBR","B","BDI","BDO","CITE","CODE","EM","I","LABEL","MARK","Q","S","SMALL","SPAN","STRONG","SUB","SUP","U","BR"]);
- const candidates=isAkumalPage?Array.from(root.querySelectorAll("*")).filter(el=>{
-  if(!el.children.length)return false;
-  return Array.from(el.querySelectorAll("*")).every(child=>inlineTags.has(child.tagName));
- }):[];
+ const candidates=[];
+ if(isAkumalPage){
+  const all=Array.from(root.querySelectorAll("*")).filter(el=>{
+   if(!el.children.length)return false;
+   return Array.from(el.querySelectorAll("*")).every(child=>inlineTags.has(child.tagName));
+  });
+  all.forEach(el=>{if(!all.some(parent=>parent!==el&&parent.contains(el)))candidates.push(el);});
+ }
  /* Restaurar el HTML original antes de cada cambio de idioma evita traducciones encadenadas. */
  candidates.forEach(el=>{if(el.__tcOriginalHTML!==undefined)el.innerHTML=el.__tcOriginalHTML;else{el.__tcOriginalHTML=el.innerHTML;el.__tcOriginalText=el.textContent||"";}});
  if(l!=="es"){
