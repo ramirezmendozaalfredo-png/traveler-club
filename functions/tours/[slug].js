@@ -30,7 +30,7 @@ function tcLocalized(row,bases,lang){
  if(lang==="es")return "";
  const code=lang.toUpperCase(),candidates=[];
  for(const b of bases)candidates.push(b+" "+code,b+" ("+code+")",code+" "+b,b+" "+lang,b+" ("+lang+")");
- const en={"Descripción corta para vendedores":["Short description","Short description for sellers"],"Descripción corta":["Short description"],"Descripción completa":["Full description","Long description"],"Incluye":["Includes","What's included"],"No incluye":["Excludes","Not included"],"Política de cancelación":["Cancellation policy"]};
+ const en={"Descripción corta para vendedores":["Short description","Short description for sellers"],"Descripción corta":["Short description"],"Descripción completa":["Full description","Long description"],"Incluye":["Includes","What's included"],"No incluye":["Excludes","Not included"],"Política de cancelación":["Cancellation policy"],"Itinerario":["Itinerary","Stops","Activities"]};
  for(const b of bases)for(const e of (en[b]||[]))candidates.push(e+" "+code,e+" ("+code+")");
  const headers=new Map(Object.keys(row||{}).map(k=>[tcNorm(k),k]));
  for(const c of candidates){const k=headers.get(tcNorm(c));if(k&&clean(row[k]))return clean(row[k]);}return "";
@@ -99,10 +99,11 @@ function render(row, id) {
     full:tcPack(row,["Descripción completa","Descripción larga"],full,false),
     includes:tcPack(row,["Incluye","Qué incluye","Que incluye","Servicios incluidos"],includes,true),
     excludes:tcPack(row,["No incluye","No incluido"],excludes,true),
-    cancellation:tcPack(row,["Política de cancelación","Politica de cancelacion","Condiciones de cancelación"],cancellationPolicy,false)
+    cancellation:tcPack(row,["Política de cancelación","Politica de cancelacion","Condiciones de cancelación"],cancellationPolicy,false),
+    itinerary:tcPack(row,["Itinerario","Paradas","Actividades"],itinerary,true)
   };
   const tcAttr=k=>Object.keys(tcContent[k]||{}).some(l=>l!=="es")?' data-tc-i18n-field="'+k+'" data-no-translate':"";
-  const tcScript='<script>window.__TC_TOUR_CONTENT__='+JSON.stringify(tcContent).replace(/</g,"\\u003c")+';window.addEventListener("tc:language-change",function(e){var l=e.detail&&e.detail.language||"es",d=window.__TC_TOUR_CONTENT__||{};document.querySelectorAll("[data-tc-i18n-field]").forEach(function(el){var p=d[el.getAttribute("data-tc-i18n-field")]||{},v=p[l]??p.es;if(v===undefined)return;if(Array.isArray(v)){var ul=document.createElement("ul");v.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});el.replaceChildren(ul);}else el.textContent=String(v);});});</script>';
+  const tcScript='<script>window.__TC_TOUR_CONTENT__='+JSON.stringify(tcContent).replace(/</g,"\\u003c")+';window.addEventListener("tc:language-change",function(e){var l=e.detail&&e.detail.language||"es",d=window.__TC_TOUR_CONTENT__||{};document.querySelectorAll("[data-tc-i18n-field]").forEach(function(el){var p=d[el.getAttribute("data-tc-i18n-field")]||{},v=p[l]??p.es;if(v===undefined)return;if(Array.isArray(v)){if(el.getAttribute("data-tc-i18n-list")==="story"){el.replaceChildren();v.forEach(function(x,i){var card=document.createElement("article");card.className="story-card";var step=document.createElement("span");step.className="step";step.textContent=String(i+1).padStart(2,"0");var p=document.createElement("p");p.textContent=x;card.append(step,p);el.appendChild(card);});}else{var ul=document.createElement("ul");v.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});el.replaceChildren(ul);}}else el.textContent=String(v);});});</script>';
   // En el piloto, los importes se muestran en un único bloque de precio validado; evita duplicados o cifras antiguas provenientes de la columna Incluye del Sheet.
   if (isPilot) includes = includes.filter(item => !/(US\$|MXN|precio|cuota|\$\s*\d)/i.test(item));
   // Fotografías aprobadas del piloto: se usan cuando la ficha proviene de D1.
@@ -133,7 +134,7 @@ function render(row, id) {
   const facts = [durationLabel, destination, age].filter(Boolean);
   const gallery = photos.length ? '<div class="gallery">' + photos.map((p,i) =>
     '<img src="' + esc(p) + '" alt="' + esc(name) + ' · imagen ' + (i+1) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">').join("") + '</div>' : "";
-  const itinerarySection = itinerary.length ? '<section class="section"><span class="kicker">Así se vive</span><h2>Momentos de tu experiencia</h2><div class="story-grid">' + itinerary.map((step,i) => '<article class="story-card"><span class="step">' + String(i+1).padStart(2,"0") + '</span><p>' + esc(step) + '</p></article>').join("") + '</div></section>' : "";
+  const itinerarySection = itinerary.length ? '<section class="section"><span class="kicker">Así se vive</span><h2>Momentos de tu experiencia</h2><div class="story-grid"' + tcAttr("itinerary") + ' data-tc-i18n-list="story">' + itinerary.map((step,i) => '<article class="story-card"><span class="step">' + String(i+1).padStart(2,"0") + '</span><p>' + esc(step) + '</p></article>').join("") + '</div></section>' : "";
   const detailSection = full ? '<section class="section"><span class="kicker">Conoce la experiencia</span><h2>Una experiencia para recordar</h2><p class="lead"' + tcAttr("full") + '>' + esc(full) + '</p></section>' : "";
   const fitYes = isPilot ? "Te gusta nadar, descubrir paisajes naturales, practicar snorkel y combinar aventura con descanso en la playa." : pick(row, "Ideal para", "Para quién es", "Perfil ideal");
   const fitNo = isPilot ? "No es la mejor opción para personas con movilidad reducida o que no se sientan cómodas en el agua. Consulta condiciones de salud y seguridad con el operador." : pick(row, "No recomendado para", "No es para", "Restricciones");
