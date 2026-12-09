@@ -9,7 +9,21 @@
     return part ? decodeURIComponent(part.slice(prefix.length)) : "";
   };
   const setCookie = id => { document.cookie = COOKIE+"="+encodeURIComponent(id)+"; Max-Age="+(DAYS*86400)+"; Path=/; SameSite=Lax; Secure"; };
+
   const agencyWa="529987216507";
+  const akumalPage=location.pathname.indexOf("/tours/cenote-turtles-beach-club")===0;
+  const UI={
+    es:{title:"Recomendar esta experiencia",intro:"Selecciona tu nombre para identificar la recomendación y conservar tu atribución.",affiliate:"Afiliado",select:"Selecciona tu nombre",cancel:"Cancelar",share:"Compartir por WhatsApp",choose:"Selecciona tu nombre para continuar.",notLoaded:"El listado de afiliados todavía no está cargado.",identified:"Tu identificación viajará en el enlace y en la solicitud de cotización.",contact:"Contacta a Traveler Club para activar tu código.",recommended:"Recomendado por",shareIntro:"Te comparto",shareTail:"de Traveler Club Solutions. Puedes ver los detalles aquí:",quote:"Hola, quiero reservar Cenote, Tortugas y Beach Club en Akumal. Fecha: ____. Adultos: ____. Niños de 6 a 11: ____. Hotel: ____."},
+    en:{title:"Recommend this experience",intro:"Select your name to identify the recommendation and keep your referral attribution.",affiliate:"Affiliate",select:"Select your name",cancel:"Cancel",share:"Share on WhatsApp",choose:"Select your name to continue.",notLoaded:"The affiliate list has not loaded yet.",identified:"Your referral ID will be included in the link and quote request.",contact:"Contact Traveler Club to activate your code.",recommended:"Recommended by",shareIntro:"I'm sharing",shareTail:"from Traveler Club Solutions. View the details here:",quote:"Hello, I'd like to book Cenote, Turtles & Beach Club in Akumal. Date: ____. Adults: ____. Children aged 6–11: ____. Hotel: ____."},
+    fr:{title:"Recommander cette expérience",intro:"Sélectionnez votre nom pour identifier la recommandation et conserver votre attribution.",affiliate:"Partenaire",select:"Sélectionnez votre nom",cancel:"Annuler",share:"Partager sur WhatsApp",choose:"Sélectionnez votre nom pour continuer.",notLoaded:"La liste des partenaires n'est pas encore chargée.",identified:"Votre identifiant sera inclus dans le lien et la demande de devis.",contact:"Contactez Traveler Club pour activer votre code.",recommended:"Recommandé par",shareIntro:"Je vous recommande",shareTail:"de Traveler Club Solutions. Consultez les détails ici :",quote:"Bonjour, je souhaite réserver l'expérience Cénote, tortues et Beach Club à Akumal. Date : ____. Adultes : ____. Enfants de 6 à 11 ans : ____. Hôtel : ____."},
+    pt:{title:"Recomendar esta experiência",intro:"Selecione seu nome para identificar a recomendação e manter sua atribuição.",affiliate:"Afiliado",select:"Selecione seu nome",cancel:"Cancelar",share:"Compartilhar pelo WhatsApp",choose:"Selecione seu nome para continuar.",notLoaded:"A lista de afiliados ainda não foi carregada.",identified:"Seu código será incluído no link e no pedido de orçamento.",contact:"Entre em contato com a Traveler Club para ativar seu código.",recommended:"Recomendado por",shareIntro:"Estou compartilhando",shareTail:"da Traveler Club Solutions. Veja os detalhes aqui:",quote:"Olá, quero reservar Cenote, tartarugas e Beach Club em Akumal. Data: ____. Adultos: ____. Crianças de 6 a 11 anos: ____. Hotel: ____."},
+    ru:{title:"Рекомендовать эту экскурсию",intro:"Выберите своё имя, чтобы указать рекомендацию и сохранить привязку к партнёру.",affiliate:"Партнёр",select:"Выберите своё имя",cancel:"Отмена",share:"Поделиться в WhatsApp",choose:"Выберите своё имя, чтобы продолжить.",notLoaded:"Список партнёров ещё не загружен.",identified:"Ваш код будет добавлен в ссылку и запрос цены.",contact:"Свяжитесь с Traveler Club, чтобы активировать код.",recommended:"Рекомендовано партнёром",shareIntro:"Делюсь с вами",shareTail:"от Traveler Club Solutions. Подробности здесь:",quote:"Здравствуйте, хочу забронировать сенот, черепах и пляжный клуб в Акумале. Дата: ____. Взрослые: ____. Дети 6–11 лет: ____. Отель: ____."},
+    pl:{title:"Poleć tę wycieczkę",intro:"Wybierz swoje imię i nazwisko, aby oznaczyć polecenie i zachować przypisanie.",affiliate:"Partner",select:"Wybierz swoje imię i nazwisko",cancel:"Anuluj",share:"Udostępnij przez WhatsApp",choose:"Wybierz swoje imię i nazwisko, aby kontynuować.",notLoaded:"Lista partnerów nie została jeszcze załadowana.",identified:"Twój kod zostanie dodany do linku i zapytania o wycenę.",contact:"Skontaktuj się z Traveler Club, aby aktywować kod.",recommended:"Poleca",shareIntro:"Polecam",shareTail:"od Traveler Club Solutions. Szczegóły znajdziesz tutaj:",quote:"Dzień dobry, chcę zarezerwować cenote, żółwie i Beach Club w Akumal. Data: ____. Dorośli: ____. Dzieci w wieku 6–11 lat: ____. Hotel: ____."},
+    ko:{title:"이 체험 추천하기",intro:"추천인을 확인하고 추천 기록을 유지하려면 이름을 선택하세요.",affiliate:"제휴 파트너",select:"이름을 선택하세요",cancel:"취소",share:"WhatsApp으로 공유",choose:"계속하려면 이름을 선택하세요.",notLoaded:"제휴 파트너 목록을 아직 불러오지 못했습니다.",identified:"추천 코드가 링크와 견적 요청에 포함됩니다.",contact:"코드를 활성화하려면 Traveler Club에 문의하세요.",recommended:"추천인",shareIntro:"이 체험을 공유합니다:",shareTail:"Traveler Club Solutions의 상품입니다. 자세한 내용은 여기에서 확인하세요:",quote:"안녕하세요. 아쿠말 세노테, 바다거북 및 비치 클럽 투어를 예약하고 싶습니다. 날짜: ____. 성인: ____. 6~11세 어린이: ____. 호텔: ____."},
+    de:{title:"Dieses Erlebnis empfehlen",intro:"Wählen Sie Ihren Namen, damit die Empfehlung zugeordnet und Ihre Vermittlung gespeichert wird.",affiliate:"Partner",select:"Wählen Sie Ihren Namen",cancel:"Abbrechen",share:"Über WhatsApp teilen",choose:"Wählen Sie Ihren Namen, um fortzufahren.",notLoaded:"Die Partnerliste wurde noch nicht geladen.",identified:"Ihre Kennung wird dem Link und der Angebotsanfrage hinzugefügt.",contact:"Kontaktieren Sie Traveler Club, um Ihren Code zu aktivieren.",recommended:"Empfohlen von",shareIntro:"Ich empfehle",shareTail:"von Traveler Club Solutions. Hier finden Sie die Details:",quote:"Hallo, ich möchte Cenote, Schildkröten und Beach Club in Akumal buchen. Datum: ____. Erwachsene: ____. Kinder von 6 bis 11 Jahren: ____. Hotel: ____."}
+  };
+  const tr=key=>(UI[document.documentElement.lang]||UI.es)[key]||UI.es[key]||key;
+
   let affiliates=[], active=null, dialog, select, status;
 
   const validId = v => {
@@ -36,45 +50,43 @@
     document.querySelectorAll('a[href*="wa.me/'+agencyWa+'"]').forEach(link=>{
       try{
         const u=new URL(link.href,location.origin);
-        const msg=u.searchParams.get("text")||"Hola Traveler Club, quiero información.";
-        if(active&&!/Afiliado:\s*/i.test(msg)){
-          u.searchParams.set("text",msg+"\nAfiliado: "+active.name+" ("+active.id+").");
-          link.href=u.toString();
-        }
+        const msg=akumalPage?tr("quote"):(u.searchParams.get("text")||"Hola Traveler Club, quiero información.");
+        u.searchParams.set("text",active?msg+"\nAfiliado: "+active.name+" ("+active.id+").":msg);
+        link.href=u.toString();
       }catch(_){}
     });
   }
   function note(){
     document.querySelectorAll("[data-tc-affiliate-note]").forEach(el=>{
-      if(active){el.textContent="Recomendado por "+active.name+" · "+active.id;el.hidden=false;}
+      if(active){el.textContent=tr("recommended")+" "+active.name+" · "+active.id;el.hidden=false;}
       else el.hidden=true;
     });
   }
   function share(){
     if(!active){showDialog();return;}
     const url=currentUrl();url.searchParams.set("v",active.id);
-    const message="Te comparto "+(tourName()||"esta experiencia")+" de Traveler Club Solutions. Puedes ver los detalles aquí: "+url.toString();
+    const message=tr("shareIntro")+" "+(tourName()||"this experience")+" "+tr("shareTail")+" "+url.toString();
     track("recommend_share");
     window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
   }
   function makeDialog(){
     if(dialog)return;
     dialog=document.createElement("dialog");dialog.className="tc-affiliate-dialog";
-    dialog.innerHTML='<form method="dialog" class="tc-affiliate-card"><h2>Recomendar esta experiencia</h2><p>Selecciona tu nombre para identificar la recomendación y conservar tu atribución.</p><label for="tcAffiliateSelect">Afiliado</label><select id="tcAffiliateSelect"><option value="">Selecciona tu nombre</option></select><p class="tc-affiliate-status" id="tcAffiliateStatus" aria-live="polite"></p><div class="tc-affiliate-actions"><button type="button" class="tc-affiliate-cancel">Cancelar</button><button type="button" class="tc-affiliate-confirm">Compartir por WhatsApp</button></div></form>';
+    dialog.innerHTML='<form method="dialog" class="tc-affiliate-card"><h2>'+tr("title")+'</h2><p>'+tr("intro")+'</p><label for="tcAffiliateSelect">'+tr("affiliate")+'</label><select id="tcAffiliateSelect"><option value="">'+tr("select")+'</option></select><p class="tc-affiliate-status" id="tcAffiliateStatus" aria-live="polite"></p><div class="tc-affiliate-actions"><button type="button" class="tc-affiliate-cancel">'+tr("cancel")+'</button><button type="button" class="tc-affiliate-confirm">'+tr("share")+'</button></div></form>';
     document.body.appendChild(dialog);
     select=dialog.querySelector("#tcAffiliateSelect");status=dialog.querySelector("#tcAffiliateStatus");
     dialog.querySelector(".tc-affiliate-cancel").addEventListener("click",()=>dialog.close());
     dialog.querySelector(".tc-affiliate-confirm").addEventListener("click",()=>{
       const chosen=find(validId(select.value));
-      if(!chosen){status.textContent=affiliates.length?"Selecciona tu nombre para continuar.":"El listado de afiliados todavía no está cargado.";return;}
+      if(!chosen){status.textContent=affiliates.length?tr("choose"):tr("notLoaded");return;}
       if(!active){active=chosen;setCookie(chosen.id);}
       updateQuoteLinks();note();dialog.close();share();
     });
   }
   function showDialog(){
-    makeDialog();select.innerHTML='<option value="">Selecciona tu nombre</option>';
+    makeDialog();select.innerHTML='<option value="">'+tr("select")+'</option>';
     affiliates.forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=a.name+" · "+a.id;select.appendChild(o);});
-    status.textContent=affiliates.length?"Tu identificación viajará en el enlace y en la solicitud de cotización.":"El listado de afiliados todavía no está cargado. Contacta a Traveler Club para activar tu código.";
+    status.textContent=affiliates.length?tr("identified"):tr("notLoaded")+" "+tr("contact");
     select.disabled=affiliates.length===0;dialog.querySelector(".tc-affiliate-confirm").disabled=affiliates.length===0;
     if(active)select.value=active.id;
     if(dialog.showModal)dialog.showModal();else window.alert(status.textContent);
