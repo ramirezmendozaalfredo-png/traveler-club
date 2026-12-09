@@ -2,7 +2,7 @@ function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 }
 function slug(value) {
-  return String(value ?? "").trim().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  return String(value ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 export async function onRequestGet({ env }) {
