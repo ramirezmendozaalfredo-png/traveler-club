@@ -11,8 +11,14 @@ function escXml(value) {
 function landingPath(row, fallbackId) {
   const name = clean(row["Nombre comercial del tour"] || row.Nombre || row.Tour || fallbackId);
   const id = clean(row["ID interno"] || row.ID || fallbackId);
-  // Solo CA-016 conserva la URL del piloto aprobado; los demás tours mantienen su URL única.
-  if (id.toUpperCase() === "CA-016") return "/tours/cenote-turtles-beach-club/";
+  // Conserva las URLs editoriales de los dos pilotos que ya están enlazados desde el catálogo.
+  const nameKey = slug(name);
+  if (id.toUpperCase() === "CA-016" || (nameKey.includes("cenote") && nameKey.includes("tortuga") && (nameKey.includes("beach") || nameKey.includes("club-de-playa")))) {
+    return "/tours/cenote-turtles-beach-club/";
+  }
+  if (nameKey.includes("cenote") && (nameKey.includes("tortuga") || nameKey.includes("turtle"))) {
+    return "/tours/turtle-cenotes/";
+  }
   return "/tours/" + slug(name) + "-" + slug(id) + "/";
 }
 export async function onRequestGet({ env }) {
