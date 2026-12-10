@@ -1,31 +1,86 @@
 import fs from "node:fs";
-const data=JSON.parse(fs.readFileSync("data/packages.json","utf8"));
-const tpl=fs.readFileSync("paquetes/_template.html","utf8");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const wa=p=>"https://wa.me/529987216507?text="+encodeURIComponent("Hola, quiero cotizar el paquete #"+p.id+" "+p.name+": "+p.nights+", fechas "+p.dates+", para "+p.people+", precio publicado "+p.price+" MXN. ¿Me confirman disponibilidad, precio final y condiciones?");
-const render=p=>{
- const url="/paquetes/"+p.slug+"/",link=wa(p),desc=p.name+": "+p.nights+" para "+p.people+", "+p.price+" MXN. "+p.destination+". Consulta disponibilidad y condiciones con Traveler Club.";
- const old=p.oldPrice?'<div class="old">Precio anterior <s>'+esc(p.oldPrice)+' MXN</s></div>':"";
- const saving=p.discount?'<span class="saving">'+esc(p.discount)+' de descuento publicado</span>':"";
- const note=p.note||"Consulta con Traveler Club las condiciones vigentes de esta tarifa.";
- const hero='<section class="hero"><div class="wrap hero-copy"><div class="eyebrow">'+esc(p.destination)+' · Paquete #'+esc(p.id)+'</div><h1>Tu próxima escapada: '+esc(p.name)+'</h1><p>Disfruta '+esc(p.nights)+' en '+esc(p.name)+'. '+esc(p.room)+'. Una propuesta para '+esc(p.people)+' con atención personalizada de Traveler Club.</p><div class="hero-cta"><a class="btn-gold" href="'+link+'" target="_blank" rel="noopener">Quiero cotizar este paquete <span>↗</span></a><span class="hero-note">Atención personal por WhatsApp · Confirmamos antes de reservar</span></div></div></section>';
- const card='<div class="wrap price-float"><div class="price-card"><div class="price-top"><span class="eyebrow" style="color:#16a6a1">Oferta especial · Paquete #'+esc(p.id)+'</span>'+saving+'</div>'+old+'<div class="price">'+esc(p.price)+' <small style="font-size:15px">MXN</small></div><div class="per">TOTAL publicado · '+esc(p.nights)+' · '+esc(p.people)+'</div><a class="btn-green" href="'+link+'" target="_blank" rel="noopener">Cotizar por WhatsApp <span>↗</span></a></div></div>';
- const main=`<main class="wrap"><a class="back-button back-top" href="/paquetes/">← Regresar a paquetes</a>
-<section class="section-head"><div class="eyebrow">Una escapada que vale la pena · Paquete #${esc(p.id)}</div><h2>Tu próxima historia en ${esc(p.destination)}</h2><p>Conoce los detalles de esta oferta y solicita confirmación personalizada antes de reservar.</p></section>
-<section class="sale-strip" aria-label="Ventajas de esta oferta"><div class="sale-point"><strong>${esc(p.nights)}</strong><span>Para disfrutar sin prisas</span></div><div class="sale-point"><strong>${esc(p.people)}</strong><span>Precio total publicado</span></div><div class="sale-point"><strong>${esc(p.price)} MXN</strong><span>Tarifa publicada</span></div></section>
-<section class="experience"><div class="experience-copy"><div class="eyebrow">Tu próxima historia comienza aquí</div><h2>Disfruta ${esc(p.name)}</h2><p>Haz espacio para descansar, descubrir el destino y disfrutar una escapada en ${esc(p.destination)}. En Traveler Club te ayudamos a revisar cada detalle para que reserves con información clara.</p><div class="experience-points"><span>✓ ${esc(p.room)}</span><span>✓ Fechas de viaje: ${esc(p.dates)}</span><span>✓ Atención directa de Traveler Club antes de reservar</span></div></div><div class="experience-photo"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"></div></section>
-<section class="facts" aria-label="Resumen del paquete"><div class="fact"><b>${esc(p.nights)}</b><span>Duración</span></div><div class="fact"><b>${esc(p.dates)}</b><span>Fechas de viaje</span></div><div class="fact"><b>${esc(p.people)}</b><span>Ocupación</span></div><div class="fact"><b>${esc(p.stars||"Hotel")}</b><span>Categoría publicada</span></div></section>
-<section class="details"><div class="detail-photo"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"></div><div class="detail-panel"><h2>Conoce tu paquete</h2><p>Estos son los datos publicados para esta opción. Confirmamos disponibilidad y condiciones vigentes contigo antes de cualquier pago.</p><div class="detail-list"><div class="detail-row"><span class="check">✓</span><div><b>Hospedaje por ${esc(p.nights)}</b><small>Fechas: ${esc(p.dates)}.</small></div></div><div class="detail-row"><span class="check">✓</span><div><b>Habitación publicada</b><small>${esc(p.room)}</small></div></div><div class="detail-row"><span class="check">✓</span><div><b>Transporte aéreo</b><small>${esc(p.flight||"No indicado en esta oferta; consulta si deseas agregar vuelos.")}</small></div></div><div class="detail-row"><span class="check">✓</span><div><b>Tarifa para ${esc(p.people)}</b><small>Precio total publicado: ${esc(p.price)} MXN.</small></div></div><div class="detail-row"><span class="check">✓</span><div><b>Atención personalizada Traveler Club</b><small>Revisamos disponibilidad, precio final y condiciones antes de reservar.</small></div></div></div></div></section>
-<section class="sales-cta"><div><h2>¿Listo para escaparte a ${esc(p.destination)}?</h2><p>Escríbenos ahora. Revisamos disponibilidad, tarifa final y condiciones contigo, antes de que tomes una decisión.</p><div class="trust-note">Atención personalizada de Traveler Club · Sin compromiso de compra al solicitar información.</div></div><a class="btn-green" href="${link}" target="_blank" rel="noopener">Cotizar mi paquete ↗</a></section>
-<section class="why"><div><h2>Viaja con la tranquilidad de tener asesoría</h2><p>En Traveler Club te acompañamos personalmente: aclaramos lo que incluye la tarifa, verificamos disponibilidad y te explicamos las condiciones antes de confirmar.</p></div><a href="${link}" target="_blank" rel="noopener">Hablar con un asesor ↗</a></section>
-<section class="conditions"><h3>Fechas, condiciones y transparencia</h3><p><b>Fechas de viaje:</b> ${esc(p.dates)}.</p><p><b>Niños:</b> ${esc(p.kids.replace(/^Niños:\s*/i,"")||"Condiciones para menores por confirmar")}.</p><p><b>Información de la oferta:</b> ${esc(note)}</p><p><b>Importante:</b> precio de referencia en MXN, sujeto a disponibilidad, cambios de tarifa, impuestos y condiciones del hotel y, cuando aplique, de la aerolínea. El registro de esta oferta contiene información que debe confirmarse sobre plan de alimentos, servicios y cargos adicionales. La reservación no queda garantizada hasta confirmar disponibilidad, precio final y emisión.</p></section>
-<a class="back-button back-bottom" href="/paquetes/">← Regresar a paquetes</a>
-</main>`;
- const closing='<section class="closing"><div class="wrap closing-inner"><div><h2>Tu viaje. Nosotros nos encargamos.</h2><p>Cuéntanos qué necesitas y te acompañamos en cada paso.</p></div><a class="btn-green" href="'+link+'" target="_blank" rel="noopener">Cotizar por WhatsApp ↗</a></div></section>';
- let out=tpl;const vals={TITLE:p.name+" · "+p.nights+" para "+p.people+" | Traveler Club",DESCRIPTION:desc,CANONICAL:"https://traveler-club.com"+url,IMAGE:p.image,HERO:hero,PRICE_CARD:card,MAIN:main,CLOSING:closing};
- for(const [k,v] of Object.entries(vals))out=out.replaceAll("{{"+k+"}}",v);
- if(out.includes("{{"))throw Error("Placeholder sin resolver "+p.id);
- return out;
+
+// El diseño y el contenido estructural viven en paquetes/_template.html.
+// Este archivo solo prepara los datos de cada paquete y sustituye variables.
+const data = JSON.parse(fs.readFileSync("data/packages.json", "utf8"));
+const template = fs.readFileSync("paquetes/_template.html", "utf8");
+
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+
+const whatsappUrl = packageData =>
+  "https://wa.me/529987216507?text=" + encodeURIComponent(
+    "Hola, quiero cotizar el paquete #" + packageData.id + " " + packageData.name +
+    ": " + packageData.nights + ", fechas " + packageData.dates +
+    ", para " + packageData.people + ", precio publicado " + packageData.price +
+    " MXN. ¿Me confirman disponibilidad, precio final y condiciones?"
+  );
+
+const render = packageData => {
+  const url = "/paquetes/" + packageData.slug + "/";
+  const description = packageData.name + ": " + packageData.nights + " para " +
+    packageData.people + ", " + packageData.price + " MXN. " +
+    packageData.destination + ". Consulta disponibilidad y condiciones con Traveler Club.";
+  const oldPrice = packageData.oldPrice
+    ? '<div class="old">Precio anterior <s>' + esc(packageData.oldPrice) + ' MXN</s></div>'
+    : "";
+  const savingBadge = packageData.discount
+    ? '<span class="saving">' + esc(packageData.discount) + ' de descuento publicado</span>'
+    : "";
+  const flight = packageData.flight ||
+    "No indicado en esta oferta; consulta si deseas agregar vuelos.";
+
+  const values = {
+    TITLE: esc(packageData.name + " · " + packageData.nights + " para " +
+      packageData.people + " | Traveler Club"),
+    DESCRIPTION: esc(description),
+    CANONICAL: "https://traveler-club.com" + url,
+    IMAGE: esc(packageData.image),
+    PACKAGE_ID: esc(packageData.id),
+    PACKAGE_NAME: esc(packageData.name),
+    DESTINATION: esc(packageData.destination),
+    NIGHTS: esc(packageData.nights),
+    PEOPLE: esc(packageData.people),
+    ROOM: esc(packageData.room),
+    DATES: esc(packageData.dates),
+    STARS: esc(packageData.stars || "Hotel"),
+    PRICE: esc(packageData.price),
+    FLIGHT: esc(flight),
+    KIDS: esc(String(packageData.kids || "").replace(/^Niños:\s*/i, "") ||
+      "Condiciones para menores por confirmar"),
+    NOTE: esc(packageData.note ||
+      "Consulta con Traveler Club las condiciones vigentes de esta tarifa."),
+    OLD_PRICE: oldPrice,
+    SAVING_BADGE: savingBadge,
+    WHATSAPP_URL: esc(whatsappUrl(packageData))
+  };
+
+  let html = template;
+  for (const [key, value] of Object.entries(values)) {
+    html = html.replaceAll("{{" + key + "}}", value);
+  }
+  if (/{{[A-Z_]+}}/.test(html)) {
+    throw new Error("Hay variables sin resolver en el paquete #" + packageData.id);
+  }
+  return html;
 };
-for(const p of data.packages){const dir="paquetes/"+p.slug;fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(dir+"/index.html",render(p));}
-console.log("Paquetes generados:",data.packages.length);
+
+const packages = data.packages;
+if (!Array.isArray(packages) || packages.length !== 28) {
+  throw new Error("Se esperaban exactamente 28 paquetes; no se generó ninguna página.");
+}
+const slugs = new Set();
+for (const packageData of packages) {
+  if (!packageData.slug || slugs.has(packageData.slug)) {
+    throw new Error("Slug vacío o duplicado: " + packageData.slug);
+  }
+  slugs.add(packageData.slug);
+}
+
+for (const packageData of packages) {
+  const directory = "paquetes/" + packageData.slug;
+  fs.mkdirSync(directory, { recursive: true });
+  fs.writeFileSync(directory + "/index.html", render(packageData));
+}
+console.log("Paquetes generados:", packages.length);
