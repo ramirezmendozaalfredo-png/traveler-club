@@ -24,7 +24,7 @@ function landingPath(row, fallbackId) {
 export async function onRequestGet({ env }) {
   const fixed = [
     "/", "/cotizar/", "/sobre-traveler-club-solutions/",
-    "/riviera-maya/", "/viajes-internacionales/", "/tours/"
+    "/riviera-maya/", "/viajes-internacionales/", "/tours/", "/paquetes/"
   ];
   try {
     if (!env.DB) throw new Error("D1 no está enlazada.");
@@ -39,6 +39,7 @@ export async function onRequestGet({ env }) {
     });
     const urls = new Map();
     for (const path of fixed) urls.set(path, "");
+    for (const path of ["/paquetes/ventus-ha-marina-el-cid/","/paquetes/ocean-riviera-paradise-all-inclusive-22/","/paquetes/hotel-marina-el-cid-spa-beach-resort-all-inclusive-10/","/paquetes/ava-resort-cancun-all-inclusive-19/","/paquetes/ventus-ha-at-marina-el-cid-spa-beach-resort-13/","/paquetes/hard-rock-hotel-riviera-maya-all-inclusive-6/","/paquetes/wyndham-grand-cancun-all-inclusive-resort-villas-11/","/paquetes/fiesta-americana-condesa-cancun-all-inclusive-28/","/paquetes/grand-oasis-cancun-7/","/paquetes/mahekal-beach-resort-spa-9/","/paquetes/hotel-marina-el-cid-spa-beach-resort-all-inclusive-5/","/paquetes/seadust-cancun-family-resort-27/","/paquetes/oasis-palm-all-inclusive-8/","/paquetes/grand-oasis-cancun-1/","/paquetes/oasis-palm-all-inclusive-2/","/paquetes/mahekal-beach-resort-spa-4/","/paquetes/krystal-cancun-all-inclusive-20/","/paquetes/krystal-cancun-all-inclusive-25/","/paquetes/krystal-cancun-12/","/paquetes/cyan-cancun-resort-spa-26/","/paquetes/cyan-cancun-resort-spa-24/","/paquetes/krystal-cancun-3/","/paquetes/aquamarina-beach-hotel-14/","/paquetes/wyndham-grand-cancun-all-inclusive-resort-villas-16/","/paquetes/grand-sirenis-riviera-maya-resort-spa-all-inclusive-17/","/paquetes/emporio-cancun-with-optional-all-inclusive-18/","/paquetes/riu-palace-peninsula-all-inclusive-21/","/paquetes/grand-riviera-princess-all-suites-resort-spa-all-inclusive-23/"]) urls.set(path, "");
     for (const page of pages) urls.set(page.path, page.updated);
     const body = [...urls.entries()].map(([path, updated]) =>
       "<url><loc>" + escXml(BASE + path) + "</loc>" +
