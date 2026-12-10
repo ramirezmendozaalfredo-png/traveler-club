@@ -606,6 +606,9 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
 
     
 /* Navegación móvil compacta: tres accesos principales y menú secundario */
+.packages-nav-button{background:#1e3a5f!important;color:#fff!important;padding:10px 17px!important;border-radius:22px!important}
+.packages-nav-button:hover{background:#294f78!important;color:#fff!important}
+.mobile-packages-link{display:none}
 .mobile-tours-link{display:none}
  .menu-toggle{display:none;border:1px solid #dce5ed;border-radius:10px;background:#fff;color:#1e3a5f;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer}
 .more-nav{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
@@ -619,9 +622,10 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
  .site-header .main-nav{display:none}
  .site-header .menu-toggle{order:1}
   .site-header .mobile-tours-link{order:2;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;background:#1e3a5f;color:#fff;font-size:12px;font-weight:800;padding:9px 10px;border-radius:18px}
-  .site-header .mobile-quote-link{order:3;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;background:#f28b30;color:#fff;font-size:12px;font-weight:800;padding:9px 11px;border-radius:18px}
+  .site-header .mobile-packages-link{order:3;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;background:#1e3a5f;color:#fff;font-size:12px;font-weight:800;padding:9px 9px;border-radius:18px}
+  .site-header .mobile-quote-link{order:4;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;background:#f28b30;color:#fff;font-size:12px;font-weight:800;padding:9px 10px;border-radius:18px}
  .site-header .menu-toggle{display:inline-flex;align-items:center;gap:4px;order:1;white-space:nowrap;padding:8px 9px;font-size:12px}
- .site-header .header-language{display:inline-flex;align-items:center;order:4;flex:0 0 auto;margin:0}
+ .site-header .header-language{display:inline-flex;align-items:center;order:5;flex:0 0 auto;margin:0}
  .site-header .header-language select{max-width:92px;padding:8px 6px;font-size:11px}
  .more-nav{display:none;order:4;flex:0 0 100%;width:100%;padding:10px 4px 6px;border-top:1px solid #edf0f3;justify-content:flex-start;align-items:stretch}
  .site-header.menu-open{flex-wrap:wrap}
@@ -649,10 +653,12 @@ section:not(.hero)>.back-top{display:flex;width:max-content}
     <header id="top" class="site-header">
   <div class="brand-container"><a href="#inicio" aria-label="Traveler Club Solutions, inicio"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions" class="brand-logo"></a></div>
   <nav class="main-nav" aria-label="Acceso directo">
+    <a class="packages-nav-button" href="/paquetes/">Paquetes</a>
     <a class="tours-nav-button" href="https://traveler-club.com/tours/">✦ Explorar tours</a>
   </nav>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="moreNav" aria-label="Abrir menú">☰ <span>Menú</span></button>
   <a class="mobile-tours-link" href="/tours/" aria-label="Ver tours">Tours</a>
+  <a class="mobile-packages-link" href="/paquetes/">Paquetes</a>
   <a class="mobile-quote-link" href="/cotizar/">Cotizar</a>
   
   <label class="language-control header-language"><span class="sr-only">Idioma</span><select id="languageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="pt">BR · Português</option><option value="en">EN · English</option><option value="fr">FR · Français</option><option value="ru">RU · Русский</option><option value="pl">PL · Polski</option><option value="ko">KR · 한국어</option><option value="de">DE · Deutsch</option></select></label>
