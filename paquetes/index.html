@@ -69,6 +69,14 @@ html{scroll-padding-top:100px}
  .deal-photo{height:180px}
 }
 
+
+/* Acceso evidente a cada ficha: toda la fotografía funciona como enlace */
+.deal-photo{position:relative}
+.deal-photo-link{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;background:linear-gradient(180deg,transparent 48%,rgba(5,29,46,.52));color:#fff}
+.deal-photo-link span{display:inline-flex;align-items:center;gap:9px;background:#139b62;color:#fff;padding:11px 15px;border-radius:6px;font-size:12px;font-weight:950;letter-spacing:.5px;box-shadow:0 5px 16px #071e2b55}
+.deal-photo-link span b{font-size:17px}
+.deal-photo-link:hover span{background:#0c8150}
+.deal-photo-link:focus-visible{outline:4px solid #ffca72;outline-offset:-5px}
 </style></head><body>
 <header id="top" class="site-header">
   <div class="wrap tc-head">
@@ -88,7 +96,7 @@ html{scroll-padding-top:100px}
 <main class="wrap" id="ofertas"><div class="section-intro"><div><h2>Encuentra el viaje que va contigo</h2><p>Compara fechas, hoteles y modalidades. Después, cotiza directamente con nuestro equipo.</p></div><div class="result-count" id="count">28 opciones</div></div>
 <section class="toolbar" aria-label="Buscar paquetes"><div class="field"><label for="destination">Destino</label><select id="destination"><option value="all">Todos los destinos</option><option value="cancun">Cancún</option><option value="riviera">Riviera Maya</option></select></div><div class="field"><label for="modality">Incluye vuelo (Sí / No)</label><select id="modality"><option value="all">Todos</option><option value="flight">Sí</option><option value="hotel">No</option></select></div><div class="field"><label for="sort">Ordenar por</label><select id="sort"><option value="featured">Más destacados</option><option value="price-asc">Precio menor a mayor</option><option value="price-desc">Precio mayor a menor</option><option value="saving">Mayor ahorro publicado</option></select></div><div class="field"><label for="search">Buscar hotel</label><input id="search" type="search" placeholder="Ej. AVA, Riu, Oasis..."></div></section>
 <div class="deals" id="deals"><article class="deal" data-dest="riviera" data-kind="hotel" data-name="ventus ha' at marina el cid spa &amp; beach resort" data-price="33060.00" data-pct="60">
-   <div class="deal-photo"><img src="https://321-weg.de/image/cache/734286/800/97409392.jpg" alt="Ventus Ha&amp;#x27; at Marina El Cid Spa &amp;amp; Beach Resort" loading="eager"><span class="deal-number">OPCIÓN 01</span><span class="discount">-60%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/ventus-ha-marina-el-cid/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://321-weg.de/image/cache/734286/800/97409392.jpg" alt="Ventus Ha&amp;#x27; at Marina El Cid Spa &amp;amp; Beach Resort" loading="eager"><span class="deal-number">OPCIÓN 01</span><span class="discount">-60%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #15 · Riviera Maya · 5 estrellas</div>
@@ -106,7 +114,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="ocean riviera paradise all inclusive" data-price="37201.00" data-pct="59">
-   <div class="deal-photo"><img src="https://tipsparatuviaje.com/wp-content/uploads/2018/07/Ocean-Riviera-Paradise.jpg" alt="Ocean Riviera Paradise All Inclusive" loading="eager"><span class="deal-number">OPCIÓN 02</span><span class="discount">-59%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/ocean-riviera-paradise-all-inclusive-22/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://tipsparatuviaje.com/wp-content/uploads/2018/07/Ocean-Riviera-Paradise.jpg" alt="Ocean Riviera Paradise All Inclusive" loading="eager"><span class="deal-number">OPCIÓN 02</span><span class="discount">-59%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #22 · Playa del Carmen (Riviera Maya) · 5 o más estrellas</div>
@@ -124,7 +132,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="hotel marina el cid spa &amp; beach resort all inclusive" data-price="25179.77" data-pct="60">
-   <div class="deal-photo"><img src="https://marinaelcidspabeachresort.therivieramayahotels.com/data/Imgs/1080x700w/9386/938617/938617531/img-marina-el-cid-spa-beach-resort-puerto-morelos-53.JPEG" alt="Hotel Marina El Cid Spa &amp;amp; Beach Resort All Inclusive" loading="eager"><span class="deal-number">OPCIÓN 03</span><span class="discount">-60%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/hotel-marina-el-cid-spa-beach-resort-all-inclusive-10/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://marinaelcidspabeachresort.therivieramayahotels.com/data/Imgs/1080x700w/9386/938617/938617531/img-marina-el-cid-spa-beach-resort-puerto-morelos-53.JPEG" alt="Hotel Marina El Cid Spa &amp;amp; Beach Resort All Inclusive" loading="eager"><span class="deal-number">OPCIÓN 03</span><span class="discount">-60%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #10 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
@@ -142,7 +150,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="ava resort cancun all inclusive" data-price="34568.00" data-pct="56">
-   <div class="deal-photo"><img src="https://traveltimes.com.mx/wp-content/uploads/2026/01/ava-resort-cancun.jpg" alt="AVA Resort Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 04</span><span class="discount">-56%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/ava-resort-cancun-all-inclusive-19/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://traveltimes.com.mx/wp-content/uploads/2026/01/ava-resort-cancun.jpg" alt="AVA Resort Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 04</span><span class="discount">-56%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #19 · Cancún · 5 o más estrellas</div>
@@ -160,7 +168,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="ventus ha' at marina el cid spa &amp; beach resort" data-price="19591.00" data-pct="61">
-   <div class="deal-photo"><img src="https://321-weg.de/image/cache/734286/800/97409392.jpg" alt="Ventus Ha&amp;#x27; at Marina El Cid Spa &amp;amp; Beach Resort" loading="lazy"><span class="deal-number">OPCIÓN 05</span><span class="discount">-61%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/ventus-ha-at-marina-el-cid-spa-beach-resort-13/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://321-weg.de/image/cache/734286/800/97409392.jpg" alt="Ventus Ha&amp;#x27; at Marina El Cid Spa &amp;amp; Beach Resort" loading="lazy"><span class="deal-number">OPCIÓN 05</span><span class="discount">-61%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #13 · Riviera Maya · 5 estrellas</div>
@@ -178,7 +186,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="hard rock hotel riviera maya all inclusive" data-price="26461.83" data-pct="54">
-   <div class="deal-photo"><img src="https://thecancunsun.com/wp-content/uploads/2025/09/Puerto-Aventuras-Quintana-RooPanoramic-View-of-the-Hard-Rock-Hotel-Riviera-Maya-Hacienda-Swimming-Pool.jpg" alt="Hard Rock Hotel Riviera Maya All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 06</span><span class="discount">-54%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/hard-rock-hotel-riviera-maya-all-inclusive-6/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://thecancunsun.com/wp-content/uploads/2025/09/Puerto-Aventuras-Quintana-RooPanoramic-View-of-the-Hard-Rock-Hotel-Riviera-Maya-Hacienda-Swimming-Pool.jpg" alt="Hard Rock Hotel Riviera Maya All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 06</span><span class="discount">-54%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #6 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
@@ -196,7 +204,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="wyndham grand cancun all-inclusive resort &amp; villas" data-price="22832.00" data-pct="56">
-   <div class="deal-photo"><img src="https://cdn2.paraty.es/wyndham-grand-cancun/images/fc6ace14d8d01e1=s1000" alt="Wyndham Grand Cancun All-Inclusive Resort &amp;amp; Villas" loading="lazy"><span class="deal-number">OPCIÓN 07</span><span class="discount">-56%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/wyndham-grand-cancun-all-inclusive-resort-villas-11/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://cdn2.paraty.es/wyndham-grand-cancun/images/fc6ace14d8d01e1=s1000" alt="Wyndham Grand Cancun All-Inclusive Resort &amp;amp; Villas" loading="lazy"><span class="deal-number">OPCIÓN 07</span><span class="discount">-56%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #11 · Cancún · 5 estrellas</div>
@@ -214,7 +222,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="fiesta americana condesa cancun all inclusive" data-price="32035.00" data-pct="">
-   <div class="deal-photo"><img src="https://media.tripcentral.ca/media/00_0W_2H_cun-fiesta-americana-condesa-aerial-002.jpg" alt="Fiesta Americana Condesa Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 08</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/fiesta-americana-condesa-cancun-all-inclusive-28/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://media.tripcentral.ca/media/00_0W_2H_cun-fiesta-americana-condesa-aerial-002.jpg" alt="Fiesta Americana Condesa Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 08</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #28 · Cancún · 4.5 estrellas</div>
@@ -232,7 +240,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="grand oasis cancun" data-price="15997.72" data-pct="62">
-   <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/70000/64100/64052/7148c1ba_z.jpg" alt="Grand Oasis Cancun" loading="lazy"><span class="deal-number">OPCIÓN 09</span><span class="discount">-62%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/grand-oasis-cancun-7/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://i.travelapi.com/lodging/1000000/70000/64100/64052/7148c1ba_z.jpg" alt="Grand Oasis Cancun" loading="lazy"><span class="deal-number">OPCIÓN 09</span><span class="discount">-62%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #7 · Cancún · 5 estrellas</div>
@@ -250,7 +258,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="mahekal beach resort &amp; spa" data-price="16327.19" data-pct="61">
-   <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/1000000/992200/992175/6a51d5b2_z.jpg" alt="Mahekal Beach Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 10</span><span class="discount">-61%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/mahekal-beach-resort-spa-9/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://i.travelapi.com/lodging/1000000/1000000/992200/992175/6a51d5b2_z.jpg" alt="Mahekal Beach Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 10</span><span class="discount">-61%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #9 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
@@ -268,7 +276,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="hotel marina el cid spa &amp; beach resort all inclusive" data-price="15220.76" data-pct="60">
-   <div class="deal-photo"><img src="https://marinaelcidspabeachresort.therivieramayahotels.com/data/Imgs/1080x700w/9386/938617/938617531/img-marina-el-cid-spa-beach-resort-puerto-morelos-53.JPEG" alt="Hotel Marina El Cid Spa &amp;amp; Beach Resort All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 11</span><span class="discount">-60%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/hotel-marina-el-cid-spa-beach-resort-all-inclusive-5/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://marinaelcidspabeachresort.therivieramayahotels.com/data/Imgs/1080x700w/9386/938617/938617531/img-marina-el-cid-spa-beach-resort-puerto-morelos-53.JPEG" alt="Hotel Marina El Cid Spa &amp;amp; Beach Resort All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 11</span><span class="discount">-60%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #5 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
@@ -286,7 +294,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="seadust cancun family resort" data-price="18497.00" data-pct="">
-   <div class="deal-photo"><img src="https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&amp;w=614&amp;h=346" alt="Seadust Cancun Family Resort" loading="lazy"><span class="deal-number">OPCIÓN 12</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/seadust-cancun-family-resort-27/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&amp;w=614&amp;h=346" alt="Seadust Cancun Family Resort" loading="lazy"><span class="deal-number">OPCIÓN 12</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #27 · Cancún · Por verificar estrellas</div>
@@ -304,7 +312,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="oasis palm - all inclusive" data-price="15261.16" data-pct="58">
-   <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/10000/8300/8238/f717f8b2_z.jpg" alt="OASIS PALM - ALL INCLUSIVE" loading="lazy"><span class="deal-number">OPCIÓN 13</span><span class="discount">-58%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/oasis-palm-all-inclusive-8/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://i.travelapi.com/lodging/1000000/10000/8300/8238/f717f8b2_z.jpg" alt="OASIS PALM - ALL INCLUSIVE" loading="lazy"><span class="deal-number">OPCIÓN 13</span><span class="discount">-58%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #8 · Cancún · 4 estrellas</div>
@@ -322,7 +330,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="grand oasis cancun" data-price="11998.29" data-pct="62">
-   <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/70000/64100/64052/7148c1ba_z.jpg" alt="Grand Oasis Cancun" loading="lazy"><span class="deal-number">OPCIÓN 14</span><span class="discount">-62%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/grand-oasis-cancun-1/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://i.travelapi.com/lodging/1000000/70000/64100/64052/7148c1ba_z.jpg" alt="Grand Oasis Cancun" loading="lazy"><span class="deal-number">OPCIÓN 14</span><span class="discount">-62%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #1 · Cancún · 5 estrellas</div>
@@ -340,7 +348,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="oasis palm - all inclusive" data-price="11445.87" data-pct="58">
-   <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/10000/8300/8238/f717f8b2_z.jpg" alt="OASIS PALM - ALL INCLUSIVE" loading="lazy"><span class="deal-number">OPCIÓN 15</span><span class="discount">-58%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/oasis-palm-all-inclusive-2/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://i.travelapi.com/lodging/1000000/10000/8300/8238/f717f8b2_z.jpg" alt="OASIS PALM - ALL INCLUSIVE" loading="lazy"><span class="deal-number">OPCIÓN 15</span><span class="discount">-58%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #2 · Cancún · 4 estrellas</div>
@@ -358,7 +366,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="mahekal beach resort &amp; spa" data-price="9084.62" data-pct="61">
-   <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/1000000/992200/992175/6a51d5b2_z.jpg" alt="Mahekal Beach Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 16</span><span class="discount">-61%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/mahekal-beach-resort-spa-4/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://i.travelapi.com/lodging/1000000/1000000/992200/992175/6a51d5b2_z.jpg" alt="Mahekal Beach Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 16</span><span class="discount">-61%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #4 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
@@ -376,7 +384,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="krystal cancun all inclusive" data-price="9975.00" data-pct="59">
-   <div class="deal-photo"><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 17</span><span class="discount">-59%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/krystal-cancun-all-inclusive-20/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 17</span><span class="discount">-59%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #20 · Cancún · 4 estrellas</div>
@@ -394,7 +402,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="krystal cancun all inclusive" data-price="16658.00" data-pct="">
-   <div class="deal-photo"><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 18</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/krystal-cancun-all-inclusive-25/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 18</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #25 · Cancún · 4 estrellas</div>
@@ -412,7 +420,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="krystal cancún" data-price="8828.00" data-pct="53">
-   <div class="deal-photo"><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancún" loading="lazy"><span class="deal-number">OPCIÓN 19</span><span class="discount">-53%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/krystal-cancun-12/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancún" loading="lazy"><span class="deal-number">OPCIÓN 19</span><span class="discount">-53%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #12 · Cancún · 4 estrellas</div>
@@ -430,7 +438,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="cyan cancun resort &amp; spa" data-price="10506.00" data-pct="">
-   <div class="deal-photo"><img src="https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg" alt="Cyan Cancun Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 20</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/cyan-cancun-resort-spa-26/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg" alt="Cyan Cancun Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 20</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #26 · Cancún · 3.5 estrellas</div>
@@ -448,7 +456,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="cyan cancun resort &amp; spa" data-price="9388.00" data-pct="">
-   <div class="deal-photo"><img src="https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg" alt="Cyan Cancun Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 21</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/cyan-cancun-resort-spa-24/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg" alt="Cyan Cancun Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 21</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #24 · Cancún · 3.5 estrellas</div>
@@ -466,7 +474,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="krystal cancun" data-price="9766.43" data-pct="31">
-   <div class="deal-photo"><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun" loading="lazy"><span class="deal-number">OPCIÓN 22</span><span class="discount">-31%</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/krystal-cancun-3/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun" loading="lazy"><span class="deal-number">OPCIÓN 22</span><span class="discount">-31%</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #3 · Cancún · 4 estrellas</div>
@@ -484,7 +492,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="aquamarina beach hotel" data-price="7834.00" data-pct="">
-   <div class="deal-photo"><img src="https://aquamarina-beach.allcancunhotels.net/data/Pics/OriginalPhoto/12735/1273544/1273544707/aquamarina-beach-hotel-cancun-pic-10.JPEG" alt="Aquamarina Beach Hotel" loading="lazy"><span class="deal-number">OPCIÓN 23</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/aquamarina-beach-hotel-14/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://aquamarina-beach.allcancunhotels.net/data/Pics/OriginalPhoto/12735/1273544/1273544707/aquamarina-beach-hotel-cancun-pic-10.JPEG" alt="Aquamarina Beach Hotel" loading="lazy"><span class="deal-number">OPCIÓN 23</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #14 · Cancún · 4 estrellas</div>
@@ -502,7 +510,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="wyndham grand cancun all-inclusive resort &amp; villas" data-price="27180.00" data-pct="">
-   <div class="deal-photo"><img src="https://cdn2.paraty.es/wyndham-grand-cancun/images/fc6ace14d8d01e1=s1000" alt="Wyndham Grand Cancun All-Inclusive Resort &amp;amp; Villas" loading="lazy"><span class="deal-number">OPCIÓN 24</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/wyndham-grand-cancun-all-inclusive-resort-villas-16/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://cdn2.paraty.es/wyndham-grand-cancun/images/fc6ace14d8d01e1=s1000" alt="Wyndham Grand Cancun All-Inclusive Resort &amp;amp; Villas" loading="lazy"><span class="deal-number">OPCIÓN 24</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #16 · Cancún · 5 estrellas</div>
@@ -520,7 +528,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="flight" data-name="grand sirenis riviera maya resort &amp; spa - all inclusive" data-price="29734.00" data-pct="">
-   <div class="deal-photo"><img src="https://tools.vakantiediscounter.nl/images/cache/1200/9782dda1025fc407c82efd00e4f47b354bc99556e82964f34d991a2f99e3de03.jpg" alt="Grand Sirenis Riviera Maya Resort &amp;amp; Spa - All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 25</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/grand-sirenis-riviera-maya-resort-spa-all-inclusive-17/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://tools.vakantiediscounter.nl/images/cache/1200/9782dda1025fc407c82efd00e4f47b354bc99556e82964f34d991a2f99e3de03.jpg" alt="Grand Sirenis Riviera Maya Resort &amp;amp; Spa - All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 25</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #17 · Riviera Maya · 5 estrellas</div>
@@ -538,7 +546,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="emporio cancún - with optional all inclusive" data-price="20901.00" data-pct="">
-   <div class="deal-photo"><img src="https://emporio-cancun.com/wp-content/uploads/2022/11/HOTEL1.jpg" alt="Emporio Cancún - with Optional All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 26</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/emporio-cancun-with-optional-all-inclusive-18/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://emporio-cancun.com/wp-content/uploads/2022/11/HOTEL1.jpg" alt="Emporio Cancún - with Optional All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 26</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #18 · Cancún · 5 estrellas</div>
@@ -556,7 +564,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="riu palace peninsula all inclusive" data-price="37046.00" data-pct="">
-   <div class="deal-photo"><img src="https://riu-palace-peninsula-cancun.ohotel.mx/data/Photos/OriginalPhoto/12735/1273557/1273557907/Hotel-Riu-Palace-Peninsula-Cancun-Exterior.JPEG" alt="Riu Palace Peninsula All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 27</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/riu-palace-peninsula-all-inclusive-21/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://riu-palace-peninsula-cancun.ohotel.mx/data/Photos/OriginalPhoto/12735/1273557/1273557907/Hotel-Riu-Palace-Peninsula-Cancun-Exterior.JPEG" alt="Riu Palace Peninsula All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 27</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #21 · Cancún · 5 estrellas</div>
@@ -574,7 +582,7 @@ html{scroll-padding-top:100px}
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="grand riviera princess all suites resort &amp; spa all inclusive" data-price="37152.00" data-pct="">
-   <div class="deal-photo"><img src="https://grandrivieraprincess.com/images/slides/slide-33.jpg" alt="Grand Riviera Princess All Suites Resort &amp;amp; Spa All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 28</span></div>
+   <div class="deal-photo"><a class="deal-photo-link" href="/paquetes/grand-riviera-princess-all-suites-resort-spa-all-inclusive-23/" aria-label="Ver detalles del paquete"><span>VER PAQUETE <b>↗</b></span></a><img src="https://grandrivieraprincess.com/images/slides/slide-33.jpg" alt="Grand Riviera Princess All Suites Resort &amp;amp; Spa All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 28</span></div>
    <div class="deal-content">
   <div class="body">
     <div class="kicker">Paquete #23 · Playa del Carmen (Riviera Maya) · 5 estrellas</div>
