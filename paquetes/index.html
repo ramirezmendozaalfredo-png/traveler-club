@@ -21,8 +21,68 @@ main{padding:54px 0 72px}.section-intro{display:flex;justify-content:space-betwe
 footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot strong{color:white;font-size:14px}
 @media(max-width:780px){.head{height:auto;min-height:68px;flex-wrap:wrap;padding:9px 0}.nav{order:3;width:100%;justify-content:space-between;gap:10px;font-size:11px;padding-bottom:8px}.brand img{height:40px}.hero{padding:62px 0 84px}.proof-grid{grid-template-columns:1fr}.proof-item{border-right:0;border-bottom:1px solid var(--line);padding:12px}.proof-item:last-child{border:0}.toolbar{grid-template-columns:1fr 1fr}.deals{grid-template-columns:1fr}.deal-photo{height:210px}.section-intro{align-items:start;flex-direction:column}.closing-inner{align-items:flex-start;flex-direction:column}.closing a{width:100%;text-align:center}}
 @media(max-width:430px){.nav{flex-wrap:wrap;justify-content:flex-start;gap:9px 16px}.hero h1{font-size:40px}.toolbar{grid-template-columns:1fr}.deal-photo{height:190px}.deal-content{padding:16px}.deal-content h3{font-size:18px}}
+
+/* Header global de Traveler Club: fijo, responsive y consistente con inicio */
+html{scroll-padding-top:100px}
+.site-header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid #e4ebef;box-shadow:0 4px 18px rgba(20,45,75,.08);padding:8px 0}
+.tc-head{min-height:60px;display:flex;align-items:center;gap:16px;position:relative}
+.tc-brand{display:flex;align-items:center;flex:0 0 auto}.tc-brand img{height:52px;width:auto;max-width:165px;object-fit:contain}
+.tc-main-nav{display:flex;align-items:center;justify-content:center;flex:1}
+.tc-main-nav a{display:inline-flex;align-items:center;padding:10px 16px;border-radius:24px;background:#1e3a5f;color:#fff;font-size:12px;font-weight:800}
+.tc-main-nav a:hover{background:#f28b30}
+.tc-menu-toggle{border:0;background:#f1f5f8;color:#1e3a5f;border-radius:22px;padding:10px 14px;font-weight:800;cursor:pointer}
+.tc-mobile-tours{display:none}
+.tc-quote{display:inline-flex;align-items:center;justify-content:center;background:#138c68;color:#fff;border-radius:24px;padding:11px 19px;font-size:13px;font-weight:900;white-space:nowrap}
+.tc-quote:hover{background:#0c7657;color:#fff}
+.tc-language select{border:1px solid #dce4ec;border-radius:18px;background:#fff;color:#1e3a5f;padding:10px 11px;font-size:12px;font-weight:800;cursor:pointer;max-width:145px}
+.tc-more-nav{display:none;position:absolute;right:0;top:calc(100% + 10px);z-index:1100;min-width:230px;padding:9px;background:#fff;border:1px solid #e2e9ef;border-radius:12px;box-shadow:0 14px 34px #173b5b22}
+.tc-more-nav.open{display:grid}
+.tc-more-nav a{display:block;padding:11px 13px;border-radius:7px;color:#294663;font-size:13px;font-weight:700}
+.tc-more-nav a:hover{background:#edf4f7;color:#0b8d79}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Resumen de paquete: una sola fotografía y datos esenciales */
+.deal-content>img{display:none!important}
+.deal-content .body{padding:0}
+.deal-content .room,.deal-content .pernight,.deal-content .kids,.deal-content .nota{display:none!important}
+.deal-content .meta{margin:7px 0}
+.deal-content .ahorra{margin:7px 0 2px}
+.deal-content .antes{margin:5px 0 0}
+.deal-photo{height:205px}
+.deal-cta{margin-top:14px}
+@media(max-width:780px){
+ .tc-head{min-height:56px;gap:8px;flex-wrap:nowrap}
+ .tc-brand img{height:43px;max-width:125px}
+ .tc-main-nav{display:none}
+ .tc-menu-toggle{padding:9px 10px;font-size:12px}
+ .tc-mobile-tours{display:inline-flex;background:#1e3a5f;color:#fff;padding:9px 12px;border-radius:20px;font-size:12px;font-weight:800}
+ .tc-quote{padding:9px 12px;font-size:12px}
+ .tc-language select{padding:8px 6px;font-size:10px;max-width:78px}
+ .tc-more-nav{right:0;top:calc(100% + 8px);width:min(290px,92vw)}
+}
+@media(max-width:430px){
+ .tc-head{gap:6px}
+ .tc-brand img{height:38px;max-width:105px}
+ .tc-menu-toggle{font-size:11px;padding:8px}
+ .tc-mobile-tours{padding:8px 9px;font-size:11px}
+ .tc-quote{padding:8px 10px;font-size:11px}
+ .tc-language select{max-width:64px}
+ .deal-photo{height:180px}
+}
+
 </style></head><body>
-<header><div class="wrap head"><a class="brand" href="/"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions"><span>TRAVELER CLUB</span></a><nav class="nav"><a href="/">Inicio</a><a href="/tours/">Tours</a><a href="/paquetes/" aria-current="page">Paquetes</a><a href="/cruceros/">Cruceros</a><a href="/#contacto">Contacto</a></nav></div></header>
+<header id="top" class="site-header">
+  <div class="wrap tc-head">
+    <a class="tc-brand" href="/" aria-label="Traveler Club Solutions, ir al inicio"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions"></a>
+    <nav class="tc-main-nav" aria-label="Acceso directo"><a href="/tours/">✦ Explorar tours</a></nav>
+    <button class="tc-menu-toggle" id="tcMenuToggle" type="button" aria-expanded="false" aria-controls="tcMoreNav" aria-label="Abrir menú">☰ <span>Menú</span></button>
+    <a class="tc-mobile-tours" href="/tours/">Tours</a>
+    <a class="tc-quote" href="/cotizar/">Cotiza</a>
+    <label class="tc-language"><span class="sr-only">Idioma</span><select id="languageSelect" aria-label="Seleccionar idioma"><option value="es">ES · Español</option><option value="pt">BR · Português</option><option value="en">EN · English</option><option value="fr">FR · Français</option><option value="ru">RU · Русский</option><option value="pl">PL · Polski</option><option value="ko">KR · 한국어</option><option value="de">DE · Deutsch</option></select></label>
+    <nav class="tc-more-nav" id="tcMoreNav" aria-label="Más opciones">
+      <a href="/">Inicio</a><a href="/tours/">Tours y experiencias</a><a href="/paquetes/">Paquetes</a><a href="/cotizar/">Cotiza tu viaje</a><a href="/cruceros/">Cruceros</a><a href="/#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
 <section class="hero"><div class="wrap hero-copy"><div class="eyebrow">Tu próxima historia comienza aquí</div><h1>El Caribe te está esperando.<br>Encuentra tu escapada.</h1><p>28 paquetes seleccionados en Cancún y Riviera Maya. Hoteles increíbles, fechas definidas y promociones para que elijas tu próxima experiencia con claridad y confianza.</p><div class="hero-actions"><a class="primary" href="#ofertas">Explorar paquetes</a><span class="trust">Atención directa · Cotización personalizada por WhatsApp</span></div></div></section>
 <div class="wrap proof"><div class="proof-grid"><div class="proof-item"><strong>28 paquetes</strong><span>OPCIONES SELECCIONADAS</span></div><div class="proof-item"><strong>3, 4 y 5 noches</strong><span>ESCAPADAS PARA DISTINTOS PLANES</span></div><div class="proof-item"><strong>Atención personal</strong><span>TE ACOMPAÑAMOS A RESERVAR</span></div></div></div>
 <main class="wrap" id="ofertas"><div class="section-intro"><div><h2>Encuentra el viaje que va contigo</h2><p>Compara fechas, hoteles y modalidades. Después, cotiza directamente con nuestro equipo.</p></div><div class="result-count" id="count">28 opciones</div></div>
@@ -30,7 +90,6 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
 <div class="deals" id="deals"><article class="deal" data-dest="riviera" data-kind="hotel" data-name="ventus ha' at marina el cid spa &amp; beach resort" data-price="33060.00" data-pct="60">
    <div class="deal-photo"><img src="https://321-weg.de/image/cache/734286/800/97409392.jpg" alt="Ventus Ha&amp;#x27; at Marina El Cid Spa &amp;amp; Beach Resort" loading="eager"><span class="deal-number">OPCIÓN 01</span><span class="discount">-60%</span></div>
    <div class="deal-content">
-  <img src="https://321-weg.de/image/cache/734286/800/97409392.jpg" alt="Ventus Ha&#x27; at Marina El Cid Spa &amp; Beach Resort" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #15 · Riviera Maya · 5 estrellas</div>
     <h3>Ventus Ha&#x27; at Marina El Cid Spa &amp; Beach Resort</h3>
@@ -43,13 +102,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Ventus%20Ha'%20at%20Marina%20El%20Cid%20Spa%20%26%20Beach%20Resort.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Ventus%20Ha'%20at%20Marina%20El%20Cid%20Spa%20%26%20Beach%20Resort.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="ocean riviera paradise all inclusive" data-price="37201.00" data-pct="59">
    <div class="deal-photo"><img src="https://tipsparatuviaje.com/wp-content/uploads/2018/07/Ocean-Riviera-Paradise.jpg" alt="Ocean Riviera Paradise All Inclusive" loading="eager"><span class="deal-number">OPCIÓN 02</span><span class="discount">-59%</span></div>
    <div class="deal-content">
-  <img src="https://tipsparatuviaje.com/wp-content/uploads/2018/07/Ocean-Riviera-Paradise.jpg" alt="Ocean Riviera Paradise All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #22 · Playa del Carmen (Riviera Maya) · 5 o más estrellas</div>
     <h3>Ocean Riviera Paradise All Inclusive</h3>
@@ -62,13 +120,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Ocean%20Riviera%20Paradise%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Ocean%20Riviera%20Paradise%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="hotel marina el cid spa &amp; beach resort all inclusive" data-price="25179.77" data-pct="60">
    <div class="deal-photo"><img src="https://marinaelcidspabeachresort.therivieramayahotels.com/data/Imgs/1080x700w/9386/938617/938617531/img-marina-el-cid-spa-beach-resort-puerto-morelos-53.JPEG" alt="Hotel Marina El Cid Spa &amp;amp; Beach Resort All Inclusive" loading="eager"><span class="deal-number">OPCIÓN 03</span><span class="discount">-60%</span></div>
    <div class="deal-content">
-  <img src="https://marinaelcidspabeachresort.therivieramayahotels.com/data/Imgs/1080x700w/9386/938617/938617531/img-marina-el-cid-spa-beach-resort-puerto-morelos-53.JPEG" alt="Hotel Marina El Cid Spa &amp; Beach Resort All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #10 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
     <h3>Hotel Marina El Cid Spa &amp; Beach Resort All Inclusive</h3>
@@ -81,13 +138,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Hotel%20Marina%20El%20Cid%20Spa%20%26%20Beach%20Resort%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Hotel%20Marina%20El%20Cid%20Spa%20%26%20Beach%20Resort%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="ava resort cancun all inclusive" data-price="34568.00" data-pct="56">
    <div class="deal-photo"><img src="https://traveltimes.com.mx/wp-content/uploads/2026/01/ava-resort-cancun.jpg" alt="AVA Resort Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 04</span><span class="discount">-56%</span></div>
    <div class="deal-content">
-  <img src="https://traveltimes.com.mx/wp-content/uploads/2026/01/ava-resort-cancun.jpg" alt="AVA Resort Cancun All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #19 · Cancún · 5 o más estrellas</div>
     <h3>AVA Resort Cancun All Inclusive</h3>
@@ -100,13 +156,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20AVA%20Resort%20Cancun%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20AVA%20Resort%20Cancun%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="ventus ha' at marina el cid spa &amp; beach resort" data-price="19591.00" data-pct="61">
    <div class="deal-photo"><img src="https://321-weg.de/image/cache/734286/800/97409392.jpg" alt="Ventus Ha&amp;#x27; at Marina El Cid Spa &amp;amp; Beach Resort" loading="lazy"><span class="deal-number">OPCIÓN 05</span><span class="discount">-61%</span></div>
    <div class="deal-content">
-  <img src="https://321-weg.de/image/cache/734286/800/97409392.jpg" alt="Ventus Ha&#x27; at Marina El Cid Spa &amp; Beach Resort" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #13 · Riviera Maya · 5 estrellas</div>
     <h3>Ventus Ha&#x27; at Marina El Cid Spa &amp; Beach Resort</h3>
@@ -119,13 +174,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Ventus%20Ha'%20at%20Marina%20El%20Cid%20Spa%20%26%20Beach%20Resort.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Ventus%20Ha'%20at%20Marina%20El%20Cid%20Spa%20%26%20Beach%20Resort.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="hard rock hotel riviera maya all inclusive" data-price="26461.83" data-pct="54">
    <div class="deal-photo"><img src="https://thecancunsun.com/wp-content/uploads/2025/09/Puerto-Aventuras-Quintana-RooPanoramic-View-of-the-Hard-Rock-Hotel-Riviera-Maya-Hacienda-Swimming-Pool.jpg" alt="Hard Rock Hotel Riviera Maya All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 06</span><span class="discount">-54%</span></div>
    <div class="deal-content">
-  <img src="https://thecancunsun.com/wp-content/uploads/2025/09/Puerto-Aventuras-Quintana-RooPanoramic-View-of-the-Hard-Rock-Hotel-Riviera-Maya-Hacienda-Swimming-Pool.jpg" alt="Hard Rock Hotel Riviera Maya All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #6 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
     <h3>Hard Rock Hotel Riviera Maya All Inclusive</h3>
@@ -138,13 +192,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Hard%20Rock%20Hotel%20Riviera%20Maya%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Hard%20Rock%20Hotel%20Riviera%20Maya%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="wyndham grand cancun all-inclusive resort &amp; villas" data-price="22832.00" data-pct="56">
    <div class="deal-photo"><img src="https://cdn2.paraty.es/wyndham-grand-cancun/images/fc6ace14d8d01e1=s1000" alt="Wyndham Grand Cancun All-Inclusive Resort &amp;amp; Villas" loading="lazy"><span class="deal-number">OPCIÓN 07</span><span class="discount">-56%</span></div>
    <div class="deal-content">
-  <img src="https://cdn2.paraty.es/wyndham-grand-cancun/images/fc6ace14d8d01e1=s1000" alt="Wyndham Grand Cancun All-Inclusive Resort &amp; Villas" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #11 · Cancún · 5 estrellas</div>
     <h3>Wyndham Grand Cancun All-Inclusive Resort &amp; Villas</h3>
@@ -157,13 +210,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Wyndham%20Grand%20Cancun%20All-Inclusive%20Resort%20%26%20Villas.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Wyndham%20Grand%20Cancun%20All-Inclusive%20Resort%20%26%20Villas.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="fiesta americana condesa cancun all inclusive" data-price="32035.00" data-pct="">
    <div class="deal-photo"><img src="https://media.tripcentral.ca/media/00_0W_2H_cun-fiesta-americana-condesa-aerial-002.jpg" alt="Fiesta Americana Condesa Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 08</span></div>
    <div class="deal-content">
-  <img src="https://media.tripcentral.ca/media/00_0W_2H_cun-fiesta-americana-condesa-aerial-002.jpg" alt="Fiesta Americana Condesa Cancun All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #28 · Cancún · 4.5 estrellas</div>
     <h3>Fiesta Americana Condesa Cancun All Inclusive</h3>
@@ -176,13 +228,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Fiesta%20Americana%20Condesa%20Cancun%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Fiesta%20Americana%20Condesa%20Cancun%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="grand oasis cancun" data-price="15997.72" data-pct="62">
    <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/70000/64100/64052/7148c1ba_z.jpg" alt="Grand Oasis Cancun" loading="lazy"><span class="deal-number">OPCIÓN 09</span><span class="discount">-62%</span></div>
    <div class="deal-content">
-  <img src="https://i.travelapi.com/lodging/1000000/70000/64100/64052/7148c1ba_z.jpg" alt="Grand Oasis Cancun" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #7 · Cancún · 5 estrellas</div>
     <h3>Grand Oasis Cancun</h3>
@@ -195,13 +246,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Grand%20Oasis%20Cancun.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Grand%20Oasis%20Cancun.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="mahekal beach resort &amp; spa" data-price="16327.19" data-pct="61">
    <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/1000000/992200/992175/6a51d5b2_z.jpg" alt="Mahekal Beach Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 10</span><span class="discount">-61%</span></div>
    <div class="deal-content">
-  <img src="https://i.travelapi.com/lodging/1000000/1000000/992200/992175/6a51d5b2_z.jpg" alt="Mahekal Beach Resort &amp; Spa" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #9 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
     <h3>Mahekal Beach Resort &amp; Spa</h3>
@@ -214,13 +264,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Mahekal%20Beach%20Resort%20%26%20Spa.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Mahekal%20Beach%20Resort%20%26%20Spa.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="hotel marina el cid spa &amp; beach resort all inclusive" data-price="15220.76" data-pct="60">
    <div class="deal-photo"><img src="https://marinaelcidspabeachresort.therivieramayahotels.com/data/Imgs/1080x700w/9386/938617/938617531/img-marina-el-cid-spa-beach-resort-puerto-morelos-53.JPEG" alt="Hotel Marina El Cid Spa &amp;amp; Beach Resort All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 11</span><span class="discount">-60%</span></div>
    <div class="deal-content">
-  <img src="https://marinaelcidspabeachresort.therivieramayahotels.com/data/Imgs/1080x700w/9386/938617/938617531/img-marina-el-cid-spa-beach-resort-puerto-morelos-53.JPEG" alt="Hotel Marina El Cid Spa &amp; Beach Resort All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #5 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
     <h3>Hotel Marina El Cid Spa &amp; Beach Resort All Inclusive</h3>
@@ -233,13 +282,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Hotel%20Marina%20El%20Cid%20Spa%20%26%20Beach%20Resort%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Hotel%20Marina%20El%20Cid%20Spa%20%26%20Beach%20Resort%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="seadust cancun family resort" data-price="18497.00" data-pct="">
    <div class="deal-photo"><img src="https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&amp;w=614&amp;h=346" alt="Seadust Cancun Family Resort" loading="lazy"><span class="deal-number">OPCIÓN 12</span></div>
    <div class="deal-content">
-  <img src="https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&amp;w=614&amp;h=346" alt="Seadust Cancun Family Resort" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #27 · Cancún · Por verificar estrellas</div>
     <h3>Seadust Cancun Family Resort</h3>
@@ -252,13 +300,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Seadust%20Cancun%20Family%20Resort.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Seadust%20Cancun%20Family%20Resort.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="oasis palm - all inclusive" data-price="15261.16" data-pct="58">
    <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/10000/8300/8238/f717f8b2_z.jpg" alt="OASIS PALM - ALL INCLUSIVE" loading="lazy"><span class="deal-number">OPCIÓN 13</span><span class="discount">-58%</span></div>
    <div class="deal-content">
-  <img src="https://i.travelapi.com/lodging/1000000/10000/8300/8238/f717f8b2_z.jpg" alt="OASIS PALM - ALL INCLUSIVE" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #8 · Cancún · 4 estrellas</div>
     <h3>OASIS PALM - ALL INCLUSIVE</h3>
@@ -271,13 +318,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20OASIS%20PALM%20-%20ALL%20INCLUSIVE.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20OASIS%20PALM%20-%20ALL%20INCLUSIVE.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="grand oasis cancun" data-price="11998.29" data-pct="62">
    <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/70000/64100/64052/7148c1ba_z.jpg" alt="Grand Oasis Cancun" loading="lazy"><span class="deal-number">OPCIÓN 14</span><span class="discount">-62%</span></div>
    <div class="deal-content">
-  <img src="https://i.travelapi.com/lodging/1000000/70000/64100/64052/7148c1ba_z.jpg" alt="Grand Oasis Cancun" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #1 · Cancún · 5 estrellas</div>
     <h3>Grand Oasis Cancun</h3>
@@ -290,13 +336,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Grand%20Oasis%20Cancun.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Grand%20Oasis%20Cancun.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="oasis palm - all inclusive" data-price="11445.87" data-pct="58">
    <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/10000/8300/8238/f717f8b2_z.jpg" alt="OASIS PALM - ALL INCLUSIVE" loading="lazy"><span class="deal-number">OPCIÓN 15</span><span class="discount">-58%</span></div>
    <div class="deal-content">
-  <img src="https://i.travelapi.com/lodging/1000000/10000/8300/8238/f717f8b2_z.jpg" alt="OASIS PALM - ALL INCLUSIVE" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #2 · Cancún · 4 estrellas</div>
     <h3>OASIS PALM - ALL INCLUSIVE</h3>
@@ -309,13 +354,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20OASIS%20PALM%20-%20ALL%20INCLUSIVE.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20OASIS%20PALM%20-%20ALL%20INCLUSIVE.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="mahekal beach resort &amp; spa" data-price="9084.62" data-pct="61">
    <div class="deal-photo"><img src="https://i.travelapi.com/lodging/1000000/1000000/992200/992175/6a51d5b2_z.jpg" alt="Mahekal Beach Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 16</span><span class="discount">-61%</span></div>
    <div class="deal-content">
-  <img src="https://i.travelapi.com/lodging/1000000/1000000/992200/992175/6a51d5b2_z.jpg" alt="Mahekal Beach Resort &amp; Spa" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #4 · Riviera Maya / Playa del Carmen · 5 estrellas</div>
     <h3>Mahekal Beach Resort &amp; Spa</h3>
@@ -328,13 +372,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Mahekal%20Beach%20Resort%20%26%20Spa.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Mahekal%20Beach%20Resort%20%26%20Spa.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="krystal cancun all inclusive" data-price="9975.00" data-pct="59">
    <div class="deal-photo"><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 17</span><span class="discount">-59%</span></div>
    <div class="deal-content">
-  <img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #20 · Cancún · 4 estrellas</div>
     <h3>Krystal Cancun All Inclusive</h3>
@@ -347,13 +390,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Krystal%20Cancun%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Krystal%20Cancun%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="krystal cancun all inclusive" data-price="16658.00" data-pct="">
    <div class="deal-photo"><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 18</span></div>
    <div class="deal-content">
-  <img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #25 · Cancún · 4 estrellas</div>
     <h3>Krystal Cancun All Inclusive</h3>
@@ -366,13 +408,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Krystal%20Cancun%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Krystal%20Cancun%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="krystal cancún" data-price="8828.00" data-pct="53">
    <div class="deal-photo"><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancún" loading="lazy"><span class="deal-number">OPCIÓN 19</span><span class="discount">-53%</span></div>
    <div class="deal-content">
-  <img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancún" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #12 · Cancún · 4 estrellas</div>
     <h3>Krystal Cancún</h3>
@@ -385,13 +426,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Krystal%20Canc%C3%BAn.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Krystal%20Canc%C3%BAn.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="cyan cancun resort &amp; spa" data-price="10506.00" data-pct="">
    <div class="deal-photo"><img src="https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg" alt="Cyan Cancun Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 20</span></div>
    <div class="deal-content">
-  <img src="https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg" alt="Cyan Cancun Resort &amp; Spa" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #26 · Cancún · 3.5 estrellas</div>
     <h3>Cyan Cancun Resort &amp; Spa</h3>
@@ -404,13 +444,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Cyan%20Cancun%20Resort%20%26%20Spa.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Cyan%20Cancun%20Resort%20%26%20Spa.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="cyan cancun resort &amp; spa" data-price="9388.00" data-pct="">
    <div class="deal-photo"><img src="https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg" alt="Cyan Cancun Resort &amp;amp; Spa" loading="lazy"><span class="deal-number">OPCIÓN 21</span></div>
    <div class="deal-content">
-  <img src="https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg" alt="Cyan Cancun Resort &amp; Spa" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #24 · Cancún · 3.5 estrellas</div>
     <h3>Cyan Cancun Resort &amp; Spa</h3>
@@ -423,13 +462,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Cyan%20Cancun%20Resort%20%26%20Spa.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Cyan%20Cancun%20Resort%20%26%20Spa.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="krystal cancun" data-price="9766.43" data-pct="31">
    <div class="deal-photo"><img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun" loading="lazy"><span class="deal-number">OPCIÓN 22</span><span class="discount">-31%</span></div>
    <div class="deal-content">
-  <img src="https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg" alt="Krystal Cancun" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #3 · Cancún · 4 estrellas</div>
     <h3>Krystal Cancun</h3>
@@ -442,13 +480,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Krystal%20Cancun.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Krystal%20Cancun.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="aquamarina beach hotel" data-price="7834.00" data-pct="">
    <div class="deal-photo"><img src="https://aquamarina-beach.allcancunhotels.net/data/Pics/OriginalPhoto/12735/1273544/1273544707/aquamarina-beach-hotel-cancun-pic-10.JPEG" alt="Aquamarina Beach Hotel" loading="lazy"><span class="deal-number">OPCIÓN 23</span></div>
    <div class="deal-content">
-  <img src="https://aquamarina-beach.allcancunhotels.net/data/Pics/OriginalPhoto/12735/1273544/1273544707/aquamarina-beach-hotel-cancun-pic-10.JPEG" alt="Aquamarina Beach Hotel" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #14 · Cancún · 4 estrellas</div>
     <h3>Aquamarina Beach Hotel</h3>
@@ -461,13 +498,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Aquamarina%20Beach%20Hotel.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Aquamarina%20Beach%20Hotel.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="wyndham grand cancun all-inclusive resort &amp; villas" data-price="27180.00" data-pct="">
    <div class="deal-photo"><img src="https://cdn2.paraty.es/wyndham-grand-cancun/images/fc6ace14d8d01e1=s1000" alt="Wyndham Grand Cancun All-Inclusive Resort &amp;amp; Villas" loading="lazy"><span class="deal-number">OPCIÓN 24</span></div>
    <div class="deal-content">
-  <img src="https://cdn2.paraty.es/wyndham-grand-cancun/images/fc6ace14d8d01e1=s1000" alt="Wyndham Grand Cancun All-Inclusive Resort &amp; Villas" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #16 · Cancún · 5 estrellas</div>
     <h3>Wyndham Grand Cancun All-Inclusive Resort &amp; Villas</h3>
@@ -480,13 +516,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Wyndham%20Grand%20Cancun%20All-Inclusive%20Resort%20%26%20Villas.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Wyndham%20Grand%20Cancun%20All-Inclusive%20Resort%20%26%20Villas.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="flight" data-name="grand sirenis riviera maya resort &amp; spa - all inclusive" data-price="29734.00" data-pct="">
    <div class="deal-photo"><img src="https://tools.vakantiediscounter.nl/images/cache/1200/9782dda1025fc407c82efd00e4f47b354bc99556e82964f34d991a2f99e3de03.jpg" alt="Grand Sirenis Riviera Maya Resort &amp;amp; Spa - All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 25</span></div>
    <div class="deal-content">
-  <img src="https://tools.vakantiediscounter.nl/images/cache/1200/9782dda1025fc407c82efd00e4f47b354bc99556e82964f34d991a2f99e3de03.jpg" alt="Grand Sirenis Riviera Maya Resort &amp; Spa - All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #17 · Riviera Maya · 5 estrellas</div>
     <h3>Grand Sirenis Riviera Maya Resort &amp; Spa - All Inclusive</h3>
@@ -499,13 +534,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Grand%20Sirenis%20Riviera%20Maya%20Resort%20%26%20Spa%20-%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Grand%20Sirenis%20Riviera%20Maya%20Resort%20%26%20Spa%20-%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="flight" data-name="emporio cancún - with optional all inclusive" data-price="20901.00" data-pct="">
    <div class="deal-photo"><img src="https://emporio-cancun.com/wp-content/uploads/2022/11/HOTEL1.jpg" alt="Emporio Cancún - with Optional All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 26</span></div>
    <div class="deal-content">
-  <img src="https://emporio-cancun.com/wp-content/uploads/2022/11/HOTEL1.jpg" alt="Emporio Cancún - with Optional All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #18 · Cancún · 5 estrellas</div>
     <h3>Emporio Cancún - with Optional All Inclusive</h3>
@@ -518,13 +552,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Emporio%20Canc%C3%BAn%20-%20with%20Optional%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Emporio%20Canc%C3%BAn%20-%20with%20Optional%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="cancun" data-kind="hotel" data-name="riu palace peninsula all inclusive" data-price="37046.00" data-pct="">
    <div class="deal-photo"><img src="https://riu-palace-peninsula-cancun.ohotel.mx/data/Photos/OriginalPhoto/12735/1273557/1273557907/Hotel-Riu-Palace-Peninsula-Cancun-Exterior.JPEG" alt="Riu Palace Peninsula All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 27</span></div>
    <div class="deal-content">
-  <img src="https://riu-palace-peninsula-cancun.ohotel.mx/data/Photos/OriginalPhoto/12735/1273557/1273557907/Hotel-Riu-Palace-Peninsula-Cancun-Exterior.JPEG" alt="Riu Palace Peninsula All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #21 · Cancún · 5 estrellas</div>
     <h3>Riu Palace Peninsula All Inclusive</h3>
@@ -537,13 +570,12 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Riu%20Palace%20Peninsula%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Riu%20Palace%20Peninsula%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article>
 <article class="deal" data-dest="riviera" data-kind="hotel" data-name="grand riviera princess all suites resort &amp; spa all inclusive" data-price="37152.00" data-pct="">
    <div class="deal-photo"><img src="https://grandrivieraprincess.com/images/slides/slide-33.jpg" alt="Grand Riviera Princess All Suites Resort &amp;amp; Spa All Inclusive" loading="lazy"><span class="deal-number">OPCIÓN 28</span></div>
    <div class="deal-content">
-  <img src="https://grandrivieraprincess.com/images/slides/slide-33.jpg" alt="Grand Riviera Princess All Suites Resort &amp; Spa All Inclusive" loading="lazy" referrerpolicy="no-referrer">
   <div class="body">
     <div class="kicker">Paquete #23 · Playa del Carmen (Riviera Maya) · 5 estrellas</div>
     <h3>Grand Riviera Princess All Suites Resort &amp; Spa All Inclusive</h3>
@@ -556,14 +588,43 @@ footer{background:#0a2438;color:#c6d4dc;padding:25px 0;font-size:11px}.foot{disp
     
   </div>
 
-    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Grand%20Riviera%20Princess%20All%20Suites%20Resort%20%26%20Spa%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Quiero este paquete <span>↗</span></a>
+    <a class="deal-cta" href="https://wa.me/529987216507?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20Grand%20Riviera%20Princess%20All%20Suites%20Resort%20%26%20Spa%20All%20Inclusive.%20%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20final%20y%20condiciones%3F" target="_blank" rel="noopener">Cotizar este paquete <span>↗</span></a>
    </div>
   </article></div>
 <div class="note">Precios de referencia en MXN para las fechas indicadas y sujetos a disponibilidad, cambios de tarifa, impuestos y condiciones de cada hotel o vuelo. Algunos alojamientos cobran impuestos o depósitos directamente en destino. No se garantiza tarifa hasta confirmar y emitir la reservación. En los paquetes sin precio anterior publicado no se inventa un ahorro. Las promociones con asterisco calculan el ahorro sobre tarifa por noche cuando así se indica en la ficha.</div></main>
 <section class="closing"><div class="wrap closing-inner"><div><h2>¿Te gustó un paquete?</h2><p>Escríbenos. Confirmamos disponibilidad, precio final y condiciones antes de reservar.</p></div><a href="https://wa.me/529987216507?text=Hola%2C%20quiero%20que%20me%20ayuden%20a%20elegir%20un%20paquete%20a%20Canc%C3%BAn%20o%20Riviera%20Maya.">Hablar con un asesor por WhatsApp</a></div></section>
-<footer><div class="wrap foot"><div><strong>Traveler Club Solutions</strong><br>Especialistas en Cancún y Riviera Maya · RNT-26-QROO-001681</div><div>WhatsApp +52 998 721 6507 · contacto@traveler-club.com</div><div>© 2026 Traveler Club Solutions</div></div></footer>
+<div id="tc-site-footer"></div><script src="/assets/site-footer.js?v=20261209-2" defer></script>
 <script>
 const cards=[...document.querySelectorAll('.deal')];const money=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(Number(n||0));
 function apply(){const d=document.getElementById('destination').value,k=document.getElementById('modality').value,s=document.getElementById('sort').value,q=document.getElementById('search').value.trim().toLowerCase();let visible=cards.filter(c=>(d==='all'||c.dataset.dest===d)&&(k==='all'||c.dataset.kind===k)&&(!q||c.dataset.name.includes(q)));visible.sort((a,b)=>{if(s==='price-asc')return Number(a.dataset.price)-Number(b.dataset.price);if(s==='price-desc')return Number(b.dataset.price)-Number(a.dataset.price);if(s==='saving')return Number(b.dataset.pct||0)-Number(a.dataset.pct||0);return Number(a.dataset.originalIndex)-Number(b.dataset.originalIndex)});const container=document.getElementById('deals');visible.forEach(c=>container.appendChild(c));document.getElementById('count').textContent=visible.length+' de 28 paquetes';let empty=document.getElementById('empty-state');if(!visible.length){if(!empty){empty=document.createElement('div');empty.id='empty-state';empty.className='empty';empty.textContent='No encontramos paquetes con esos filtros. Prueba otra búsqueda.';container.appendChild(empty)}}else if(empty)empty.remove();cards.forEach((c,i)=>c.dataset.originalIndex=i)}
 ['destination','modality','sort'].forEach(id=>document.getElementById(id).addEventListener('change',apply));document.getElementById('search').addEventListener('input',apply);cards.forEach((c,i)=>c.dataset.originalIndex=i);apply();
-</script></body></html>
+</script>
+<script>
+(function(){
+ const toggle=document.getElementById('tcMenuToggle');
+ const menu=document.getElementById('tcMoreNav');
+ if(toggle&&menu){
+  toggle.addEventListener('click',()=>{
+   const open=menu.classList.toggle('open');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.innerHTML=open?'✕ <span>Cerrar</span>':'☰ <span>Menú</span>';
+  });
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+   menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>Menú</span>';
+  }));
+  document.addEventListener('click',e=>{if(!toggle.contains(e.target)&&!menu.contains(e.target)){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>Menú</span>';}});
+ }
+ const lang=document.getElementById('languageSelect');
+ if(lang){
+  let saved='es';try{saved=localStorage.getItem('tc-language')||'es'}catch(_){}
+  if([...lang.options].some(o=>o.value===saved))lang.value=saved;
+  lang.addEventListener('change',()=>{
+   const value=lang.value;
+   try{localStorage.setItem('tc-language',value);document.cookie='tc-language='+encodeURIComponent(value)+'; Path=/; Domain=.traveler-club.com; Max-Age=31536000; SameSite=Lax; Secure'}catch(_){}
+   window.dispatchEvent(new CustomEvent('tc:language-change',{detail:{language:value}}));
+   if(value!=='es')location.href='https://translate.google.com/translate?sl=es&tl='+value+'&u='+encodeURIComponent(location.href);
+  });
+ }
+})();
+</script>
+</body></html>
