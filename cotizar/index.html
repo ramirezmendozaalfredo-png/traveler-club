@@ -42,9 +42,9 @@ form{background:#fff;padding:32px;border-radius:18px;box-shadow:0 8px 30px rgba(
   <div style="position:absolute;left:-10000px" aria-hidden="true"><label for="website">No llenar</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
   <div class="grid">
    <div class="field"><label for="nombre">Nombre completo *</label><input id="nombre" name="nombre" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></div>
-   <div class="field"><label for="whatsapp">WhatsApp con clave de país *</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required maxlength="25" placeholder="+52 56 0000 0000"></div>
+   <div class="field"><label for="whatsapp">WhatsApp con clave de país (opcional)</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="25" placeholder="+52 56 0000 0000"></div>
    <div class="field"><label for="email">Correo electrónico *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="nombre@correo.com"></div>
-   <div class="field"><label for="email_confirmacion">Confirma tu correo electrónico *</label><input id="email_confirmacion" name="email_confirmacion" type="email" autocomplete="email" required maxlength="160" placeholder="Escribe nuevamente tu correo"></div>
+   <div class="field"><label for="preferred_contact_method">¿Cómo prefieres recibir tu cotización? *</label><select id="preferred_contact_method" name="preferred_contact_method" required><option value="">Selecciona una opción</option><option value="WhatsApp">WhatsApp</option><option value="Correo">Correo</option><option value="Llamada">Llamada</option></select></div>
    <div class="field"><label for="destino">Destino de interés *</label><input id="destino" name="destino" required maxlength="160" placeholder="Ej. Cancún, Disney, Europa..."></div>
    <div class="field"><label for="viajeros">Número de viajeros *</label><select id="viajeros" name="viajeros" required><option value="">Selecciona</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8 o más</option></select></div>
    <div class="field"><label for="inicio">Fecha de inicio *</label><input id="inicio" name="fecha_inicio" type="date" required></div>
@@ -56,26 +56,18 @@ form{background:#fff;padding:32px;border-radius:18px;box-shadow:0 8px 30px rgba(
    <label class="check"><input type="checkbox" id="waConsent"><span>Autorizo que Traveler Club Solutions me contacte por WhatsApp respecto a esta solicitud. (Opcional)</span></label>
   </div>
   <button class="submit" type="submit">Enviar solicitud de cotización</button>
-  <p class="note">Al enviar, registraremos tu solicitud y podrás compartir el resumen con Traveler Club Solutions por WhatsApp. El envío se completa al pulsar “Enviar” dentro de WhatsApp.</p>
+  <p class="note">Al enviar, tu solicitud quedará registrada y recibirás un folio de confirmación. Después podrás compartirla por WhatsApp si así lo deseas; no es necesario abrir WhatsApp para completar el envío.</p>
   <div class="status" id="status" role="status"></div>
  </form>
 </main>
 <div id="tc-site-footer"></div><script src="/assets/site-footer.js" defer></script>
 <script>
-const form=document.getElementById('leadForm'), start=document.getElementById('inicio'), end=document.getElementById('fin'), statusBox=document.getElementById('status'), submitButton=form.querySelector('button[type="submit"]'), emailInput=document.getElementById('email'), emailConfirm=document.getElementById('email_confirmacion');
+const form=document.getElementById('leadForm'), start=document.getElementById('inicio'), end=document.getElementById('fin'), statusBox=document.getElementById('status'), submitButton=form.querySelector('button[type="submit"]);
 const requestedDestination=new URLSearchParams(window.location.search).get('destino');
 if(requestedDestination){document.getElementById('destino').value=requestedDestination;}
 start.addEventListener('change',()=>{end.min=start.value;if(end.value&&end.value<start.value)end.value='';});
-function validateEmailMatch(){
- const matches=emailInput.value.trim().toLowerCase()===emailConfirm.value.trim().toLowerCase();
- emailConfirm.setCustomValidity(matches?'':'Los correos electrónicos no coinciden. Revísalos.');
- return matches;
-}
-emailInput.addEventListener('input',validateEmailMatch);
-emailConfirm.addEventListener('input',validateEmailMatch);
 form.addEventListener('submit',async e=>{
  e.preventDefault();
- validateEmailMatch();
  if(!form.reportValidity())return;
  if(end.value<start.value){end.setCustomValidity('La fecha de regreso no puede ser anterior a la fecha de inicio.');end.reportValidity();end.setCustomValidity('');return;}
  if(document.getElementById('website').value)return;
@@ -93,21 +85,27 @@ form.addEventListener('submit',async e=>{
   const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||'No pudimos registrar tu solicitud. Inténtalo nuevamente.');
-  form.reset();end.min='';emailConfirm.setCustomValidity('');
+  form.reset();end.min='';
   statusBox.replaceChildren();
   const confirmation=document.createElement('p');
-  confirmation.textContent=result.email_status==='enviado'?'¡Gracias! Tu solicitud quedó registrada y enviamos un correo de confirmación.':'¡Gracias! Tu solicitud quedó registrada. Nuestro equipo dará seguimiento; el correo de confirmación aún no está disponible.';
+  confirmation.textContent='¡Gracias! Tu solicitud quedó registrada correctamente.';
   statusBox.appendChild(confirmation);
+  const folio=document.createElement('p');
+  folio.innerHTML='<strong>Folio de confirmación:</strong> '+(result.folio||result.id||'Registrado');
+  statusBox.appendChild(folio);
+  const preference=document.createElement('p');
+  preference.textContent='Medio preferido para recibir tu cotización: '+data.preferred_contact_method+'.';
+  statusBox.appendChild(preference);
   const whatsappMessage=[
    'NUEVA SOLICITUD DE COTIZACIÓN - TRAVELER CLUB SOLUTIONS',
    'Nombre: '+data.nombre,
-   'WhatsApp del cliente: '+data.whatsapp,
+   'WhatsApp del cliente: '+(data.whatsapp||'No proporcionado'),
    'Correo: '+data.email,
    'Destino: '+data.destino,
    'Viajeros: '+data.viajeros,
    'Fechas: '+data.fecha_inicio+' al '+data.fecha_fin,
    'Presupuesto / notas: '+(data.mensaje||'No indicado'),
-   'Acepta contacto por WhatsApp: '+(data.whatsapp_consent?'Sí':'No'),
+   'Medio preferido: '+data.preferred_contact_method,
    'Folio: '+(result.id||'')
   ].join('\n');
   const whatsappLink=document.createElement('a');
@@ -116,19 +114,12 @@ form.addEventListener('submit',async e=>{
   whatsappLink.rel='noopener noreferrer';
   whatsappLink.textContent='Enviar solicitud a Traveler Club por WhatsApp';
   whatsappLink.style.cssText='display:inline-block;margin-top:10px;padding:13px 18px;background:#168b45;color:#fff;border-radius:24px;text-decoration:none;font-weight:700;text-align:center';
-  if(data.whatsapp_consent){
-   statusBox.appendChild(whatsappLink);
-   const reminder=document.createElement('p');
-   reminder.textContent='WhatsApp se abrirá con el aviso preparado. Por seguridad, confirma “Enviar” dentro de WhatsApp para que Traveler Club reciba la solicitud.';
-   reminder.style.marginBottom='0';
-   statusBox.appendChild(reminder);
-   if(whatsappWindow&&!whatsappWindow.closed){whatsappWindow.location.href=whatsappLink.href;}
-   else {whatsappLink.textContent='Abrir WhatsApp para enviar la solicitud';}
-  }else{
-   const noConsent=document.createElement('p');
-   noConsent.textContent='No autorizaste el contacto por WhatsApp. Tu solicitud quedó registrada y el equipo dará seguimiento por los medios permitidos.';
-   statusBox.appendChild(noConsent);
-  }
+  if(whatsappWindow&&!whatsappWindow.closed){try{whatsappWindow.close();}catch(_){ }}
+  const optionalWhatsapp=document.createElement('p');
+  optionalWhatsapp.textContent='Si quieres, también puedes compartir tu solicitud por WhatsApp. Este paso es opcional; tu folio ya quedó registrado.';
+  optionalWhatsapp.style.marginBottom='0';
+  statusBox.appendChild(optionalWhatsapp);
+  statusBox.appendChild(whatsappLink);
   statusBox.style.background='#eaf7ef';statusBox.style.color='#245b38';
  }catch(error){
   if(whatsappWindow&&!whatsappWindow.closed){try{whatsappWindow.close();}catch(_){ }}
