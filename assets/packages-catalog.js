@@ -13,7 +13,7 @@
     const dates=esc(p.dates || "Fechas por confirmar");
     const nights=esc(p.nights || "");
     const stars=esc(p.stars || "Hotel");
-    const meta=[nights,"Viaje "+dates,"Precio total · MXN"].filter(Boolean).join(" · ");
+    const meta=[nights,"Viaje "+dates,"Precio total · "+(p.currency||"MXN")].filter(Boolean).join(" · ");
     return '<article class="deal" data-dest="'+dest+'" data-kind="'+modality(p)+'" data-name="'+slug(p.name)+'" data-price="'+price+'">'+
       '<div class="deal-photo"><a class="deal-photo-link" href="'+url+'" aria-label="Ver paquete '+id+'"><span>VER PAQUETE <b>↗</b></span></a><img src="'+image+'" alt="'+name+'" loading="lazy"><span class="deal-number">PAQUETE #'+id+'</span></div>'+
       '<div class="deal-content"><div class="body"><div class="kicker">Paquete #'+id+' · '+esc(p.destination || "Destino por confirmar")+' · '+stars+'</div><h3>'+name+'</h3>'+
