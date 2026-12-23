@@ -93,6 +93,8 @@ html{scroll-padding-top:100px}
 .pagination button:disabled{opacity:.4;cursor:not-allowed}
 .pagination button.current{background:var(--navy);border-color:var(--navy);color:#fff}
 .pagination-status{width:100%;text-align:center;color:var(--muted);font-size:12px;font-weight:700}
+/* La paginación debe ocultar realmente las tarjetas fuera de la página activa. */
+.deal[hidden]{display:none!important}
 @media(max-width:600px){
  .deal{grid-template-columns:minmax(112px,36%) minmax(0,1fr);min-height:190px}
  .deal-photo{height:100%;min-height:190px}
