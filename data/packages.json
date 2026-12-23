@@ -408,7 +408,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Cancun/hero/slide-hotel-riu-cancun.jpg",
       "sourceOrder": 32,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -419,7 +419,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Cancun/hero/slide-hotel-riu-cancun.jpg"
     },
     {
       "id": "33",
@@ -439,7 +439,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Ventura/Hero/hero-hotel-riu-ventura.jpg",
       "sourceOrder": 33,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -450,7 +450,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Ventura/Hero/hero-hotel-riu-ventura.jpg"
     },
     {
       "id": "34",
@@ -532,7 +532,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.riupalacelasamericasresort.com/images/slides/slide-6.jpg",
       "sourceOrder": 36,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -543,7 +543,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.riupalacelasamericasresort.com/images/slides/slide-6.jpg"
     },
     {
       "id": "37",
@@ -563,7 +563,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://pics.tui.com/pics/pics1600x1200/tui/i/il161773.jpg",
       "sourceOrder": 37,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -574,7 +574,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://pics.tui.com/pics/pics1600x1200/tui/i/il161773.jpg"
     },
     {
       "id": "38",
@@ -594,7 +594,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1672/hotel-grand-sunset-aerea-principal.webp",
       "sourceOrder": 38,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -605,7 +605,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1672/hotel-grand-sunset-aerea-principal.webp"
     },
     {
       "id": "39",
@@ -625,7 +625,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://assets.sunwingtravelgroup.com/ar_16%3A9%2Cc_crop/f_auto%2Cq_auto/sunwing-prod/HotelImages/CUN6RY/16X9/022.jpg",
       "sourceOrder": 39,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -636,7 +636,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://assets.sunwingtravelgroup.com/ar_16%3A9%2Cc_crop/f_auto%2Cq_auto/sunwing-prod/HotelImages/CUN6RY/16X9/022.jpg"
     },
     {
       "id": "40",
@@ -656,7 +656,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://backdmc.w2m.travel/images/upload/hotels/17512/Wyndham-Altra-Playa-del-Carmen-Aerial-9.jpg",
       "sourceOrder": 40,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -667,7 +667,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://backdmc.w2m.travel/images/upload/hotels/17512/Wyndham-Altra-Playa-del-Carmen-Aerial-9.jpg"
     },
     {
       "id": "41",
@@ -749,7 +749,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://royalton-cancun-resort-spa.e-hotelscancun.com/data/Photos/OriginalPhoto/17291/1729188/1729188726.JPEG",
       "sourceOrder": 43,
       "sourcePlatform": "Bedsonline",
       "quoteStatus": "sheet_active",
@@ -760,7 +760,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://royalton-cancun-resort-spa.e-hotelscancun.com/data/Photos/OriginalPhoto/17291/1729188/1729188726.JPEG"
     },
     {
       "id": "44",
@@ -780,7 +780,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.riupalacelasamericasresort.com/images/slides/slide-6.jpg",
       "sourceOrder": 44,
       "sourcePlatform": "Bedsonline",
       "quoteStatus": "sheet_active",
@@ -791,7 +791,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.riupalacelasamericasresort.com/images/slides/slide-6.jpg"
     },
     {
       "id": "45",
@@ -811,7 +811,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://image-tc.galaxy.tf/wijpeg-4skejlyspfym4pm1so30pgpu4/grand-coral-beach-1_standard.jpg?crop=0%2C0%2C591%2C443&width=1000",
       "sourceOrder": 45,
       "sourcePlatform": "Bedsonline",
       "quoteStatus": "sheet_active",
@@ -822,7 +822,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://image-tc.galaxy.tf/wijpeg-4skejlyspfym4pm1so30pgpu4/grand-coral-beach-1_standard.jpg?crop=0%2C0%2C591%2C443&width=1000"
     },
     {
       "id": "46",
@@ -842,7 +842,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Cancun/hero/slide-hotel-riu-cancun.jpg",
       "sourceOrder": 46,
       "sourcePlatform": "Expedia TAAP",
       "quoteStatus": "sheet_active",
@@ -853,7 +853,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Cancun/hero/slide-hotel-riu-cancun.jpg"
     },
     {
       "id": "47",
@@ -873,7 +873,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Ventura/Hero/hero-hotel-riu-ventura.jpg",
       "sourceOrder": 47,
       "sourcePlatform": "Expedia TAAP",
       "quoteStatus": "sheet_active",
@@ -884,7 +884,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Ventura/Hero/hero-hotel-riu-ventura.jpg"
     },
     {
       "id": "48",
@@ -904,7 +904,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.riupalacelasamericasresort.com/images/slides/slide-6.jpg",
       "sourceOrder": 48,
       "sourcePlatform": "Expedia TAAP",
       "quoteStatus": "sheet_active",
@@ -915,7 +915,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.riupalacelasamericasresort.com/images/slides/slide-6.jpg"
     },
     {
       "id": "49",
@@ -935,7 +935,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.pttours.sk/buxus/images/cache/fancy_gallery/fotogaleria/lodni_spolecnosti/msc_cruises/msc_seashore/MSC_SEASHORE_1.jpg",
       "sourceOrder": 49,
       "sourcePlatform": "Cruise Brothers",
       "quoteStatus": "sheet_active",
@@ -946,7 +946,7 @@
       "sheetCurrency": "USD",
       "packageType": "Crucero",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.pttours.sk/buxus/images/cache/fancy_gallery/fotogaleria/lodni_spolecnosti/msc_cruises/msc_seashore/MSC_SEASHORE_1.jpg"
     },
     {
       "id": "50",
@@ -966,7 +966,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.cruisemapper.com/images/ships/703-262a74c727b2366eb77bd7dcbc46eb75.jpg",
       "sourceOrder": 50,
       "sourcePlatform": "Cruise Brothers",
       "quoteStatus": "sheet_active",
@@ -977,7 +977,7 @@
       "sheetCurrency": "USD",
       "packageType": "Crucero",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.cruisemapper.com/images/ships/703-262a74c727b2366eb77bd7dcbc46eb75.jpg"
     },
     {
       "id": "51",
@@ -997,7 +997,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://dygjeuxqaprt3.cloudfront.net/margaritavilleatsea.com-1166063475/cms/cache/v2/656760d78e509.jpg/1200x630/fit/80/e20f03d8cd053c178fd3da2675ed0b01.jpg",
       "sourceOrder": 51,
       "sourcePlatform": "Cruise Brothers",
       "quoteStatus": "sheet_active",
@@ -1008,7 +1008,7 @@
       "sheetCurrency": "USD",
       "packageType": "Crucero",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://dygjeuxqaprt3.cloudfront.net/margaritavilleatsea.com-1166063475/cms/cache/v2/656760d78e509.jpg/1200x630/fit/80/e20f03d8cd053c178fd3da2675ed0b01.jpg"
     },
     {
       "id": "52",
@@ -1028,7 +1028,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://cdn.krfb.de/library/original/aerial02-lo.b61774lz.jpg?aspect_ratio=1&width=1200",
       "sourceOrder": 52,
       "sourcePlatform": "Cruise Brothers",
       "quoteStatus": "sheet_active",
@@ -1039,7 +1039,7 @@
       "sheetCurrency": "USD",
       "packageType": "Crucero",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://cdn.krfb.de/library/original/aerial02-lo.b61774lz.jpg?aspect_ratio=1&width=1200"
     },
     {
       "id": "53",
@@ -1059,7 +1059,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.datocms-assets.com/55385/1633385339-meraviglia12.jpeg?auto=format",
       "sourceOrder": 53,
       "sourcePlatform": "Cruise Brothers",
       "quoteStatus": "sheet_active",
@@ -1070,7 +1070,7 @@
       "sheetCurrency": "USD",
       "packageType": "Crucero",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.datocms-assets.com/55385/1633385339-meraviglia12.jpeg?auto=format"
     },
     {
       "id": "54",
