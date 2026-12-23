@@ -1,3 +1,56 @@
+// Contenido editorial persistente: se aplica al leer D1 y no depende de Google Sheets.
+const TOUR_OVERRIDES = [
+  {
+    match: name => name.includes("clearboat bajo el mar de cozumel"),
+    fields: {
+      "Foto principal": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-1.jpg?resize=1200%2C800",
+      "Video (enlace)": "https://www.youtube.com/watch?v=YgZAT3QGGhE",
+      "Titular de beneficio": "Descubre el mundo submarino de Cozumel a bordo de una embarcación transparente",
+      "Descripción corta para vendedores": "Navega en una embarcación transparente por la costa de Cozumel y contempla barcos hundidos, corales y peces tropicales. El recorrido incluye una parada para snorkel en los arrecifes artificiales Lego.",
+      "Descripción completa": "Una experiencia para descubrir Cozumel desde una embarcación totalmente transparente. Durante el recorrido podrás observar barcos hundidos, corales y peces tropicales; al final, la ruta se dirige a los arrecifes artificiales Lego, donde se realiza una parada para practicar snorkel. La operación, horarios y condiciones se confirman con el proveedor.",
+      "Título SEO": "Clearboat Bajo el Mar de Cozumel | Lancha transparente y snorkel",
+      "Descripción SEO": "Descubre el fondo marino de Cozumel en el Clearboat Bajo el Mar: navegación en embarcación transparente y parada de snorkel en los arrecifes Lego. Cotiza con Traveler Club.",
+      "CTA principal": "Cotizar Clearboat en Cozumel"
+    }
+  },
+  {
+    match: name => name.includes("clearboat colores de cancun") || name.includes("clearboat colores de cancún"),
+    fields: {
+      "Foto principal": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Colores-de-Cancun-image-1.jpg?resize=1200%2C800",
+      "Video (enlace)": "https://www.youtube.com/watch?v=IPqnLsNVwI0",
+      "Titular de beneficio": "Explora la Laguna Nichupté y el Caribe desde un barco 100% transparente",
+      "Descripción corta para vendedores": "Navega desde la Laguna Nichupté hacia el mar Caribe en una embarcación transparente. Durante el recorrido podrás observar manglares y vida marina, como peces, tortugas y otras especies.",
+      "Descripción completa": "Vive Cancún desde una embarcación 100% transparente. El recorrido comienza en la Laguna Nichupté, una reserva natural rodeada de manglares, y continúa hacia el mar Caribe y un arrecife. La experiencia permite apreciar el paisaje y observar la vida marina bajo la embarcación. El avistamiento de fauna no está garantizado y la operación depende de las condiciones del mar.",
+      "Título SEO": "Clearboat Colores de Cancún | Paseo en barco transparente",
+      "Descripción SEO": "Recorre la Laguna Nichupté y el mar Caribe en el Clearboat Colores de Cancún. Observa manglares y vida marina desde una embarcación transparente. Solicita tu cotización.",
+      "CTA principal": "Cotizar Clearboat en Cancún"
+    }
+  },
+  {
+    match: name => name.includes("clearboat tour la isla") || name.includes("clearboat la isla"),
+    fields: {
+      "Foto principal": "https://static.wixstatic.com/media/8aa7ef_3259e984d817415c820ffc24326e7802~mv2.jpeg",
+      "Video (enlace)": "",
+      "Titular de beneficio": "Descubre los arrecifes y la vida marina de Isla Mujeres desde una lancha transparente",
+      "Descripción corta para vendedores": "Recorre las aguas de Isla Mujeres a bordo de una embarcación transparente y observa la vida marina y los arrecifes La Cadenita y El Farito. La ficha del operador también describe una parada fotográfica en Playa Norte; confirma el itinerario vigente al reservar.",
+      "Descripción completa": "Conoce Isla Mujeres desde una embarcación transparente que permite observar el mundo submarino sin necesidad de sumergirte. La experiencia descrita por el operador incluye navegación para observar peces y corales en los arrecifes La Cadenita y El Farito. Algunos itinerarios del operador incluyen una parada en Playa Norte; confirma con Traveler Club el recorrido, duración y servicios vigentes antes de reservar.",
+      "Título SEO": "Clearboat Tour La Isla en Isla Mujeres | Lancha transparente",
+      "Descripción SEO": "Explora las aguas de Isla Mujeres en el Clearboat Tour La Isla. Observa peces y corales desde una lancha transparente y solicita información con Traveler Club.",
+      "CTA principal": "Cotizar Clearboat en Isla Mujeres"
+    }
+  }
+];
+function applyTourOverrides(row) {
+  const name = String(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const override = TOUR_OVERRIDES.find(item => item.match(name));
+  if (!override) return row;
+  const next = { ...row };
+  for (const [key, value] of Object.entries(override.fields)) {
+    if (value || !String(next[key] || "").trim()) next[key] = value;
+  }
+  return next;
+}
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -10,7 +63,7 @@ export async function onRequestGet({ env }) {
   try {
     const result = await env.DB.prepare("SELECT id, row_json, category FROM tours WHERE active = 1 ORDER BY name COLLATE NOCASE, id").all();
     const meta = await env.DB.prepare("SELECT synced_at, row_count FROM tours_sync WHERE id = 1").first();
-    const rows = (result.results || []).map(item => ({ ...JSON.parse(item.row_json), id: String(item.id || ""), categoria: String(item.category || "").trim() }));
+    const rows = (result.results || []).map(item => applyTourOverrides({ ...JSON.parse(item.row_json), id: String(item.id || ""), categoria: String(item.category || "").trim() }));
     return json({ ok: true, rows, count: rows.length, synced_at: meta?.synced_at || null });
   } catch (error) {
     console.error("Tours D1 read error:", error);
