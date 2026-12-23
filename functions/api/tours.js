@@ -51,7 +51,7 @@ function tcTourDefaults(row) {
   const name = String(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "").trim();
   const category = String(row.categoria || row.Categoría || row.Categoria || "").trim();
   const destination = String(row["Destino / zona"] || row.Destino || row.Zona || "").trim();
-  const n = (name + " " + category + " " + destination).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const n = (name + " " + category).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   let type = "experiencia";
   if (/clearboat|barco transparente|lancha transparente/.test(n)) type = "clearboat";
   else if (/delfin|dolphin|manati|lobo marino|sea lion/.test(n)) type = "vida marina";
