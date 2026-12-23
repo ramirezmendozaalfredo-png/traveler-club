@@ -77,7 +77,7 @@ const render = packageData => {
   return html;
 };
 
-const packages = data.packages;
+const packages = data.packages.filter(packageData => packageData.active === true && packageData.sheetIndicator === "Activa");
 if (!Array.isArray(packages) || packages.length < 1) {
   throw new Error("No hay paquetes válidos para generar.");
 }
