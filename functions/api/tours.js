@@ -85,14 +85,25 @@ function tcTourDefaults(row) {
       cenote: "https://upload.wikimedia.org/wikipedia/commons/7/78/Cenote_Zacil-Ha.jpg",
       garrafon: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Panorama_del_parque_Garraf%C3%B3n_visto_desde_afuera._Isla_Mujeres%2C_Quintana_Roo._M%C3%A9xico._01.JPG",
       isla: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Isla_Mujeres_Beach.jpg",
-      cancun: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cancun_beach.jpg"
+      cancun: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cancun_beach.jpg",
+      dolphin: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Cozumel_Delphin.JPG",
+      whale: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Whale_shark_at_Isla_Mujeres.jpg",
+      boat: "https://upload.wikimedia.org/wikipedia/commons/a/ae/My_Boat_for_the_trip_to_Isla_Contoy_-_Bombola_at_Isla_Mujeres_QR_2020.jpg",
+      sian: "https://upload.wikimedia.org/wikipedia/commons/b/be/M%C3%A9xico_-_Sian_Ka%27an%2C_Mangles_2.JPG",
+      coco: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Coco_Bongo_Canc%C3%BAn_%285544194170%29.jpg"
     };
     let pair = [photos.cancun, photos.isla];
     if (/chichen|chichen itza|chichenitza|ek balam|coba|maya|zona arqueologica|ruinas/.test(n)) pair = [photos.chichen, photos.tulum];
     else if (/tulum/.test(n)) pair = [photos.tulum, photos.chichen];
     else if (/cenote|cenotes|caverna|rio subterraneo|rio secreto/.test(n)) pair = [photos.cenote, photos.tulum];
     else if (/garrafon/.test(n)) pair = [photos.garrafon, photos.isla];
-    else if (/delfin|dolphin|tiburon ballena|ballena|snorkel|buceo|arrecife|cozumel|el cielo|holbox|contoy|sian ka.?an|isla mujeres|catamaran|catamaran|yate|velero|lancha|barco|navegacion/.test(n)) pair = [photos.isla, photos.cancun];
+    else if (/coco bongo|nightclub|discoteca|show nocturno/.test(n)) pair = [photos.coco, photos.cancun];
+    else if (/tiburon ballena|ballena/.test(n)) pair = [photos.whale, photos.isla];
+    else if (/delfin|dolphin|manati|lobo marino/.test(n)) pair = [photos.dolphin, photos.isla];
+    else if (/sian ka.?an/.test(n)) pair = [photos.sian, photos.boat];
+    else if (/atv|cuatrimoto|zipline|tirolesa|aventura/.test(n)) pair = [photos.garrafon, photos.cenote];
+    else if (/holbox|contoy|cozumel|el cielo|catamaran|yate|velero|lancha|barco|navegacion|isla mujeres|snorkel|buceo|arrecife/.test(n)) pair = [photos.boat, photos.isla];
+    else if (/cultural|historia|arqueologia/.test(n)) pair = [photos.chichen, photos.tulum];
     const searchTerm = [name, destination || "Cancún y Riviera Maya", "experiencia tour"].filter(Boolean).join(" ");
     let video = "https://www.youtube.com/results?search_query=" + encodeURIComponent(searchTerm);
     if (/chichen|chichen itza|chichenitza/.test(n)) video = "https://www.youtube.com/watch?v=I7DQpY_X0LE";
