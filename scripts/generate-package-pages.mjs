@@ -19,9 +19,18 @@ const whatsappUrl = packageData =>
 
 const render = packageData => {
   const url = "/paquetes/" + packageData.slug + "/";
+  const priceDisplay = packageData.quoteStatus === "pending_requote"
+    ? "Solicita tarifa actualizada"
+    : packageData.price + " MXN";
+  const priceStatus = packageData.quoteStatus === "pending_requote"
+    ? "Cotización por actualizar"
+    : "Tarifa de referencia";
+  const priceFooter = packageData.quoteStatus === "pending_requote"
+    ? "Última consulta 09/12/2026 · Expedia TAAP · precio y disponibilidad por confirmar"
+    : "Tarifa informada por Traveler Club · disponibilidad e inclusiones por confirmar";
   const description = packageData.name + ": " + packageData.nights + " para " +
-    packageData.people + ", " + packageData.price + " MXN. " +
-    packageData.destination + ". Consulta disponibilidad y condiciones con Traveler Club.";
+    packageData.people + ", " + priceDisplay + ". " + packageData.destination +
+    ". Consulta disponibilidad y condiciones con Traveler Club.";
   const oldPrice = packageData.oldPrice
     ? '<div class="old">Precio anterior <s>' + esc(packageData.oldPrice) + ' MXN</s></div>'
     : "";
@@ -29,9 +38,9 @@ const render = packageData => {
     ? '<span class="saving">' + esc(packageData.discount) + ' de descuento publicado</span>'
     : "";
   const flight = packageData.flight ||
-    "No indicado en esta oferta; consulta si deseas agregar vuelos.";
+    "No especificado en la información recibida; confirmar si el precio incluye vuelos.";
 
-  const values = {
+  const values =/ {
     TITLE: esc(packageData.name + " · " + packageData.nights + " para " +
       packageData.people + " | Traveler Club"),
     DESCRIPTION: esc(description),
@@ -45,7 +54,9 @@ const render = packageData => {
     ROOM: esc(packageData.room),
     DATES: esc(packageData.dates),
     STARS: esc(packageData.stars || "Hotel"),
-    PRICE: esc(packageData.price),
+    PRICE: esc(priceDisplay),
+    PRICE_STATUS: esc(priceStatus),
+    PRICE_FOOTER: esc(priceFooter),
     FLIGHT: esc(flight),
     KIDS: esc(String(packageData.kids || "").replace(/^Niños:\s*/i, "") ||
       "Condiciones para menores por confirmar"),
@@ -67,15 +78,20 @@ const render = packageData => {
 };
 
 const packages = data.packages;
-if (!Array.isArray(packages) || packages.length !== 28) {
-  throw new Error("Se esperaban exactamente 28 paquetes; no se generó ninguna página.");
+if (!Array.isArray(packages) || packages.length < 1) {
+  throw new Error("No hay paquetes válidos para generar.");
 }
 const slugs = new Set();
+const ids = new Set();
 for (const packageData of packages) {
   if (!packageData.slug || slugs.has(packageData.slug)) {
     throw new Error("Slug vacío o duplicado: " + packageData.slug);
   }
+  if (!packageData.id || ids.has(packageData.id)) {
+    throw new Error("ID vacío o duplicado: " + packageData.id);
+  }
   slugs.add(packageData.slug);
+  ids.add(packageData.id);
 }
 
 for (const packageData of packages) {
