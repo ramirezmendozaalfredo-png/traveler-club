@@ -12,7 +12,7 @@
     const id=esc(p.id), name=esc(p.name), dest=destination(p), price=Number(p.priceAmount || 0);
     const url="/paquetes/"+encodeURIComponent(p.slug)+"/";
     const image=esc(p.image || "/hero.jpg");
-    const fallback=String(p.id)==="29" ? "https://occidentalvacationclub.com/images/resort/galeria-occidental-costa-cancun/OCCAN_POOL_16_low.jpg" : ["20","25","30","41"].includes(String(p.id)) ? "https://cdn.prod.website-files.com/67eecfbf00f0cadd257cba78/67eecfbf00f0cadd257cc2a6_Hero-Wide-CUN-Silver-Krystal-Cancun.jpg" : "";
+    const fallback=String(p.id)==="29" ? "https://images.trvl-media.com/lodging/1000000/200000/197400/197382/ee15afce.jpg?impolicy=resizecrop&ra=fit&rw=800" : ["20","25","30","41"].includes(String(p.id)) ? "https://cdn.prod.website-files.com/67eecfbf00f0cadd257cba78/67eecfbf00f0cadd257cc2a6_Hero-Wide-CUN-Silver-Krystal-Cancun.jpg" : "";
     const dates=esc(p.dates || "Fechas por confirmar");
     const nights=esc(p.nights || "");
     const stars=esc(p.stars || "Hotel");
@@ -33,7 +33,7 @@
   pagination.hidden=true;
   root.insertAdjacentElement("afterend",pagination);
 
-  fetch("/data/packages.json?v=20261223-8",{cache:"no-store"})
+  fetch("/data/packages.json?v=20261223-9",{cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error("No se pudo leer el catálogo");return r.json();})
     .then(data=>{
       const packages=(data.packages || []).filter(p=>p.active===true && p.sheetIndicator==="Activa" && Number(p.priceAmount)>0);
