@@ -345,7 +345,7 @@ export async function onRequestGet(context) {
       return { row, id, key: pageSlug(row, id), keys, nameKey: slug(name) };
     }).filter(item => isPublishable(item.row));
     // Acepta tanto la URL oficial con ID como la URL corta que ya se compartió para el piloto.
-    const exactMatch = entries.find(item => item.key === requested);
+    const exactMatch = entries.find(item => item.keys.has(requested));
     const aliasMatches = entries.filter(item => item.nameKey === requested);
     const match = exactMatch || (aliasMatches.length === 1 ? aliasMatches[0] : null);
     if (!match) return new Response("Experiencia no encontrada.", { status: 404 });
