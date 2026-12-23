@@ -13,15 +13,16 @@
     const dates=esc(p.dates || "Fechas por confirmar");
     const nights=esc(p.nights || "");
     const stars=esc(p.stars || "Hotel");
-    const meta=[nights,"Viaje "+dates,"Precio total · "+(p.currency||"MXN")].filter(Boolean).join(" · ");
+    const currency = String(p.sheetCurrency || p.currency || "MXN").toUpperCase();
+    const meta=[nights,"Viaje "+dates,"Precio total · "+currency].filter(Boolean).join(" · ");
     return '<article class="deal" data-dest="'+dest+'" data-kind="'+modality(p)+'" data-name="'+slug(p.name)+'" data-price="'+price+'">'+
       '<div class="deal-photo"><a class="deal-photo-link" href="'+url+'" aria-label="Ver paquete '+id+'"><span>VER PAQUETE <b>↗</b></span></a><img src="'+image+'" alt="'+name+'" loading="lazy"><span class="deal-number">PAQUETE #'+id+'</span></div>'+
       '<div class="deal-content"><div class="body"><div class="kicker">Paquete #'+id+' · '+esc(p.destination || "Destino por confirmar")+' · '+stars+'</div><h3>'+name+'</h3>'+
-      '<p class="meta">'+meta+'</p><div class="antes">Precio total: <b>'+money(price,p.currency)+'</b></div>'+
+      '<p class="meta">'+meta+'</p><div class="antes">Precio total: <b>'+money(price,currency)+'</b></div>'+
       '<p class="nota">Precio de la pestaña PAQUETES. Confirma disponibilidad e inclusiones.</p></div>'+
       '<a class="deal-cta" href="'+url+'">Ver paquete y cotizar <span>↗</span></a></div></article>';
   };
-  fetch("/data/packages.json?v=20261222-2",{cache:"no-store"})
+  fetch("/data/packages.json?v=20261222-3",{cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error("No se pudo leer el catálogo");return r.json();})
     .then(data=>{
       const packages=(data.packages || []).filter(p=>p.active===true && p.sheetIndicator==="Activa" && Number(p.priceAmount)>0);
