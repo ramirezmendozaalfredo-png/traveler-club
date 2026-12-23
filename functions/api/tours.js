@@ -4,6 +4,7 @@ const TOUR_OVERRIDES = [
     match: name => name.includes("clearboat bajo el mar de cozumel"),
     fields: {
       "Foto principal": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-1.jpg?resize=1200%2C800",
+      "Foto secundaria": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-2.jpg?resize=1200%2C800",
       "Video (enlace)": "https://www.youtube.com/watch?v=YgZAT3QGGhE",
       "Titular de beneficio": "Descubre el mundo submarino de Cozumel a bordo de una embarcación transparente",
       "Descripción corta para vendedores": "Navega en una embarcación transparente por la costa de Cozumel y contempla barcos hundidos, corales y peces tropicales. El recorrido incluye una parada para snorkel en los arrecifes artificiales Lego.",
@@ -30,7 +31,8 @@ const TOUR_OVERRIDES = [
     match: name => name.includes("clearboat tour la isla") || name.includes("clearboat la isla"),
     fields: {
       "Foto principal": "https://static.wixstatic.com/media/8aa7ef_3259e984d817415c820ffc24326e7802~mv2.jpeg",
-      "Video (enlace)": "",
+      "Foto secundaria": "https://static.wixstatic.com/media/8aa7ef_f5cbbe69074e42548ce26f389dec6808~mv2.jpeg",
+      "Video (enlace)": "https://www.youtube.com/watch?v=XEEZYXYj6W0",
       "Titular de beneficio": "Descubre los arrecifes y la vida marina de Isla Mujeres desde una lancha transparente",
       "Descripción corta para vendedores": "Recorre las aguas de Isla Mujeres a bordo de una embarcación transparente y observa la vida marina y los arrecifes La Cadenita y El Farito. La ficha del operador también describe una parada fotográfica en Playa Norte; confirma el itinerario vigente al reservar.",
       "Descripción completa": "Conoce Isla Mujeres desde una embarcación transparente que permite observar el mundo submarino sin necesidad de sumergirte. La experiencia descrita por el operador incluye navegación para observar peces y corales en los arrecifes La Cadenita y El Farito. Algunos itinerarios del operador incluyen una parada en Playa Norte; confirma con Traveler Club el recorrido, duración y servicios vigentes antes de reservar.",
