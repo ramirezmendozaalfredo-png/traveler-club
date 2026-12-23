@@ -14,7 +14,7 @@ const whatsappUrl = packageData =>
     "Hola, quiero cotizar el paquete #" + packageData.id + " " + packageData.name +
     ": " + packageData.nights + ", fechas " + packageData.dates +
     ", para " + packageData.people + ", precio publicado " + packageData.price +
-    " MXN. ¿Me confirman disponibilidad, precio final y condiciones?"
+    " " + packageData.currency + ". ¿Me confirman disponibilidad, precio final y condiciones?"
   );
 
 const render = packageData => {
@@ -28,19 +28,19 @@ const render = packageData => {
     packageData.people + ", " + priceDisplay + ". " + packageData.destination +
     ". Consulta disponibilidad y condiciones con Traveler Club.";
   const oldPrice = packageData.oldPrice
-    ? '<div class="old">Precio anterior <s>' + esc(packageData.oldPrice) + ' MXN</s></div>'
+    ? '<div class="old">Precio anterior <s>' + esc(packageData.oldPrice) + ' ' + esc(packageData.currency || "MXN") + '</s></div>'
     : "";
   const savingBadge = packageData.discount
     ? '<span class="saving">' + esc(packageData.discount) + ' de descuento publicado</span>'
     : "";
   const flight = packageData.packageType === "Crucero" ? packageData.name : (packageData.flight || packageData.packageType || "Solo hospedaje");
 
-  const values =/ {
+  const values = {
     TITLE: esc(packageData.name + " · " + packageData.nights + " para " +
       packageData.people + " | Traveler Club"),
     DESCRIPTION: esc(description),
     CANONICAL: "https://traveler-club.com" + url,
-    IMAGE: esc(packageData.image),
+    IMAGE: esc(packageData.image || "/hero.jpg"),
     PACKAGE_ID: esc(packageData.id),
     PACKAGE_TYPE: esc(packageData.packageType || "Solo hospedaje"),
     CURRENCY: esc(packageData.currency || "MXN"),
