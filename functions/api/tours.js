@@ -77,7 +77,30 @@ function tcTourDefaults(row) {
   const full = "Conoce " + name + " en " + place + ". " + headline + ". La experiencia, sus actividades, duración, servicios incluidos, restricciones y operación pueden variar según el proveedor y la fecha. Solicita a Traveler Club la información vigente y confirma todos los detalles antes de realizar tu reserva.";
   const seoTitle = name + " | " + type + " en " + place + " | Traveler Club";
   const seoDescription = "Conoce " + name + (destination ? " en " + destination : " en Cancún y Riviera Maya") + ". Solicita información, disponibilidad y cotización personalizada con Traveler Club.";
+  // Fotografías editoriales de respaldo por destino/actividad. Se usan solo cuando la hoja no aporta una foto.
+  const visual = (() => {
+    const photos = {
+      chichen: "https://upload.wikimedia.org/wikipedia/commons/d/d4/El_Castillo%2C_Chichen_Itza.jpg",
+      tulum: "https://upload.wikimedia.org/wikipedia/commons/0/05/Tulum-ruins.jpg",
+      cenote: "https://upload.wikimedia.org/wikipedia/commons/7/78/Cenote_Zacil-Ha.jpg",
+      garrafon: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Panorama_del_parque_Garraf%C3%B3n_visto_desde_afuera._Isla_Mujeres%2C_Quintana_Roo._M%C3%A9xico._01.JPG",
+      isla: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Isla_Mujeres_Beach.jpg",
+      cancun: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cancun_beach.jpg"
+    };
+    let pair = [photos.cancun, photos.isla];
+    if (/chichen|chichen itza|chichenitza|ek balam|coba|maya|zona arqueologica|ruinas/.test(n)) pair = [photos.chichen, photos.tulum];
+    else if (/tulum/.test(n)) pair = [photos.tulum, photos.chichen];
+    else if (/cenote|cenotes|caverna|rio subterraneo|rio secreto/.test(n)) pair = [photos.cenote, photos.tulum];
+    else if (/garrafon/.test(n)) pair = [photos.garrafon, photos.isla];
+    else if (/delfin|dolphin|tiburon ballena|ballena|snorkel|buceo|arrecife|cozumel|el cielo|holbox|contoy|sian ka.?an|isla mujeres|catamaran|catamaran|yate|velero|lancha|barco|navegacion/.test(n)) pair = [photos.isla, photos.cancun];
+    const searchTerm = [name, destination || "Cancún y Riviera Maya", "experiencia tour"].filter(Boolean).join(" ");
+    return { primary: pair[0], secondary: pair[1], video: "https://www.youtube.com/results?search_query=" + encodeURIComponent(searchTerm) };
+  })();
   const defaults = {
+    "Foto principal": visual.primary,
+    "Foto secundaria": visual.secondary,
+    "Foto terciaria": visual.primary,
+    "Video (enlace)": visual.video,
     "Titular de beneficio": headline,
     "Descripción corta para vendedores": short,
     "Descripción corta": short,
