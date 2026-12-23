@@ -23,7 +23,7 @@ const render = packageData => {
   const priceStatus = packageData.quoteStatus === "pending_requote"
     ? "Cotización por actualizar"
     : "Tarifa de referencia";
-  const priceFooter = (packageData.sourcePlatform || "Traveler Club") + " · verificado " + (packageData.verifiedDate || "22/12/2026") + " · disponibilidad e inclusiones por confirmar";
+  const priceFooter = (packageData.sourcePlatform || "Traveler Club") + " · verificado " + (packageData.verifiedDate || packageData.lastQuoteDate || "Por confirmar con el proveedor antes de reservar") + " · disponibilidad e inclusiones por confirmar";
   const description = packageData.name + ": " + packageData.nights + " para " +
     packageData.people + ", " + priceDisplay + ". " + packageData.destination +
     ". Consulta disponibilidad y condiciones con Traveler Club.";
@@ -33,16 +33,18 @@ const render = packageData => {
   const savingBadge = packageData.discount
     ? '<span class="saving">' + esc(packageData.discount) + ' de descuento publicado</span>'
     : "";
-  const flight = packageData.packageType === "Crucero" ? packageData.name : (packageData.flight || packageData.packageType || "Solo hospedaje");
+  const pending = "Por confirmar con el proveedor antes de reservar";
+  const flight = packageData.packageType === "Crucero" ? packageData.name : (packageData.flight || packageData.packageType || pending);
 
   const values = {
     TITLE: esc(packageData.name + " · " + packageData.nights + " para " +
       packageData.people + " | Traveler Club"),
     DESCRIPTION: esc(description),
     CANONICAL: "https://traveler-club.com" + url,
-    IMAGE: esc(packageData.image || "/hero.jpg"),
+    IMAGE: esc(packageData.image || ""),
+    IMAGE_ALT: esc(packageData.imageAlt || ("Fotografía del paquete " + packageData.name)),
     PACKAGE_ID: esc(packageData.id),
-    PACKAGE_TYPE: esc(packageData.packageType || "Solo hospedaje"),
+    PACKAGE_TYPE: esc(packageData.packageType || pending),
     CURRENCY: esc(packageData.currency || "MXN"),
     PACKAGE_NAME: esc(packageData.name),
     DESTINATION: esc(packageData.destination),
@@ -57,8 +59,7 @@ const render = packageData => {
     FLIGHT: esc(flight),
     KIDS: esc(String(packageData.kids || "").replace(/^Niños:\s*/i, "") ||
       "Condiciones para menores por confirmar"),
-    NOTE: esc(packageData.note ||
-      "Consulta con Traveler Club las condiciones vigentes de esta tarifa."),
+    NOTE: esc(packageData.note || pending),
     OLD_PRICE: oldPrice,
     SAVING_BADGE: savingBadge,
     WHATSAPP_URL: esc(whatsappUrl(packageData))
