@@ -100,6 +100,7 @@ function tcTourDefaults(row) {
     "Foto principal": visual.primary,
     "Foto secundaria": visual.secondary,
     "Foto terciaria": visual.primary,
+    "Foto de respaldo": visual.primary,
     "Video (enlace)": visual.video,
     "Titular de beneficio": headline,
     "Descripción corta para vendedores": short,
