@@ -30,12 +30,12 @@
   pagination.hidden=true;
   root.insertAdjacentElement("afterend",pagination);
 
-  fetch("/data/packages.json?v=20261222-3",{cache:"no-store"})
+  fetch("/data/packages.json?v=20261223-1",{cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error("No se pudo leer el catálogo");return r.json();})
     .then(data=>{
       const packages=(data.packages || []).filter(p=>p.active===true && p.sheetIndicator==="Activa" && Number(p.priceAmount)>0);
       packages.sort((a,b)=>Number(a.id)-Number(b.id));
-      if(packages.length!==35)throw new Error("El catálogo debe contener exactamente 35 paquetes activos.");
+      if(packages.length!==37)throw new Error("El catálogo debe contener exactamente 37 paquetes activos.");
       root.innerHTML=packages.map(render).join("");
       const count=document.getElementById("count");
       const apply=()=>{
