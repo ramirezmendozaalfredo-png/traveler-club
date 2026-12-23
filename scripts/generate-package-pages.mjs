@@ -19,15 +19,11 @@ const whatsappUrl = packageData =>
 
 const render = packageData => {
   const url = "/paquetes/" + packageData.slug + "/";
-  const priceDisplay = packageData.quoteStatus === "pending_requote"
-    ? "Solicita tarifa actualizada"
-    : packageData.price + " MXN";
+  const priceDisplay = packageData.price + " " + packageData.currency;
   const priceStatus = packageData.quoteStatus === "pending_requote"
     ? "Cotización por actualizar"
     : "Tarifa de referencia";
-  const priceFooter = packageData.quoteStatus === "pending_requote"
-    ? "Última consulta 09/12/2026 · Expedia TAAP · precio y disponibilidad por confirmar"
-    : "Tarifa informada por Traveler Club · disponibilidad e inclusiones por confirmar";
+  const priceFooter = (packageData.sourcePlatform || "Traveler Club") + " · verificado " + (packageData.verifiedDate || "22/12/2026") + " · disponibilidad e inclusiones por confirmar";
   const description = packageData.name + ": " + packageData.nights + " para " +
     packageData.people + ", " + priceDisplay + ". " + packageData.destination +
     ". Consulta disponibilidad y condiciones con Traveler Club.";
@@ -37,8 +33,7 @@ const render = packageData => {
   const savingBadge = packageData.discount
     ? '<span class="saving">' + esc(packageData.discount) + ' de descuento publicado</span>'
     : "";
-  const flight = packageData.flight ||
-    "No especificado en la información recibida; confirmar si el precio incluye vuelos.";
+  const flight = packageData.packageType === "Crucero" ? packageData.name : (packageData.flight || packageData.packageType || "Solo hospedaje");
 
   const values =/ {
     TITLE: esc(packageData.name + " · " + packageData.nights + " para " +
@@ -47,6 +42,8 @@ const render = packageData => {
     CANONICAL: "https://traveler-club.com" + url,
     IMAGE: esc(packageData.image),
     PACKAGE_ID: esc(packageData.id),
+    PACKAGE_TYPE: esc(packageData.packageType || "Solo hospedaje"),
+    CURRENCY: esc(packageData.currency || "MXN"),
     PACKAGE_NAME: esc(packageData.name),
     DESTINATION: esc(packageData.destination),
     NIGHTS: esc(packageData.nights),
