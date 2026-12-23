@@ -107,6 +107,9 @@ function applyTourOverrides(row) {
   for (const [key, value] of Object.entries(override.fields)) {
     if (value || !String(next[key] || "").trim()) next[key] = value;
   }
+  // Marca las imágenes aprobadas como fuente exclusiva: la galería no debe
+  // volver a incorporar flyers antiguos de otras columnas de la hoja.
+  next._tcApprovedPhotoOverride = true;
   return next;
 }
 
@@ -188,7 +191,17 @@ function render(row, id) {
   for (const [header, value] of Object.entries(row || {})) {
     if (photoHeader.test(header)) addPhoto(value);
   }
-  const photos = photoCandidates.slice(0, 8);
+  // Si hay un override fotográfico aprobado, usa exclusivamente esas fotos.
+  // Para cualquier otro tour, descarta miniaturas de Drive usadas como flyers;
+  // nunca las reutilices como hero, galería ni og:image.
+  const isDriveFlyer = url => /drive\.google\.com\/(?:thumbnail|uc|open|file\/d)/i.test(clean(url));
+  const approvedPhotos = row._tcApprovedPhotoOverride
+    ? [row["Foto principal"], row["Foto secundaria"], row["Foto terciaria"], row["Fotos (enlace)"]]
+        .flatMap(value => items(value).map(imageUrl).filter(Boolean))
+    : [];
+  const photos = (row._tcApprovedPhotoOverride
+    ? approvedPhotos
+    : photoCandidates.filter(url => !isDriveFlyer(url))).slice(0, 8);
 
   let includes = items(pick(row, "Incluye", "Qué incluye", "Que incluye", "Servicios incluidos"));
   const excludes = items(pick(row, "No incluye", "No incluido", "No incluído"));
