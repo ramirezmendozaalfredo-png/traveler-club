@@ -3,8 +3,8 @@ const TOUR_OVERRIDES = [
   {
     match: name => name.includes("clearboat bajo el mar de cozumel"),
     fields: {
-      "Foto principal": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-1.jpg?resize=1200%2C800",
-      "Foto secundaria": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-2-rotated.jpg?resize=1200%2C800",
+      "Foto principal": "https://images.trvl-media.com/localexpert/3867771/02d8658b-f36b-4835-8238-f6f0ddd11ff8.jpg?impolicy=resizecrop&rh=565&rw=1005",
+      "Foto secundaria": "https://images.trvl-media.com/localexpert/3867771/1b38f82f-5f6e-4f46-9dcd-78d72387289e.jpg?impolicy=resizecrop&rh=565&rw=1005",
       "Video (enlace)": "https://www.youtube.com/watch?v=YgZAT3QGGhE",
       "Titular de beneficio": "Descubre el mundo submarino de Cozumel a bordo de una embarcación transparente",
       "Descripción corta para vendedores": "Navega en una embarcación transparente por la costa de Cozumel y contempla barcos hundidos, corales y peces tropicales. El recorrido incluye una parada para snorkel en los arrecifes artificiales Lego.",
@@ -17,7 +17,8 @@ const TOUR_OVERRIDES = [
   {
     match: name => name.includes("clearboat colores de cancun") || name.includes("clearboat colores de cancún"),
     fields: {
-      "Foto principal": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Colores-de-Cancun-image-1.jpg?resize=1200%2C800",
+      "Foto principal": "https://images.trvl-media.com/localexpert/52437054/1cb030fc-8adf-4f6d-9ed6-6b9c893d1031.jpg?impolicy=resizecrop&rh=565&rw=1005",
+      "Foto secundaria": "https://images.trvl-media.com/localexpert/52437054/0f59d51e-40ed-4e37-b95e-16d6c81378a7.jpg?impolicy=resizecrop&rh=565&rw=1005",
       "Video (enlace)": "https://www.youtube.com/watch?v=IPqnLsNVwI0",
       "Titular de beneficio": "Explora la Laguna Nichupté y el Caribe desde un barco 100% transparente",
       "Descripción corta para vendedores": "Navega desde la Laguna Nichupté hacia el mar Caribe en una embarcación transparente. Durante el recorrido podrás observar manglares y vida marina, como peces, tortugas y otras especies.",
@@ -30,8 +31,8 @@ const TOUR_OVERRIDES = [
   {
     match: name => name.includes("clearboat tour la isla") || name.includes("clearboat la isla"),
     fields: {
-      "Foto principal": "https://static.wixstatic.com/media/8aa7ef_3259e984d817415c820ffc24326e7802~mv2.jpeg",
-      "Foto secundaria": "https://static.wixstatic.com/media/8aa7ef_f5cbbe69074e42548ce26f389dec6808~mv2.jpeg",
+      "Foto principal": "https://images.trvl-media.com/localexpert/52303660/4c915792-6f62-4f22-a3e2-361d453fd936.jpg?impolicy=resizecrop&rh=565&rw=1005",
+      "Foto secundaria": "https://images.trvl-media.com/localexpert/52303660/ec33407c-dc8c-44c1-9340-fc0a23789b56.jpg?impolicy=resizecrop&rh=565&rw=1005",
       "Video (enlace)": "https://www.youtube.com/watch?v=XEEZYXYj6W0",
       "Titular de beneficio": "Descubre los arrecifes y la vida marina de Isla Mujeres desde una lancha transparente",
       "Descripción corta para vendedores": "Recorre las aguas de Isla Mujeres a bordo de una embarcación transparente y observa la vida marina y los arrecifes La Cadenita y El Farito. La ficha del operador también describe una parada fotográfica en Playa Norte; confirma el itinerario vigente al reservar.",
