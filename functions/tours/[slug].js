@@ -241,8 +241,10 @@ function render(row, id) {
   const factHtml = [durationLabel ? '<span' + tcAttr("duration") + '>' + esc(durationLabel) + '</span>' : '',
     destination ? '<span' + tcAttr("destination") + '>' + esc(destination) + '</span>' : '',
     age ? '<span' + tcAttr("age") + '>' + esc(age) + '</span>' : ''].join("");
-  const gallery = photos.length ? '<div class="gallery">' + photos.map((p,i) =>
-    '<img src="' + esc(p) + '" alt="' + esc(name) + ' · imagen ' + (i+1) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="display:block;width:100%;height:100%;object-fit:cover" onerror="this.remove()">').join("") + '</div>' : "";
+  const gallery = photos.length ? '<div class="gallery">' + photos.map((p,i) => {
+    const alt = pick(row, "Alt foto " + (i+1), "Alt text foto " + (i+1), "Texto alternativo foto " + (i+1), "Alt text " + (i+1), "Alt text");
+    return '<img src="' + esc(p) + '" alt="' + esc(alt || name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="display:block;width:100%;height:100%;object-fit:cover" onerror="this.remove()">';
+  }).join("") + '</div>' : "";
   const itinerarySection = itinerary.length ? '<section class="section"><span class="kicker">Así se vive</span><h2>Momentos de tu experiencia</h2><div class="story-grid"' + tcAttr("itinerary") + ' data-tc-i18n-list="story">' + itinerary.map((step,i) => '<article class="story-card"><span class="step">' + String(i+1).padStart(2,"0") + '</span><p>' + esc(step) + '</p></article>').join("") + '</div></section>' : "";
   const detailSection = full ? '<section class="section"><span class="kicker">Conoce la experiencia</span><h2>Una experiencia para recordar</h2><p class="lead"' + tcAttr("full") + '>' + esc(full) + '</p></section>' : "";
   const fitSection = (fitYes || fitNo) ? '<section class="section"><span class="kicker">Antes de elegir</span><h2>¿Esta experiencia es para ti?</h2><div class="fit-grid">' + (fitYes ? '<article class="panel"><h3>Te va a encantar si…</h3><p' + tcAttr("fitYes") + '>' + esc(fitYes) + '</p></article>' : '') + (fitNo ? '<article class="panel"><h3>Ten en cuenta si…</h3><p' + tcAttr("fitNo") + '>' + esc(fitNo) + '</p></article>' : '') + '</div></section>' : "";
