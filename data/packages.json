@@ -12,13 +12,13 @@
       "nights": "3 noches",
       "dates": "12–15 ene 2027",
       "people": "2 personas",
-      "flight": "",
+      "flight": "Por confirmar con el proveedor antes de reservar",
       "saving": "Cotización anterior no vigente",
       "discount": "",
       "price": "$30,747.00",
       "oldPrice": "",
       "kids": "Niños: No",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://traveltimes.com.mx/wp-content/uploads/2026/01/ava-resort-cancun.jpg",
       "sourceOrder": 4,
       "lastQuotedPrice": "$34,568.00",
@@ -29,7 +29,8 @@
       "priceAmount": 30747,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "imageAlt": "Fotografía asociada al paquete AVA Resort Cancun, Cancún."
     },
     {
       "id": "20",
@@ -42,13 +43,13 @@
       "nights": "3 noches",
       "dates": "12–15 ene 2027",
       "people": "2 personas",
-      "flight": "",
+      "flight": "Por confirmar con el proveedor antes de reservar",
       "saving": "Cotización anterior no vigente",
       "discount": "",
       "price": "$15,174.00",
       "oldPrice": "",
       "kids": "Niños: Sí — hasta 2 menores de no más de 4 años gratis en camas existentes",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://images.trvl-media.com/lodging/28000000/27380000/27370100/27370041/0667e6af.jpg?impolicy=resizecrop&ra=fit&rw=1200",
       "sourceOrder": 17,
       "lastQuotedPrice": "$9,975.00",
@@ -60,7 +61,8 @@
       "currency": "MXN",
       "sheetIndicator": "Activa",
       "sheetCurrency": "MXN",
-      "photo": "https://images.trvl-media.com/lodging/28000000/27380000/27370100/27370041/0667e6af.jpg?impolicy=resizecrop&ra=fit&rw=1200"
+      "photo": "https://images.trvl-media.com/lodging/28000000/27380000/27370100/27370041/0667e6af.jpg?impolicy=resizecrop&ra=fit&rw=1200",
+      "imageAlt": "Fotografía asociada al paquete Krystal Cancun, Cancún."
     },
     {
       "id": "21",
@@ -68,18 +70,18 @@
       "slug": "riu-palace-peninsula-all-inclusive-21",
       "destination": "Cancún",
       "stars": "5 estrellas",
-      "room": "Tarifa más baja del paquete (tipo exacto de habitación por confirmar en la ficha del hotel)",
+      "room": "Tipo de habitación: Por confirmar con el proveedor antes de reservar",
       "meta": "4 noches · Viaje 12–16 ene 2027 · Precio total por paquete · MXN",
       "nights": "4 noches",
       "dates": "12–16 ene 2027",
       "people": "2 personas",
-      "flight": "",
+      "flight": "Por confirmar con el proveedor antes de reservar",
       "saving": "Cotización anterior no vigente",
       "discount": "",
       "price": "$36,000.00",
       "oldPrice": "",
       "kids": "Niños: Sí, el hotel acepta niños (tiene RiuLand); solo el área Elite Club es para adultos",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://riu-palace-peninsula-cancun.ohotel.mx/data/Photos/OriginalPhoto/12735/1273557/1273557907/Hotel-Riu-Palace-Peninsula-Cancun-Exterior.JPEG",
       "sourceOrder": 27,
       "lastQuotedPrice": "$37,046.00",
@@ -90,7 +92,8 @@
       "priceAmount": 36000,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "imageAlt": "Fotografía asociada al paquete Riu Palace Peninsula, Cancún."
     },
     {
       "id": "22",
@@ -103,13 +106,13 @@
       "nights": "5 noches",
       "dates": "12–17 ene 2027",
       "people": "2 personas",
-      "flight": "",
+      "flight": "Por confirmar con el proveedor antes de reservar",
       "saving": "Cotización anterior no vigente",
       "discount": "",
       "price": "$36,857.00",
       "oldPrice": "",
       "kids": "Niños: Sí — menores hasta 2 años gratis en camas existentes",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://tipsparatuviaje.com/wp-content/uploads/2018/07/Ocean-Riviera-Paradise.jpg",
       "sourceOrder": 2,
       "lastQuotedPrice": "$37,201.00",
@@ -120,7 +123,8 @@
       "priceAmount": 36857,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "imageAlt": "Fotografía asociada al paquete Ocean Riviera Paradise, Playa del Carmen."
     },
     {
       "id": "23",
@@ -128,18 +132,18 @@
       "slug": "grand-riviera-princess-all-suites-resort-spa-all-inclusive-23",
       "destination": "Playa del Carmen (Riviera Maya)",
       "stars": "5 estrellas",
-      "room": "Tarifa más baja del paquete (tipo exacto de habitación por confirmar en la ficha del hotel)",
+      "room": "Tipo de habitación: Por confirmar con el proveedor antes de reservar",
       "meta": "5 noches · Viaje 12–17 ene 2027 · Precio total por paquete · MXN",
       "nights": "5 noches",
       "dates": "12–17 ene 2027",
       "people": "2 personas",
-      "flight": "",
+      "flight": "Por confirmar con el proveedor antes de reservar",
       "saving": "Cotización anterior no vigente",
       "discount": "",
       "price": "$29,816.00",
       "oldPrice": "",
       "kids": "Niños: No, niños no van gratis, puede haber cargo adicional",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://grandrivieraprincess.com/images/slides/slide-33.jpg",
       "sourceOrder": 28,
       "lastQuotedPrice": "$37,152.00",
@@ -150,7 +154,8 @@
       "priceAmount": 29816,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "imageAlt": "Fotografía asociada al paquete Grand Riviera Princess, Riviera Maya."
     },
     {
       "id": "24",
@@ -169,7 +174,7 @@
       "price": "$10,573.00",
       "oldPrice": "",
       "kids": "Niños: No",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg",
       "sourceOrder": 21,
       "lastQuotedPrice": "$9,388.00",
@@ -180,7 +185,8 @@
       "priceAmount": 10573,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "imageAlt": "Fotografía asociada al paquete Cyan Cancun Resort & Spa, Cancún."
     },
     {
       "id": "25",
@@ -199,7 +205,7 @@
       "price": "$13,476.00",
       "oldPrice": "",
       "kids": "Niños: Sí — hasta 2 menores de no más de 4 años gratis en camas existentes",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://images.trvl-media.com/lodging/28000000/27380000/27370100/27370041/0667e6af.jpg?impolicy=resizecrop&ra=fit&rw=1200",
       "sourceOrder": 18,
       "lastQuotedPrice": "$16,658.00",
@@ -211,7 +217,8 @@
       "currency": "MXN",
       "sheetIndicator": "Activa",
       "sheetCurrency": "MXN",
-      "photo": "https://images.trvl-media.com/lodging/28000000/27380000/27370100/27370041/0667e6af.jpg?impolicy=resizecrop&ra=fit&rw=1200"
+      "photo": "https://images.trvl-media.com/lodging/28000000/27380000/27370100/27370041/0667e6af.jpg?impolicy=resizecrop&ra=fit&rw=1200",
+      "imageAlt": "Fotografía asociada al paquete Krystal Cancun con vuelo desde CDMX, Cancún."
     },
     {
       "id": "26",
@@ -230,7 +237,7 @@
       "price": "$12,003.00",
       "oldPrice": "",
       "kids": "Niños: No",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://static-resources-elementor.mirai.com/wp-content/uploads/sites/939/hero-homepool.jpg",
       "sourceOrder": 20,
       "lastQuotedPrice": "$10,506.00",
@@ -241,15 +248,16 @@
       "priceAmount": 12003,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "imageAlt": "Fotografía asociada al paquete Cyan Cancun Resort & Spa de cuatro noches, Cancún."
     },
     {
       "id": "27",
       "name": "Seadust Cancun Family Resort",
       "slug": "seadust-cancun-family-resort-27",
       "destination": "Cancún",
-      "stars": "Por verificar estrellas",
-      "room": "Tarifa más baja del paquete (tipo exacto de habitación por confirmar en la ficha del hotel)",
+      "stars": "Por confirmar con el proveedor antes de reservar",
+      "room": "Tipo de habitación: Por confirmar con el proveedor antes de reservar",
       "meta": "4 noches · Viaje 12–16 ene 2027 · Precio total por paquete · MXN",
       "nights": "4 noches",
       "dates": "12–16 ene 2027",
@@ -260,7 +268,7 @@
       "price": "$22,542.00",
       "oldPrice": "",
       "kids": "Niños: Sin dato público",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&w=614&h=346",
       "sourceOrder": 12,
       "lastQuotedPrice": "$18,497.00",
@@ -272,7 +280,8 @@
       "currency": "MXN",
       "sheetIndicator": "Activa",
       "sheetCurrency": "MXN",
-      "photo": "https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&w=614&h=346"
+      "photo": "https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&w=614&h=346",
+      "imageAlt": "Fotografía asociada al paquete Seadust Cancun Family Resort, Cancún."
     },
     {
       "id": "28",
@@ -280,7 +289,7 @@
       "slug": "fiesta-americana-condesa-cancun-all-inclusive-28",
       "destination": "Cancún",
       "stars": "4.5 estrellas",
-      "room": "Tarifa más baja del paquete (tipo exacto de habitación por confirmar en la ficha del hotel)",
+      "room": "Tipo de habitación: Por confirmar con el proveedor antes de reservar",
       "meta": "4 noches · Viaje 12–16 ene 2027 · Precio total por paquete · MXN",
       "nights": "4 noches",
       "dates": "12–16 ene 2027",
@@ -291,7 +300,7 @@
       "price": "$31,257.00",
       "oldPrice": "",
       "kids": "Niños: Sí, 1 niño por adulto hasta 4 años gratis en camas existentes, cunas gratis a solicitud",
-      "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
+      "note": "Por confirmar con el proveedor antes de reservar",
       "image": "https://media.tripcentral.ca/media/00_0W_2H_cun-fiesta-americana-condesa-aerial-002.jpg",
       "sourceOrder": 8,
       "lastQuotedPrice": "$32,035.00",
@@ -302,7 +311,8 @@
       "priceAmount": 31257,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "imageAlt": "Fotografía asociada al paquete Fiesta Americana Condesa Cancun, Cancún."
     },
     {
       "id": "29",
