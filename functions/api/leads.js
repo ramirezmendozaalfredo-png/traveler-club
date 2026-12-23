@@ -17,10 +17,11 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Falta configurar la clave de conexión con Google Sheets." }, 503);
   }
 
+  const contentType = request.headers.get("Content-Type") || "";
+
   let body;
   try {
-    const contentType = request.headers.get("Content-Type") || "";
-  if (contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data")) {
+    if (contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data")) {
     const formData = await request.formData();
     body = Object.fromEntries(formData.entries());
     body.privacy_consent = body.privacy_consent === "true" || body.privacy_consent === "on";
