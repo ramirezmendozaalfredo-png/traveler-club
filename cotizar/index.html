@@ -63,6 +63,7 @@ form{background:#fff;padding:32px;border-radius:18px;box-shadow:0 8px 30px rgba(
 <div id="tc-site-footer"></div><script src="/assets/site-footer.js" defer></script>
 <script>
 const form=document.getElementById('leadForm'), start=document.getElementById('inicio'), end=document.getElementById('fin'), statusBox=document.getElementById('status'), submitButton=form.querySelector('button[type="submit"]);
+let pendingLeadId=localStorage.getItem('tc_pending_lead_id')||'';
 const requestedDestination=new URLSearchParams(window.location.search).get('destino');
 if(requestedDestination){document.getElementById('destino').value=requestedDestination;}
 start.addEventListener('change',()=>{end.min=start.value;if(end.value&&end.value<start.value)end.value='';});
@@ -73,6 +74,8 @@ form.addEventListener('submit',async e=>{
  if(document.getElementById('website').value)return;
  const data=Object.fromEntries(new FormData(form).entries());
  delete data.website;
+ if(!pendingLeadId){pendingLeadId=(crypto.randomUUID?crypto.randomUUID():('tc-'+Date.now()+'-'+Math.random().toString(16).slice(2)));localStorage.setItem('tc_pending_lead_id',pendingLeadId);}
+ data.id=pendingLeadId;
 
  data.privacy_consent=document.getElementById('privacidad').checked;
  data.whatsapp_consent=document.getElementById('waConsent').checked;
@@ -86,6 +89,7 @@ form.addEventListener('submit',async e=>{
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||'No pudimos registrar tu solicitud. Inténtalo nuevamente.');
   form.reset();end.min='';
+  localStorage.removeItem('tc_pending_lead_id');pendingLeadId='';
   statusBox.replaceChildren();
   const confirmation=document.createElement('p');
   confirmation.textContent='¡Gracias! Tu solicitud quedó registrada correctamente.';
@@ -106,7 +110,7 @@ form.addEventListener('submit',async e=>{
    'Fechas: '+data.fecha_inicio+' al '+data.fecha_fin,
    'Presupuesto / notas: '+(data.mensaje||'No indicado'),
    'Medio preferido: '+data.preferred_contact_method,
-   'Folio: '+(result.id||'')
+   'Folio: '+(result.folio||'')
   ].join('\n');
   const whatsappLink=document.createElement('a');
   whatsappLink.href='https://wa.me/529987216507?text='+encodeURIComponent(whatsappMessage);
