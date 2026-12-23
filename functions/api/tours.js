@@ -4,7 +4,7 @@ const TOUR_OVERRIDES = [
     match: name => name.includes("clearboat bajo el mar de cozumel"),
     fields: {
       "Foto principal": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-1.jpg?resize=1200%2C800",
-      "Foto secundaria": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-2.jpg?resize=1200%2C800",
+      "Foto secundaria": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-2-rotated.jpg?resize=1200%2C800",
       "Video (enlace)": "https://www.youtube.com/watch?v=YgZAT3QGGhE",
       "Titular de beneficio": "Descubre el mundo submarino de Cozumel a bordo de una embarcación transparente",
       "Descripción corta para vendedores": "Navega en una embarcación transparente por la costa de Cozumel y contempla barcos hundidos, corales y peces tropicales. El recorrido incluye una parada para snorkel en los arrecifes artificiales Lego.",
