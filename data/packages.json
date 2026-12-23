@@ -49,7 +49,7 @@
       "oldPrice": "",
       "kids": "Niños: Sí — hasta 2 menores de no más de 4 años gratis en camas existentes",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
-      "image": "https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg",
+      "image": "https://pt.krystal-cancun.com/media/uploads/galeriahoteles/krystal-cancun-swimming-pool-1.jpg",
       "sourceOrder": 17,
       "lastQuotedPrice": "$9,975.00",
       "lastQuoteDate": "09/12/2026",
@@ -59,7 +59,8 @@
       "priceAmount": 15174,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "photo": "https://pt.krystal-cancun.com/media/uploads/galeriahoteles/krystal-cancun-swimming-pool-1.jpg"
     },
     {
       "id": "21",
@@ -199,7 +200,7 @@
       "oldPrice": "",
       "kids": "Niños: Sí — hasta 2 menores de no más de 4 años gratis en camas existentes",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
-      "image": "https://static.escapes.ca/media/resorts/527/0003-krystal-cancun.jpg",
+      "image": "https://pt.krystal-cancun.com/media/uploads/galeriahoteles/krystal-cancun-swimming-pool-1.jpg",
       "sourceOrder": 18,
       "lastQuotedPrice": "$16,658.00",
       "lastQuoteDate": "09/12/2026",
@@ -209,7 +210,8 @@
       "priceAmount": 13476,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "photo": "https://pt.krystal-cancun.com/media/uploads/galeriahoteles/krystal-cancun-swimming-pool-1.jpg"
     },
     {
       "id": "26",
@@ -319,7 +321,7 @@
       "oldPrice": "",
       "kids": "Condiciones para menores por confirmar",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
-      "image": "/hero.jpg",
+      "image": "https://static.barcelo.com/content/dam/bhg/master/es/hoteles/mexico/cancun/occidental-costa-cancun/main-photos/hotel/OCCAN_VIEW_07.jpg",
       "sourceOrder": 11,
       "sourcePlatform": "Tarifa informada por Traveler Club; fuente de proveedor no adjunta",
       "quoteStatus": "sheet_active",
@@ -327,7 +329,8 @@
       "priceAmount": 14987,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "photo": "https://static.barcelo.com/content/dam/bhg/master/es/hoteles/mexico/cancun/occidental-costa-cancun/main-photos/hotel/OCCAN_VIEW_07.jpg"
     },
     {
       "id": "30",
@@ -347,7 +350,7 @@
       "oldPrice": "",
       "kids": "Condiciones para menores por confirmar",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
-      "image": "/hero.jpg",
+      "image": "https://pt.krystal-cancun.com/media/uploads/galeriahoteles/krystal-cancun-swimming-pool-1.jpg",
       "sourceOrder": 12,
       "sourcePlatform": "Tarifa informada por Traveler Club; fuente de proveedor no adjunta",
       "quoteStatus": "sheet_active",
@@ -355,7 +358,8 @@
       "priceAmount": 15174,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "photo": "https://pt.krystal-cancun.com/media/uploads/galeriahoteles/krystal-cancun-swimming-pool-1.jpg"
     },
     {
       "id": "31",
@@ -375,7 +379,7 @@
       "oldPrice": "",
       "kids": "Condiciones para menores por confirmar",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
-      "image": "/hero.jpg",
+      "image": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Tequila/Hotel/aereal-hotel-riu-tequila.jpg",
       "sourceOrder": 13,
       "sourcePlatform": "Tarifa informada por Traveler Club; fuente de proveedor no adjunta",
       "quoteStatus": "sheet_active",
@@ -383,7 +387,8 @@
       "priceAmount": 15841,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "photo": "https://www.riu.com/dam/Ficha-Hotel/Hotel-Riu-Tequila/Hotel/aereal-hotel-riu-tequila.jpg"
     },
     {
       "id": "32",
@@ -465,7 +470,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.krystalgrand-cancun.com/media/uploads/cms_apps/imagenes/inner-grand-cancun-h.jpeg",
       "sourceOrder": 34,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -476,7 +481,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.krystalgrand-cancun.com/media/uploads/cms_apps/imagenes/inner-grand-cancun-h.jpeg"
     },
     {
       "id": "35",
@@ -496,7 +501,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://cdn.oasishoteles.com/public/img/cancun/hoteles/grand-oasis-cancun/galeria/panoramic/sRiuXeopkLXAA3WsQ3DCTfGaQ7wZ0qvauyhfDnsL.jpg",
       "sourceOrder": 35,
       "sourcePlatform": "HotelDO",
       "quoteStatus": "sheet_active",
@@ -507,7 +512,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://cdn.oasishoteles.com/public/img/cancun/hoteles/grand-oasis-cancun/galeria/panoramic/sRiuXeopkLXAA3WsQ3DCTfGaQ7wZ0qvauyhfDnsL.jpg"
     },
     {
       "id": "36",
@@ -682,7 +687,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://pt.krystal-cancun.com/media/uploads/galeriahoteles/krystal-cancun-swimming-pool-1.jpg",
       "sourceOrder": 41,
       "sourcePlatform": "Bedsonline",
       "quoteStatus": "sheet_active",
@@ -693,7 +698,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://pt.krystal-cancun.com/media/uploads/galeriahoteles/krystal-cancun-swimming-pool-1.jpg"
     },
     {
       "id": "42",
@@ -713,7 +718,7 @@
       "oldPrice": "",
       "kids": "Niños: No",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Verificado el 22/12/2026. Confirmar disponibilidad, ocupación, inclusiones e impuestos antes de reservar.",
-      "image": "",
+      "image": "https://www.krystalgrand-cancun.com/media/uploads/cms_apps/imagenes/inner-grand-cancun-h.jpeg",
       "sourceOrder": 42,
       "sourcePlatform": "Bedsonline",
       "quoteStatus": "sheet_active",
@@ -724,7 +729,7 @@
       "sheetCurrency": "MXN",
       "packageType": "Solo hospedaje",
       "verifiedDate": "22/12/2026",
-      "photo": ""
+      "photo": "https://www.krystalgrand-cancun.com/media/uploads/cms_apps/imagenes/inner-grand-cancun-h.jpeg"
     },
     {
       "id": "43",
