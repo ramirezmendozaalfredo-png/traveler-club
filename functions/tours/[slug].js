@@ -54,7 +54,7 @@ function pageSlug(row, fallbackId) {
 }
 function listHtml(values) {
   return values.length ? '<ul class="checklist">' + values.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' :
-    '<p class="muted">Consulta los detalles y condiciones al solicitar tu cotización.</p>';
+    '<p class="muted">Por confirmar con el proveedor antes de reservar</p>';
 }
 const TOUR_OVERRIDES = [
   {
@@ -257,6 +257,19 @@ function render(row, id) {
   const priceDisplay = (adultPrice || childPrice) ? '<div class="price-strip">' +
     (adultPrice ? '<div class="price-main">' + esc(adultPrice) + '<small>' + (isPilot ? "precio total por adulto" : esc(unit)) + '</small></div>' : '') +
     (childPrice ? '<div class="price-child">' + esc(childPrice) + '</div>' : '') + '</div>' : '';
+  const operationalFields = [
+    ["Capacidad", ["Capacidad", "Capacidad máxima", "Cupo", "Aforo"]],
+    ["Idiomas", ["Idiomas", "Idioma", "Idioma del guía"]],
+    ["Pickup / recogida", ["Pickup", "Recogida", "Servicio de recogida", "Transporte / recogida"]],
+    ["Suplementos y cargos adicionales", ["Suplemento", "Suplementos", "Cargos adicionales", "Cuota adicional"]],
+    ["Política por mal clima", ["Política por mal clima", "Politica por mal clima", "Clima", "Weather policy"]],
+    ["Vigencia de la tarifa", ["Vigencia", "Vigente hasta", "Validez", "Vigencia de tarifa"]],
+    ["Horario", ["Horario", "Horarios", "Hora de salida", "Horario de salida"]],
+    ["Punto de encuentro", ["Punto de encuentro", "Punto de salida", "Muelle", "Meeting point"]]
+  ];
+  const operationalSection = '<section class="section"><span class="kicker">Antes de reservar</span><h2>Detalles operativos</h2><div class="panel"><ul class="checklist">' +
+    operationalFields.map(([label, keys]) => '<li><strong>' + esc(label) + ':</strong> ' + esc(pick(row, ...keys) || pendingText) + '</li>').join("") +
+    '</ul></div></section>';
   const faq = [
     ["¿Cuánto dura la experiencia?", durationLabel ? esc(durationLabel) + (isPilot ? ". El tiempo de traslado depende de la ubicación del hotel." : "") : "La duración se confirma al solicitar disponibilidad."],
     ["¿Desde dónde sale?", operation ? esc(operation) : "Confirma tu hotel o punto de encuentro para revisar la zona de operación."],
@@ -292,7 +305,7 @@ function render(row, id) {
     '<section class="hero">' + (heroPhoto ? '<img class="hero-bg" src="' + esc(heroPhoto) + '" data-fallbacks="' + esc(JSON.stringify(photos.slice(1))) + '" alt="" aria-hidden="true" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="(function(img){var list=[];try{list=JSON.parse(img.dataset.fallbacks||\'[]\')}catch(e){}var next=list.shift();if(next){img.dataset.fallbacks=JSON.stringify(list);img.src=next}else{img.remove()}})(this)">' : '') + '<div class="inner"><span class="eyebrow"><span' + tcAttr("category") + '>' + esc(category) + '</span>' + (destination ? ' · <span' + tcAttr("destination") + '>' + esc(destination) + '</span>' : '') + '</span><h1' + tcAttr("hero") + '>' + esc(heroTitle) + '</h1><p' + tcAttr("short") + '>' + esc(short) + '</p><div class="facts">' + factHtml + '</div>' +
     priceDisplay + (priceBreakdown ? '<p class="price-note"' + tcAttr("priceBreakdown") + '>' + esc(priceBreakdown) + '</p>' : '') + '<div class="hero-actions"><a class="btn primary" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">' + esc(ctaText) + ' →</a><button class="btn recommend" type="button" data-tc-recommend>Compartir</button></div><p class="affiliate-note" data-tc-affiliate-note hidden></p><div class="trust"><span>✓ Atención personalizada</span><span>✓ Confirmación antes de reservar</span></div></div></section><main><a class="back" href="/tours/">← Volver a todos los tours</a>' +
     detailSection + (gallery ? '<section class="section"><h2>Imagina tu próximo día en el Caribe</h2>' + gallery + '</section>' : '') +
-    itinerarySection + includeSection + fitSection + videoHtml + faqHtml +
+    itinerarySection + includeSection + operationalSection + fitSection + videoHtml + faqHtml +
     '<section class="cta"><div><span class="eyebrow">TRAVELER CLUB SOLUTIONS</span><h2>¿Listo para vivir esta experiencia?</h2><p>Envíanos tu fecha, hotel y número de viajeros. Te confirmamos tarifa, disponibilidad y condiciones antes de reservar.</p></div><div class="cta-actions"><a class="btn primary" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">' + esc(ctaText) + ' →</a><button class="btn recommend" type="button" data-tc-recommend>Compartir</button></div></section></main><div class="sticky"><a data-tc-quote href="' + esc(wa) + '">Cotizar' + (adultPrice ? ' · ' + esc(adultPrice) : '') + '</a><button class="btn recommend" type="button" data-tc-recommend>Compartir</button></div>' +
     tcScript +
     '<div id="tc-site-footer"></div><script src="/assets/language.js?v=20261209-13" defer></script><script src="/assets/site-footer.js" defer></script><script src="/assets/affiliate.js" defer></script></body></html>';
