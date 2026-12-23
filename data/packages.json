@@ -261,7 +261,7 @@
       "oldPrice": "",
       "kids": "Niños: Sin dato público",
       "note": "Precio total registrado en la pestaña PAQUETES del catálogo de Traveler Club. Confirmar disponibilidad, ocupación e inclusiones antes de reservar.",
-      "image": "https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&amp;w=614&amp;h=346",
+      "image": "https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&w=614&h=346",
       "sourceOrder": 12,
       "lastQuotedPrice": "$18,497.00",
       "lastQuoteDate": "09/12/2026",
@@ -271,7 +271,8 @@
       "priceAmount": 22542,
       "currency": "MXN",
       "sheetIndicator": "Activa",
-      "sheetCurrency": "MXN"
+      "sheetCurrency": "MXN",
+      "photo": "https://images.trvl-media.com/lodging/2000000/1580000/1579700/1579645/f3f2685d.jpg?impolicy=fcrop&w=614&h=346"
     },
     {
       "id": "28",
