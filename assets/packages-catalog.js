@@ -21,7 +21,7 @@
     const dateLabel=dates==="Fechas por confirmar" ? dates : "Viaje "+dates;
     const meta=[nights,people,dateLabel,"Precio total · "+currency].filter(Boolean).join(" · ");
     return '<article class="deal" data-dest="'+dest+'" data-kind="'+modality(p)+'" data-name="'+slug(p.name)+'" data-price="'+price+'">'+
-      '<div class="deal-photo"><a class="deal-photo-link" href="'+url+'" aria-label="Ver paquete '+id+'"><span>VER PAQUETE <b>↗</b></span></a><img src="'+image+'" alt="'+name+'" loading="lazy"><span class="deal-number">PAQUETE #'+id+'</span></div>'+
+      '<div class="deal-photo"><a class="deal-photo-link" href="'+url+'" aria-label="Ver paquete '+id+'"><span>VER PAQUETE <b>↗</b></span></a><img src="'+image+'" alt="'+name+'" loading="lazy" referrerpolicy="no-referrer" data-fallback="'+esc(fallback)+'"><span class="deal-number">PAQUETE #'+id+'</span></div>'+
       '<div class="deal-content"><div class="body"><div class="kicker">Paquete #'+id+' · '+esc(p.destination || "Destino por confirmar")+' · '+stars+'</div><h3>'+name+'</h3>'+
       '<p class="meta">'+meta+'</p><div class="antes">Precio total: <b>'+money(price,currency)+'</b></div>'+
       '<p class="nota">Precio de la pestaña PAQUETES. Confirma disponibilidad e inclusiones.</p></div>'+
