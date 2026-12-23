@@ -11,8 +11,7 @@
   const render = p => {
     const id=esc(p.id), name=esc(p.name), dest=destination(p), price=Number(p.priceAmount || 0);
     const url="/paquetes/"+encodeURIComponent(p.slug)+"/";
-    const image=esc(p.image || "/hero.jpg");
-    const fallback=String(p.id)==="29" ? "https://images.trvl-media.com/lodging/1000000/200000/197400/197382/ee15afce.jpg?impolicy=resizecrop&ra=fit&rw=800" : ["20","25","30","41"].includes(String(p.id)) ? "https://cdn.prod.website-files.com/67eecfbf00f0cadd257cba78/67eecfbf00f0cadd257cc2a6_Hero-Wide-CUN-Silver-Krystal-Cancun.jpg" : "";
+    const image=esc(p.image || "");
     const dates=esc(p.dates || "Fechas por confirmar");
     const nights=esc(p.nights || "");
     const stars=esc(p.stars || "Hotel");
@@ -21,7 +20,7 @@
     const dateLabel=dates==="Fechas por confirmar" ? dates : "Viaje "+dates;
     const meta=[nights,people,dateLabel,"Precio total · "+currency].filter(Boolean).join(" · ");
     return '<article class="deal" data-dest="'+dest+'" data-kind="'+modality(p)+'" data-name="'+slug(p.name)+'" data-price="'+price+'">'+
-      '<div class="deal-photo"><a class="deal-photo-link" href="'+url+'" aria-label="Ver paquete '+id+'"><span>VER PAQUETE <b>↗</b></span></a><img src="'+image+'" alt="'+name+'" loading="lazy" referrerpolicy="no-referrer" data-fallback="'+esc(fallback)+'"><span class="deal-number">PAQUETE #'+id+'</span></div>'+
+      '<div class="deal-photo"><a class="deal-photo-link" href="'+url+'" aria-label="Ver paquete '+id+'"><span>VER PAQUETE <b>↗</b></span></a><img src="'+image+'" alt="'+name+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'"><span class="deal-number">PAQUETE #'+id+'</span></div>'+
       '<div class="deal-content"><div class="body"><div class="kicker">Paquete #'+id+' · '+esc(p.destination || "Destino por confirmar")+' · '+stars+'</div><h3>'+name+'</h3>'+
       '<p class="meta">'+meta+'</p><div class="antes">Precio total: <b>'+money(price,currency)+'</b></div>'+
       '<p class="nota">Precio de la pestaña PAQUETES. Confirma disponibilidad e inclusiones.</p></div>'+
@@ -40,7 +39,6 @@
       packages.sort((a,b)=>Number(a.id)-Number(b.id));
       if(packages.length!==37)throw new Error("El catálogo debe contener exactamente 37 paquetes activos.");
       root.innerHTML=packages.map(render).join("");
-      root.querySelectorAll(".deal-photo img[data-fallback]").forEach(img=>img.addEventListener("error",()=>{const next=img.dataset.fallback;if(next && img.src!==next){img.dataset.fallback="";img.src=next;}else{img.style.visibility="hidden";}}, {once:true}));
       const count=document.getElementById("count");
       const apply=()=>{
         const d=document.getElementById("destination")?.value || "all";
