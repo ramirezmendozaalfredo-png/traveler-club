@@ -94,7 +94,11 @@ function tcTourDefaults(row) {
     else if (/garrafon/.test(n)) pair = [photos.garrafon, photos.isla];
     else if (/delfin|dolphin|tiburon ballena|ballena|snorkel|buceo|arrecife|cozumel|el cielo|holbox|contoy|sian ka.?an|isla mujeres|catamaran|catamaran|yate|velero|lancha|barco|navegacion/.test(n)) pair = [photos.isla, photos.cancun];
     const searchTerm = [name, destination || "Cancún y Riviera Maya", "experiencia tour"].filter(Boolean).join(" ");
-    return { primary: pair[0], secondary: pair[1], video: "https://www.youtube.com/results?search_query=" + encodeURIComponent(searchTerm) };
+    let video = "https://www.youtube.com/results?search_query=" + encodeURIComponent(searchTerm);
+    if (/chichen|chichen itza|chichenitza/.test(n)) video = "https://www.youtube.com/watch?v=I7DQpY_X0LE";
+    else if (/tulum/.test(n)) video = "https://www.youtube.com/watch?v=3i29qrnYTPI";
+    else if (/cenote|cenotes/.test(n)) video = "https://www.youtube.com/watch?v=Y3DX49-EcAQ";
+    return { primary: pair[0], secondary: pair[1], video };
   })();
   const defaults = {
     "Foto principal": visual.primary,
