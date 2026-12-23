@@ -117,87 +117,13 @@ function applyTourOverrides(row) {
 
 
 function tcTourDefaults(row) {
-  const name = String(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "").trim();
-  const category = String(row.categoria || row.Categoría || row.Categoria || "").trim();
-  const destination = String(row["Destino / zona"] || row.Destino || row.Zona || "").trim();
-  const n = (name + " " + category).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  let type = "experiencia";
-  if (/clearboat|barco transparente|lancha transparente/.test(n)) type = "clearboat";
-  else if (/delfin|dolphin|manati|lobo marino|sea lion/.test(n)) type = "vida marina";
-  else if (/chichen|ek balam|coba|tulum|ruinas|zona arqueologica|maya/.test(n)) type = "arqueologia maya";
-  else if (/cenote|snorkel|buceo|submarin|arrecife|yal ku/.test(n)) type = "naturaleza y agua";
-  else if (/catamaran|velero|yate|sailing|sunset|columbus|pleasure/.test(n)) type = "navegacion";
-  else if (/coco bongo|fiesta|nightclub|show|espectaculo/.test(n)) type = "entretenimiento";
-  else if (/atv|cuatrimoto|jungle tour|zipline|tirolesa|aventura/.test(n)) type = "aventura";
-  else if (/holbox|contoy|sian ka.?an|isla mujeres|cozumel/.test(n)) type = "isla y naturaleza";
-  const place = destination || "Cancún y Riviera Maya";
-  const headline = {
-    clearboat: "Descubre el Caribe desde una embarcación transparente",
-    "vida marina": "Vive un encuentro con la vida marina del Caribe",
-    "arqueologia maya": "Explora la historia y el legado de la cultura maya",
-    "naturaleza y agua": "Conecta con los paisajes naturales del Caribe mexicano",
-    navegacion: "Disfruta el Caribe desde el mar",
-    entretenimiento: "Añade una noche de entretenimiento a tu viaje",
-    aventura: "Prepárate para una experiencia llena de aventura",
-    "isla y naturaleza": "Descubre paisajes y rincones del Caribe mexicano",
-    experiencia: "Descubre una experiencia en el Caribe mexicano"
-  }[type];
-  const short = name + " es una experiencia de " + type + (destination ? " en " + destination : " en " + place) + ". Consulta con Traveler Club los detalles, horarios, disponibilidad y condiciones vigentes del proveedor antes de reservar.";
-  const full = "Conoce " + name + " en " + place + ". " + headline + ". La experiencia, sus actividades, duración, servicios incluidos, restricciones y operación pueden variar según el proveedor y la fecha. Solicita a Traveler Club la información vigente y confirma todos los detalles antes de realizar tu reserva.";
-  const seoTitle = name + " | " + type + " en " + place + " | Traveler Club";
-  const seoDescription = "Conoce " + name + (destination ? " en " + destination : " en Cancún y Riviera Maya") + ". Solicita información, disponibilidad y cotización personalizada con Traveler Club.";
-  // Fotografías editoriales de respaldo por destino/actividad. Se usan solo cuando la hoja no aporta una foto.
-  const visual = (() => {
-    const photos = {
-      chichen: "https://upload.wikimedia.org/wikipedia/commons/d/d4/El_Castillo%2C_Chichen_Itza.jpg",
-      tulum: "https://upload.wikimedia.org/wikipedia/commons/0/05/Tulum-ruins.jpg",
-      cenote: "https://upload.wikimedia.org/wikipedia/commons/7/78/Cenote_Zacil-Ha.jpg",
-      garrafon: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Panorama_del_parque_Garraf%C3%B3n_visto_desde_afuera._Isla_Mujeres%2C_Quintana_Roo._M%C3%A9xico._01.JPG",
-      isla: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Isla_Mujeres_Beach.jpg",
-      cancun: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cancun_beach.jpg",
-      dolphin: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Cozumel_Delphin.JPG",
-      whale: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Whale_shark_at_Isla_Mujeres.jpg",
-      boat: "https://upload.wikimedia.org/wikipedia/commons/a/ae/My_Boat_for_the_trip_to_Isla_Contoy_-_Bombola_at_Isla_Mujeres_QR_2020.jpg",
-      sian: "https://upload.wikimedia.org/wikipedia/commons/b/be/M%C3%A9xico_-_Sian_Ka%27an%2C_Mangles_2.JPG",
-      coco: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Coco_Bongo_Canc%C3%BAn_%285544194170%29.jpg"
-    };
-    let pair = [photos.cancun, photos.isla];
-    if (/chichen|chichen itza|chichenitza|ek balam|coba|maya|zona arqueologica|ruinas/.test(n)) pair = [photos.chichen, photos.tulum];
-    else if (/tulum/.test(n)) pair = [photos.tulum, photos.chichen];
-    else if (/cenote|cenotes|caverna|rio subterraneo|rio secreto/.test(n)) pair = [photos.cenote, photos.tulum];
-    else if (/garrafon/.test(n)) pair = [photos.garrafon, photos.isla];
-    else if (/coco bongo|nightclub|discoteca|show nocturno/.test(n)) pair = [photos.coco, photos.cancun];
-    else if (/tiburon ballena|ballena/.test(n)) pair = [photos.whale, photos.isla];
-    else if (/delfin|dolphin|manati|lobo marino/.test(n)) pair = [photos.dolphin, photos.isla];
-    else if (/sian ka.?an/.test(n)) pair = [photos.sian, photos.boat];
-    else if (/atv|cuatrimoto|zipline|tirolesa|aventura/.test(n)) pair = [photos.garrafon, photos.cenote];
-    else if (/holbox|contoy|cozumel|el cielo|catamaran|yate|velero|lancha|barco|navegacion|isla mujeres|snorkel|buceo|arrecife/.test(n)) pair = [photos.boat, photos.isla];
-    else if (/cultural|historia|arqueologia/.test(n)) pair = [photos.chichen, photos.tulum];
-    const searchTerm = [name, destination || "Cancún y Riviera Maya", "experiencia tour"].filter(Boolean).join(" ");
-    let video = "https://www.youtube.com/results?search_query=" + encodeURIComponent(searchTerm);
-    if (/chichen|chichen itza|chichenitza/.test(n)) video = "https://www.youtube.com/watch?v=I7DQpY_X0LE";
-    else if (/tulum/.test(n)) video = "https://www.youtube.com/watch?v=3i29qrnYTPI";
-    else if (/cenote|cenotes/.test(n)) video = "https://www.youtube.com/watch?v=Y3DX49-EcAQ";
-    return { primary: pair[0], secondary: pair[1], video };
-  })();
-  const defaults = {
-    "Foto principal": visual.primary,
-    "Foto secundaria": visual.secondary,
-    "Foto terciaria": visual.primary,
-    "Foto de respaldo": visual.primary,
-    "Video (enlace)": visual.video,
-    "Titular de beneficio": headline,
-    "Descripción corta para vendedores": short,
-    "Descripción corta": short,
-    "Descripción completa": full,
-    "Título SEO": seoTitle,
-    "Descripción SEO": seoDescription,
-    "CTA principal": "Cotizar " + name + " por WhatsApp"
-  };
   const out = { ...row };
-  for (const [key, value] of Object.entries(defaults)) {
-    if (!String(out[key] || "").trim()) out[key] = value;
+  const pending = "Por confirmar con el proveedor antes de reservar";
+  for (const [key, value] of Object.entries(out)) {
+    if (/nota.*intern|intern.*nota|uso interno|observaciones internas|comentario interno/i.test(key)) { delete out[key]; continue; }
+    if (typeof value === "string" && /por confirmar|pendiente de confirmar|por definir|\\btbd\\b/i.test(value)) out[key] = pending;
   }
+  // No generar fotografías, videos ni afirmaciones comerciales por palabras clave.
   return out;
 }
 
@@ -205,14 +131,14 @@ function render(row, id) {
   const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || "Experiencia en el Caribe Mexicano";
   const category = pick(row, "Categoría", "Categoria", "categoría") || "Experiencias";
   const destination = pick(row, "Destino / zona", "Destino", "Ubicación");
-  const short = pick(row, "Descripción corta para vendedores", "Descripción corta", "Descripción") ||
-    "Descubre esta experiencia del Caribe Mexicano con atención personalizada de Traveler Club.";
-  const full = pick(row, "Descripción completa", "Descripción larga", "Itinerario", "Detalle del tour");
-  const duration = pick(row, "Duración", "Duracion", "Duración del tour");
+  const pendingText = "Por confirmar con el proveedor antes de reservar";
+  const short = pick(row, "Descripción corta para vendedores", "Descripción corta", "Descripción") || pendingText;
+  const full = pick(row, "Descripción completa", "Descripción larga", "Itinerario", "Detalle del tour") || pendingText;
+  const duration = pick(row, "Duración", "Duracion", "Duración del tour") || pendingText;
   const adult = pick(row, "Precio público adulto", "Precio adulto", "Precio");
   const child = pick(row, "Precio público niño", "Precio niño", "Precio menor");
-  const currency = pick(row, "Moneda", "Divisa") || "USD";
-  const unit = pick(row, "Unidad de cobro", "Unidad") || "por persona";
+  const currency = pick(row, "Moneda", "Divisa");
+  const unit = pick(row, "Unidad de cobro", "Unidad") || pendingText;
   // Recupera fotografías desde cualquier columna cuyo encabezado identifique una imagen.
   // Así el generador no depende de que la hoja use un único nombre exacto para la columna.
   const photoHeader = /(foto|fotograf|imagen|image|photo|galer[ií]a)/i;
@@ -258,14 +184,13 @@ function render(row, id) {
   const ctaText = pick(row, "CTA principal", "CTA", "Llamado a la acción") || "Cotizar por WhatsApp";
   const heroTitle = isPilot ? "Descubre un cenote maya, observa tortugas en Akumal y relájate frente al Caribe." :
     (pick(row, "Titular de beneficio", "Titular comercial", "Titular para landing", "Beneficio principal") || name);
-  const cancellationPolicy = pick(row, "Política de cancelación", "Politica de cancelacion", "Condiciones de cancelación", "Condiciones de cancelacion") ||
-    "Las condiciones de cambios, cancelación y reembolso dependen del operador. Solicita la política específica por escrito antes de realizar el pago.";
+  const cancellationPolicy = pick(row, "Política de cancelación", "Politica de cancelacion", "Condiciones de cancelación", "Condiciones de cancelacion") || pendingText;
   const priceBreakdown = isPilot
     ? "Adulto: US$179 total (US$169 + cuota US$10). Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10). La cuota de US$10 por persona se entrega directamente al operador."
     : pick(row, "Desglose de precio", "Notas de precio", "Cuota adicional", "Condiciones de precio");
-  const age = isPilot ? "Edad mínima: 6 años · Altura mínima: 120 cm" : pick(row, "Edad mínima", "Edad", "Restricción de edad");
+  const age = isPilot ? "Edad mínima: 6 años · Altura mínima: 120 cm" : (pick(row, "Edad mínima", "Edad", "Restricción de edad") || pendingText);
   const operation = isPilot ? "Salidas desde Cancún y Riviera Maya. El punto y horario de recogida se confirman según el hotel." :
-    pick(row, "Zona de operación", "Punto de salida", "Salida", "Punto de encuentro");
+    (pick(row, "Zona de operación", "Punto de salida", "Salida", "Punto de encuentro") || pendingText);
   const durationLabel = isPilot ? "4½ horas de actividades + traslados" : duration;
   const fitYes = isPilot ? "Te gusta nadar, descubrir paisajes naturales, practicar snorkel y combinar aventura con descanso en la playa." : pick(row, "Ideal para", "Para quién es", "Perfil ideal");
   const fitNo = isPilot ? "No es la mejor opción para personas con movilidad reducida o que no se sientan cómodas en el agua. Consulta condiciones de salud y seguridad con el operador." : pick(row, "No recomendado para", "No es para", "Restricciones");
@@ -303,8 +228,8 @@ function render(row, id) {
     );
   }
   const heroPhoto = photos[0] || "";
-  const adultPrice = isPilot ? "US$179 total" : (adult ? currency + " " + adult + " " + unit : "");
-  const childPrice = isPilot ? "US$159 total" : (child ? "Niño: " + currency + " " + child + " " + unit : "");
+  const adultPrice = isPilot ? "US$179 total" : (adult ? (currency ? currency + " " : "") + adult + " · " + unit : pendingText);
+  const childPrice = isPilot ? "US$159 total" : (child ? "Niño: " + (currency ? currency + " " : "") + child + " · " + unit : "");
   const canonical = BASE + "/tours/" + pageSlug(row, id) + "/";
   const waText = "Hola Traveler Club, quiero información y cotizar " + name +
     (destination ? " en " + destination : "") + ". Fecha: ____. Adultos: ____. Niños: ____. Hotel: ____.";
