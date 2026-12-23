@@ -101,7 +101,7 @@ const TOUR_OVERRIDES = [
   }
 ];
 function applyTourOverrides(row) {
-  const name = String(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const name = tcNorm(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "");
   const override = TOUR_OVERRIDES.find(item => item.match(name));
   if (!override) return row;
   const next = { ...row };
@@ -329,7 +329,7 @@ function render(row, id) {
 }
 export async function onRequestGet(context) {
   const { env, params } = context;
-  const requested = clean(params?.slug);
+  const requested = slug(clean(params?.slug));
   // El piloto tiene una landing estática editorial. Evita que el renderizador D1
   // intercepte esta URL y muestre la plantilla antigua; deja pasar al asset de Pages.
   if (!requested || requested === "index" || requested === "index.html" || requested === "turtle-cenotes" || requested === "cenote-turtles-beach-club" || requested === "cenote-turtles-beach-club-v2") return context.next();
@@ -340,7 +340,7 @@ export async function onRequestGet(context) {
       const row = tcTourDefaults(applyTourOverrides(JSON.parse(item.row_json || "{}")));
       const id = clean(item.id);
       const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || id;
-      return { row, id, key: pageSlug(row, id), nameKey: slug(name) };
+      const rowId = pick(row, "ID interno", "ID") || id;\n      const keys = new Set([pageSlug(row, id), slug(name) + "-" + slug(rowId), slug(name)]);\n      return { row, id, key: pageSlug(row, id), keys, nameKey: slug(name) };
     }).filter(item => isPublishable(item.row));
     // Acepta tanto la URL oficial con ID como la URL corta que ya se compartió para el piloto.
     const exactMatch = entries.find(item => item.key === requested);
@@ -348,7 +348,7 @@ export async function onRequestGet(context) {
     const match = exactMatch || (aliasMatches.length === 1 ? aliasMatches[0] : null);
     if (!match) return new Response("Experiencia no encontrada.", { status: 404 });
     return new Response(render(match.row, match.id), {
-      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=900", "X-Robots-Tag": "index, follow" }
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store, no-cache, max-age=0, must-revalidate", "CDN-Cache-Control": "no-store", "Cloudflare-CDN-Cache-Control": "no-store", "X-Robots-Tag": "index, follow" }
     });
   } catch (error) {
     console.error("Landing render error:", error);
