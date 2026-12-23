@@ -56,6 +56,61 @@ function listHtml(values) {
   return values.length ? '<ul class="checklist">' + values.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' :
     '<p class="muted">Consulta los detalles y condiciones al solicitar tu cotización.</p>';
 }
+const TOUR_OVERRIDES = [
+  {
+    match: name => name.includes("clearboat bajo el mar de cozumel"),
+    fields: {
+      "Foto principal": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-1.jpg?resize=1200%2C800",
+      "Foto secundaria": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Bajo-el-mar-de-Cozumel-image-2-rotated.jpg?resize=1200%2C800",
+      "Video (enlace)": "https://www.youtube.com/watch?v=YgZAT3QGGhE",
+      "Titular de beneficio": "Descubre el mundo submarino de Cozumel a bordo de una embarcación transparente",
+      "Descripción corta para vendedores": "Navega en una embarcación transparente por la costa de Cozumel y contempla barcos hundidos, corales y peces tropicales. El recorrido incluye una parada para snorkel en los arrecifes artificiales Lego.",
+      "Descripción completa": "Una experiencia para descubrir Cozumel desde una embarcación totalmente transparente. Durante el recorrido podrás observar barcos hundidos, corales y peces tropicales; al final, la ruta se dirige a los arrecifes artificiales Lego, donde se realiza una parada para practicar snorkel. La operación, horarios y condiciones se confirman con el proveedor.",
+      "Título SEO": "Clearboat Bajo el Mar de Cozumel | Lancha transparente y snorkel",
+      "Descripción SEO": "Descubre el fondo marino de Cozumel en el Clearboat Bajo el Mar: navegación en embarcación transparente y parada de snorkel en los arrecifes Lego. Cotiza con Traveler Club.",
+      "CTA principal": "Cotizar Clearboat en Cozumel"
+    }
+  },
+  {
+    match: name => name.includes("clearboat colores de cancun") || name.includes("clearboat colores de cancún"),
+    fields: {
+      "Foto principal": "https://envatours.com/wp-content/uploads/sites/7859/2025/05/Colores-de-Cancun-image-1.jpg?resize=1200%2C800",
+      "Video (enlace)": "https://www.youtube.com/watch?v=IPqnLsNVwI0",
+      "Titular de beneficio": "Explora la Laguna Nichupté y el Caribe desde un barco 100% transparente",
+      "Descripción corta para vendedores": "Navega desde la Laguna Nichupté hacia el mar Caribe en una embarcación transparente. Durante el recorrido podrás observar manglares y vida marina, como peces, tortugas y otras especies.",
+      "Descripción completa": "Vive Cancún desde una embarcación 100% transparente. El recorrido comienza en la Laguna Nichupté, una reserva natural rodeada de manglares, y continúa hacia el mar Caribe y un arrecife. La experiencia permite apreciar el paisaje y observar la vida marina bajo la embarcación. El avistamiento de fauna no está garantizado y la operación depende de las condiciones del mar.",
+      "Título SEO": "Clearboat Colores de Cancún | Paseo en barco transparente",
+      "Descripción SEO": "Recorre la Laguna Nichupté y el mar Caribe en el Clearboat Colores de Cancún. Observa manglares y vida marina desde una embarcación transparente. Solicita tu cotización.",
+      "CTA principal": "Cotizar Clearboat en Cancún"
+    }
+  },
+  {
+    match: name => name.includes("clearboat tour la isla") || name.includes("clearboat la isla"),
+    fields: {
+      "Foto principal": "https://static.wixstatic.com/media/8aa7ef_3259e984d817415c820ffc24326e7802~mv2.jpeg",
+      "Foto secundaria": "https://static.wixstatic.com/media/8aa7ef_f5cbbe69074e42548ce26f389dec6808~mv2.jpeg",
+      "Video (enlace)": "https://www.youtube.com/watch?v=XEEZYXYj6W0",
+      "Titular de beneficio": "Descubre los arrecifes y la vida marina de Isla Mujeres desde una lancha transparente",
+      "Descripción corta para vendedores": "Recorre las aguas de Isla Mujeres a bordo de una embarcación transparente y observa la vida marina y los arrecifes La Cadenita y El Farito. La ficha del operador también describe una parada fotográfica en Playa Norte; confirma el itinerario vigente al reservar.",
+      "Descripción completa": "Conoce Isla Mujeres desde una embarcación transparente que permite observar el mundo submarino sin necesidad de sumergirte. La experiencia descrita por el operador incluye navegación para observar peces y corales en los arrecifes La Cadenita y El Farito. Algunos itinerarios del operador incluyen una parada en Playa Norte; confirma con Traveler Club el recorrido, duración y servicios vigentes antes de reservar.",
+      "Título SEO": "Clearboat Tour La Isla en Isla Mujeres | Lancha transparente",
+      "Descripción SEO": "Explora las aguas de Isla Mujeres en el Clearboat Tour La Isla. Observa peces y corales desde una lancha transparente y solicita información con Traveler Club.",
+      "CTA principal": "Cotizar Clearboat en Isla Mujeres"
+    }
+  }
+];
+function applyTourOverrides(row) {
+  const name = String(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const override = TOUR_OVERRIDES.find(item => item.match(name));
+  if (!override) return row;
+  const next = { ...row };
+  for (const [key, value] of Object.entries(override.fields)) {
+    if (value || !String(next[key] || "").trim()) next[key] = value;
+  }
+  return next;
+}
+
+
 function render(row, id) {
   const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || "Experiencia en el Caribe Mexicano";
   const category = pick(row, "Categoría", "Categoria", "categoría") || "Experiencias";
@@ -203,7 +258,7 @@ function render(row, id) {
     'main{max-width:1120px;margin:0 auto;padding:34px 22px 75px}.back{display:inline-block;margin:0 0 22px;color:var(--navy);font-size:13px;font-weight:800;text-decoration:none}.section{margin:0 0 48px}.section h2{font-size:clamp(25px,3.5vw,36px);line-height:1.15;color:var(--navy);margin:8px 0 12px}.section h3{color:var(--navy);font-size:18px;margin:20px 0 10px}.section p,.muted{font-size:15px;line-height:1.75;color:#536779;white-space:pre-line}.lead{max-width:850px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}.gallery img{width:100%;height:230px;object-fit:cover;border-radius:13px}.included{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.story-grid,.fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.story-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px}.story-card .step{color:#d77d2d;font-size:12px;font-weight:900;letter-spacing:1px}.story-card p{font-size:14px;line-height:1.6;color:#536779}.fit-grid{grid-template-columns:repeat(2,1fr)}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px;box-shadow:0 5px 18px #17334d0b}.checklist{list-style:none;padding:0;margin:14px 0;display:grid;gap:11px}.checklist li{position:relative;padding-left:27px;font-size:14px;line-height:1.5;color:#536779}.checklist li:before{content:"✓";position:absolute;left:0;color:#159d59;font-weight:900;font-size:17px}.notice{background:#fff7eb;border:1px solid #f3dfc3;border-radius:12px;padding:16px;color:#74522c;font-size:13px;line-height:1.6;margin-top:16px}.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:9px 0}.faq summary{font-weight:800;color:var(--navy);cursor:pointer}.faq details p{font-size:14px;line-height:1.65;color:var(--muted);margin:12px 0 0}.cta{background:linear-gradient(120deg,#123653,#28627a);border-radius:17px;padding:34px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta h2{color:#fff;margin:0 0 9px}.cta p{color:#e4edf3;line-height:1.55;margin:0;max-width:620px;font-size:14px}footer{background:var(--navy);color:#dce5ed;text-align:center;padding:28px 20px;font-size:13px}footer a{color:#fff;font-weight:700;text-decoration:none}.sticky{display:none}' +
     '@media(max-width:760px){.hero{min-height:560px;padding:52px 6%}.hero p{font-size:16px}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:155px}.included{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr}.fit-grid{grid-template-columns:1fr}.cta{flex-direction:column;align-items:flex-start}.cta .btn{width:100%}}@media(max-width:520px){body{padding-bottom:65px}header{padding:10px 5%;flex-direction:column;gap:9px}.nav{justify-content:center;gap:14px}.hero{min-height:570px}.hero h1{font-size:42px}main{padding:25px 15px 55px}.panel{padding:19px}.gallery{gap:8px}.gallery img{height:125px}.cta{padding:25px}.cta-actions .btn{flex:1}.sticky{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;padding:9px 12px;box-shadow:0 -4px 18px #17334d20;gap:8px}.sticky a{width:50%;background:#19b963;color:#fff;text-align:center;border-radius:9px;padding:14px;font-weight:900;text-decoration:none;font-size:14px}}' +
     '</style></head><body><header><a class="logo" href="/"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions"></a><nav class="nav"><a href="/">Inicio</a><a href="/tours/">Todos los tours</a><a href="/riviera-maya/">Riviera Maya</a><a href="/#contacto">Contacto</a></nav><div class="header-actions"><a class="header-quote" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">' + esc(ctaText) + '</a><button class="header-recommend" type="button" data-tc-recommend>Compartir</button></div></header>' +
-    '<section class="hero">' + (heroPhoto ? '<img class="hero-bg" src="' + esc(heroPhoto) + '" alt="" aria-hidden="true" fetchpriority="high" decoding="async" onerror="this.remove()">' : '') + '<div class="inner"><span class="eyebrow"><span' + tcAttr("category") + '>' + esc(category) + '</span>' + (destination ? ' · <span' + tcAttr("destination") + '>' + esc(destination) + '</span>' : '') + '</span><h1' + tcAttr("hero") + '>' + esc(heroTitle) + '</h1><p' + tcAttr("short") + '>' + esc(short) + '</p><div class="facts">' + factHtml + '</div>' +
+    '<section class="hero">' + (heroPhoto ? '<img class="hero-bg" src="' + esc(heroPhoto) + '" alt="" aria-hidden="true" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<div class="inner"><span class="eyebrow"><span' + tcAttr("category") + '>' + esc(category) + '</span>' + (destination ? ' · <span' + tcAttr("destination") + '>' + esc(destination) + '</span>' : '') + '</span><h1' + tcAttr("hero") + '>' + esc(heroTitle) + '</h1><p' + tcAttr("short") + '>' + esc(short) + '</p><div class="facts">' + factHtml + '</div>' +
     priceDisplay + (priceBreakdown ? '<p class="price-note"' + tcAttr("priceBreakdown") + '>' + esc(priceBreakdown) + '</p>' : '') + '<div class="hero-actions"><a class="btn primary" data-tc-quote href="' + esc(wa) + '" target="_blank" rel="noopener">' + esc(ctaText) + ' →</a><button class="btn recommend" type="button" data-tc-recommend>Compartir</button></div><p class="affiliate-note" data-tc-affiliate-note hidden></p><div class="trust"><span>✓ Atención personalizada</span><span>✓ Confirmación antes de reservar</span></div></div></section><main><a class="back" href="/tours/">← Volver a todos los tours</a>' +
     detailSection + (gallery ? '<section class="section"><h2>Imagina tu próximo día en el Caribe</h2>' + gallery + '</section>' : '') +
     itinerarySection + includeSection + fitSection + videoHtml + faqHtml +
@@ -221,7 +276,7 @@ export async function onRequestGet(context) {
   try {
     const result = await env.DB.prepare("SELECT id, row_json FROM tours WHERE active = 1").all();
     const entries = (result.results || []).map(item => {
-      const row = JSON.parse(item.row_json || "{}");
+      const row = applyTourOverrides(JSON.parse(item.row_json || "{}"));
       const id = clean(item.id);
       const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || id;
       return { row, id, key: pageSlug(row, id), nameKey: slug(name) };
