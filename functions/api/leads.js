@@ -19,7 +19,15 @@ export async function onRequestPost({ request, env }) {
 
   let body;
   try {
+    const contentType = request.headers.get("Content-Type") || "";
+  if (contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data")) {
+    const formData = await request.formData();
+    body = Object.fromEntries(formData.entries());
+    body.privacy_consent = body.privacy_consent === "true" || body.privacy_consent === "on";
+    body.whatsapp_consent = body.whatsapp_consent === "true" || body.whatsapp_consent === "on";
+  } else {
     body = await request.json();
+  }
   } catch {
     return json({ error: "Solicitud inválida." }, 400);
   }
@@ -56,7 +64,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "La fecha de regreso no puede ser anterior a la fecha de inicio." }, 400);
   }
 
-  if (body.privacy_consent !== true) {
+  if (!(body.privacy_consent === true || body.privacy_consent === "true")) {
     return json({ error: "Necesitamos tu aceptación del aviso de privacidad para atender la solicitud." }, 400);
   }
 
@@ -157,12 +165,12 @@ export async function onRequestPost({ request, env }) {
 
   // Apps Script se encarga de las notificaciones de correo.
   // El éxito y el folio se devuelven únicamente tras la confirmación de Sheets.
-  return json({
-    ok: true,
-    id,
-    folio: sheetsResult.folio,
-    duplicate: sheetsResult.duplicate === true
-  }, 201);
+  const confirmation = { ok: true, id, folio: sheetsResult.folio, duplicate: sheetsResult.duplicate === true };
+  if (contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data")) {
+    const safeFolio = String(sheetsResult.folio).replace(/[&<>]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[char]);
+    return new Response(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solicitud registrada | Traveler Club</title><body style="font-family:Arial,sans-serif;max-width:680px;margin:48px auto;padding:20px;color:#263445"><h1>¡Solicitud registrada!</h1><p>Tu solicitud quedó guardada correctamente en Traveler Club Solutions.</p><p><strong>Folio de confirmación: ${safeFolio}</strong></p><p>Medio preferido: ${preferredContactMethod}</p><p><a href="/cotizar/">Regresar a cotizar</a></p></body></html>`, { status: 201, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  return json(confirmation, 201);
 }
 
 function clean(value, max) {
