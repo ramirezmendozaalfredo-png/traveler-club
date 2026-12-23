@@ -43,7 +43,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const email = body.email.trim().toLowerCase();
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) {
     return json({ error: "Revisa el correo electrónico." }, 400);
   }
 
@@ -167,7 +167,7 @@ export async function onRequestPost({ request, env }) {
 
 function clean(value, max) {
   return String(value)
-    .replace(/[\\u0000-\\u001f\\u007f]/g, " ")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
     .trim()
     .slice(0, max);
 }
