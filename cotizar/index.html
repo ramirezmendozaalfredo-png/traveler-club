@@ -31,14 +31,14 @@ form{background:#fff;padding:32px;border-radius:18px;box-shadow:0 8px 30px rgba(
 
 </style>
 </head>
-<body>
+<body data-build="tc-20261222-submit-fallback-1">
 <header>
  <a class="brand" href="/" style="text-decoration:none"><img src="/traveler-club-solutions.png" alt="Traveler Club Solutions"></a>
  <a class="back" href="/">← Página principal</a>
 </header>
 <main>
  <div class="intro"><div class="eyebrow">Traveler Club Solutions · Agencia de viajes</div><h1>Cotiza tu viaje en Cancún, Riviera Maya y el mundo</h1><p>Comparte los detalles de tu viaje. Revisaremos opciones de hoteles, paquetes vacacionales, tours, traslados, cruceros y experiencias para preparar una propuesta de acuerdo con tus necesidades.</p></div>
- <form id="leadForm">
+ <form id="leadForm" method="post" action="/api/leads">
   <div style="position:absolute;left:-10000px" aria-hidden="true"><label for="website">No llenar</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
   <div class="grid">
    <div class="field"><label for="nombre">Nombre completo *</label><input id="nombre" name="nombre" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></div>
@@ -52,17 +52,18 @@ form{background:#fff;padding:32px;border-radius:18px;box-shadow:0 8px 30px rgba(
    <div class="field full"><label for="mensaje">Presupuesto aproximado (opcional)</label><textarea id="mensaje" name="mensaje" maxlength="1500" placeholder="Indica tu presupuesto aproximado y la moneda (MXN, USD, etc.)."></textarea></div>
   </div>
   <div class="checks">
-   <label class="check"><input type="checkbox" id="privacidad" required><span>He leído y acepto el tratamiento de mis datos personales para atender esta solicitud. *</span></label>
-   <label class="check"><input type="checkbox" id="waConsent"><span>Autorizo que Traveler Club Solutions me contacte por WhatsApp respecto a esta solicitud. (Opcional)</span></label>
+   <label class="check"><input type="checkbox" id="privacidad" name="privacy_consent" value="true" required><span>He leído y acepto el tratamiento de mis datos personales para atender esta solicitud. *</span></label>
+   <label class="check"><input type="checkbox" id="waConsent" name="whatsapp_consent" value="true"><span>Autorizo que Traveler Club Solutions me contacte por WhatsApp respecto a esta solicitud. (Opcional)</span></label>
   </div>
   <button class="submit" type="submit">Enviar solicitud de cotización</button>
   <p class="note">Al enviar, tu solicitud quedará registrada y recibirás un folio de confirmación. Después podrás compartirla por WhatsApp si así lo deseas; no es necesario abrir WhatsApp para completar el envío.</p>
   <div class="status" id="status" role="status"></div>
  </form>
 </main>
+<p id="tc-build-marker" style="text-align:center;font-size:11px;color:#778394;margin:8px 0" data-build="tc-20261222-submit-fallback-1">Versión: tc-20261222-submit-fallback-1</p>
 <div id="tc-site-footer"></div><script src="/assets/site-footer.js" defer></script>
 <script>
-const form=document.getElementById('leadForm'), start=document.getElementById('inicio'), end=document.getElementById('fin'), statusBox=document.getElementById('status'), submitButton=form.querySelector('button[type="submit"]);
+const form=document.getElementById('leadForm'), start=document.getElementById('inicio'), end=document.getElementById('fin'), statusBox=document.getElementById('status'), submitButton=form.querySelector('button[type="submit"]');
 // El almacenamiento local puede estar bloqueado por la configuración de privacidad.
 // Su fallo nunca debe impedir que el formulario intercepte el envío.
 const safeStorage={
