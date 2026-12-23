@@ -111,6 +111,53 @@ function applyTourOverrides(row) {
 }
 
 
+
+function tcTourDefaults(row) {
+  const name = String(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "").trim();
+  const category = String(row.categoria || row.Categoría || row.Categoria || "").trim();
+  const destination = String(row["Destino / zona"] || row.Destino || row.Zona || "").trim();
+  const n = (name + " " + category + " " + destination).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  let type = "experiencia";
+  if (/clearboat|barco transparente|lancha transparente/.test(n)) type = "clearboat";
+  else if (/delfin|dolphin|manati|lobo marino|sea lion/.test(n)) type = "vida marina";
+  else if (/chichen|ek balam|coba|tulum|ruinas|zona arqueologica|maya/.test(n)) type = "arqueologia maya";
+  else if (/cenote|snorkel|buceo|submarin|arrecife|yal ku/.test(n)) type = "naturaleza y agua";
+  else if (/catamaran|velero|yate|sailing|sunset|columbus|pleasure/.test(n)) type = "navegacion";
+  else if (/coco bongo|fiesta|nightclub|show|espectaculo/.test(n)) type = "entretenimiento";
+  else if (/atv|cuatrimoto|jungle tour|zipline|tirolesa|aventura/.test(n)) type = "aventura";
+  else if (/holbox|contoy|sian ka.?an|isla mujeres|cozumel/.test(n)) type = "isla y naturaleza";
+  const place = destination || "Cancún y Riviera Maya";
+  const headline = {
+    clearboat: "Descubre el Caribe desde una embarcación transparente",
+    "vida marina": "Vive un encuentro con la vida marina del Caribe",
+    "arqueologia maya": "Explora la historia y el legado de la cultura maya",
+    "naturaleza y agua": "Conecta con los paisajes naturales del Caribe mexicano",
+    navegacion: "Disfruta el Caribe desde el mar",
+    entretenimiento: "Añade una noche de entretenimiento a tu viaje",
+    aventura: "Prepárate para una experiencia llena de aventura",
+    "isla y naturaleza": "Descubre paisajes y rincones del Caribe mexicano",
+    experiencia: "Descubre una experiencia en el Caribe mexicano"
+  }[type];
+  const short = name + " es una experiencia de " + type + (destination ? " en " + destination : " en " + place) + ". Consulta con Traveler Club los detalles, horarios, disponibilidad y condiciones vigentes del proveedor antes de reservar.";
+  const full = "Conoce " + name + " en " + place + ". " + headline + ". La experiencia, sus actividades, duración, servicios incluidos, restricciones y operación pueden variar según el proveedor y la fecha. Solicita a Traveler Club la información vigente y confirma todos los detalles antes de realizar tu reserva.";
+  const seoTitle = name + " | " + type + " en " + place + " | Traveler Club";
+  const seoDescription = "Conoce " + name + (destination ? " en " + destination : " en Cancún y Riviera Maya") + ". Solicita información, disponibilidad y cotización personalizada con Traveler Club.";
+  const defaults = {
+    "Titular de beneficio": headline,
+    "Descripción corta para vendedores": short,
+    "Descripción corta": short,
+    "Descripción completa": full,
+    "Título SEO": seoTitle,
+    "Descripción SEO": seoDescription,
+    "CTA principal": "Cotizar " + name + " por WhatsApp"
+  };
+  const out = { ...row };
+  for (const [key, value] of Object.entries(defaults)) {
+    if (!String(out[key] || "").trim()) out[key] = value;
+  }
+  return out;
+}
+
 function render(row, id) {
   const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || "Experiencia en el Caribe Mexicano";
   const category = pick(row, "Categoría", "Categoria", "categoría") || "Experiencias";
@@ -276,7 +323,7 @@ export async function onRequestGet(context) {
   try {
     const result = await env.DB.prepare("SELECT id, row_json FROM tours WHERE active = 1").all();
     const entries = (result.results || []).map(item => {
-      const row = applyTourOverrides(JSON.parse(item.row_json || "{}"));
+      const row = tcTourDefaults(applyTourOverrides(JSON.parse(item.row_json || "{}")));
       const id = clean(item.id);
       const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || id;
       return { row, id, key: pageSlug(row, id), nameKey: slug(name) };
