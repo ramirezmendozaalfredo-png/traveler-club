@@ -1,4 +1,7 @@
 // Contenido editorial persistente: se aplica al leer D1 y no depende de Google Sheets.
+function tcNorm(value) {
+  return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
 const TOUR_OVERRIDES = [
   {
     match: name => name.includes("clearboat bajo el mar de cozumel"),
@@ -91,7 +94,7 @@ function tcTourDefaults(row) {
 }
 
 function applyTourOverrides(row) {
-  const name = String(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const name = tcNorm(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "");
   const override = TOUR_OVERRIDES.find(item => item.match(name));
   if (!override) return row;
   const next = { ...row };
