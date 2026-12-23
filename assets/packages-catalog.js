@@ -12,16 +12,19 @@
     const id=esc(p.id), name=esc(p.name), dest=destination(p), price=Number(p.priceAmount || 0);
     const url="/paquetes/"+encodeURIComponent(p.slug)+"/";
     const image=esc(p.image || "");
-    const dates=esc(p.dates || "Fechas por confirmar");
-    const nights=esc(p.nights || "");
+    const pending="Por confirmar con el proveedor antes de reservar";
+    const rawDates=String(p.dates || "").trim();
+    const dates=esc(!rawDates || /por confirmar/i.test(rawDates) ? pending : rawDates);
+    const nights=esc(p.nights || pending);
     const stars=esc(p.stars || "Hotel");
     const currency = String(p.sheetCurrency || p.currency || "MXN").toUpperCase();
-    const people=String(p.people || "").trim();
-    const dateLabel=dates==="Fechas por confirmar" ? dates : "Viaje "+dates;
+    const rawPeople=String(p.people || "").trim();
+    const people=/por confirmar/i.test(rawPeople) ? pending : (rawPeople || pending);
+    const dateLabel=dates===pending ? dates : "Viaje "+dates;
     const meta=[nights,people,dateLabel,"Precio total · "+currency].filter(Boolean).join(" · ");
     return '<article class="deal" data-dest="'+dest+'" data-kind="'+modality(p)+'" data-name="'+slug(p.name)+'" data-price="'+price+'">'+
       '<div class="deal-photo"><a class="deal-photo-link" href="'+url+'" aria-label="Ver paquete '+id+'"><span>VER PAQUETE <b>↗</b></span></a><img src="'+image+'" alt="'+name+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'"><span class="deal-number">PAQUETE #'+id+'</span></div>'+
-      '<div class="deal-content"><div class="body"><div class="kicker">Paquete #'+id+' · '+esc(p.destination || "Destino por confirmar")+' · '+stars+'</div><h3>'+name+'</h3>'+
+      '<div class="deal-content"><div class="body"><div class="kicker">Paquete #'+id+' · '+esc(p.destination || pending)+' · '+stars+'</div><h3>'+name+'</h3>'+
       '<p class="meta">'+meta+'</p><div class="antes">Precio total: <b>'+money(price,currency)+'</b></div>'+
       '<p class="nota">Precio de la pestaña PAQUETES. Confirma disponibilidad e inclusiones.</p></div>'+
       '<a class="deal-cta" href="'+url+'">Ver paquete y cotizar <span>↗</span></a></div></article>';
