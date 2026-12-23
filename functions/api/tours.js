@@ -48,86 +48,11 @@ const TOUR_OVERRIDES = [
 ];
 
 function tcTourDefaults(row) {
-  const name = String(row["Nombre comercial del tour"] || row.Nombre || row.Tour || "").trim();
-  const category = String(row.categoria || row.Categoría || row.Categoria || "").trim();
-  const destination = String(row["Destino / zona"] || row.Destino || row.Zona || "").trim();
-  const n = (name + " " + category).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  let type = "experiencia";
-  if (/clearboat|barco transparente|lancha transparente/.test(n)) type = "clearboat";
-  else if (/delfin|dolphin|manati|lobo marino|sea lion/.test(n)) type = "vida marina";
-  else if (/chichen|ek balam|coba|tulum|ruinas|zona arqueologica|maya/.test(n)) type = "arqueologia maya";
-  else if (/cenote|snorkel|buceo|submarin|arrecife|yal ku/.test(n)) type = "naturaleza y agua";
-  else if (/catamaran|velero|yate|sailing|sunset|columbus|pleasure/.test(n)) type = "navegacion";
-  else if (/coco bongo|fiesta|nightclub|show|espectaculo/.test(n)) type = "entretenimiento";
-  else if (/atv|cuatrimoto|jungle tour|zipline|tirolesa|aventura/.test(n)) type = "aventura";
-  else if (/holbox|contoy|sian ka.?an|isla mujeres|cozumel/.test(n)) type = "isla y naturaleza";
-  const place = destination || "Cancún y Riviera Maya";
-  const headline = {
-    clearboat: "Descubre el Caribe desde una embarcación transparente",
-    "vida marina": "Vive un encuentro con la vida marina del Caribe",
-    "arqueologia maya": "Explora la historia y el legado de la cultura maya",
-    "naturaleza y agua": "Conecta con los paisajes naturales del Caribe mexicano",
-    navegacion: "Disfruta el Caribe desde el mar",
-    entretenimiento: "Añade una noche de entretenimiento a tu viaje",
-    aventura: "Prepárate para una experiencia llena de aventura",
-    "isla y naturaleza": "Descubre paisajes y rincones del Caribe mexicano",
-    experiencia: "Descubre una experiencia en el Caribe mexicano"
-  }[type];
-  const short = name + " es una experiencia de " + type + (destination ? " en " + destination : " en " + place) + ". Consulta con Traveler Club los detalles, horarios, disponibilidad y condiciones vigentes del proveedor antes de reservar.";
-  const full = "Conoce " + name + " en " + place + ". " + headline + ". La experiencia, sus actividades, duración, servicios incluidos, restricciones y operación pueden variar según el proveedor y la fecha. Solicita a Traveler Club la información vigente y confirma todos los detalles antes de realizar tu reserva.";
-  const seoTitle = name + " | " + type + " en " + place + " | Traveler Club";
-  const seoDescription = "Conoce " + name + (destination ? " en " + destination : " en Cancún y Riviera Maya") + ". Solicita información, disponibilidad y cotización personalizada con Traveler Club.";
-  // Fotografías editoriales de respaldo por destino/actividad. Se usan solo cuando la hoja no aporta una foto.
-  const visual = (() => {
-    const photos = {
-      chichen: "https://upload.wikimedia.org/wikipedia/commons/d/d4/El_Castillo%2C_Chichen_Itza.jpg",
-      tulum: "https://upload.wikimedia.org/wikipedia/commons/0/05/Tulum-ruins.jpg",
-      cenote: "https://upload.wikimedia.org/wikipedia/commons/7/78/Cenote_Zacil-Ha.jpg",
-      garrafon: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Panorama_del_parque_Garraf%C3%B3n_visto_desde_afuera._Isla_Mujeres%2C_Quintana_Roo._M%C3%A9xico._01.JPG",
-      isla: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Isla_Mujeres_Beach.jpg",
-      cancun: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cancun_beach.jpg",
-      dolphin: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Cozumel_Delphin.JPG",
-      whale: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Whale_shark_at_Isla_Mujeres.jpg",
-      boat: "https://upload.wikimedia.org/wikipedia/commons/a/ae/My_Boat_for_the_trip_to_Isla_Contoy_-_Bombola_at_Isla_Mujeres_QR_2020.jpg",
-      sian: "https://upload.wikimedia.org/wikipedia/commons/b/be/M%C3%A9xico_-_Sian_Ka%27an%2C_Mangles_2.JPG",
-      coco: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Coco_Bongo_Canc%C3%BAn_%285544194170%29.jpg"
-    };
-    let pair = [photos.cancun, photos.isla];
-    if (/chichen|chichen itza|chichenitza|ek balam|coba|maya|zona arqueologica|ruinas/.test(n)) pair = [photos.chichen, photos.tulum];
-    else if (/tulum/.test(n)) pair = [photos.tulum, photos.chichen];
-    else if (/cenote|cenotes|caverna|rio subterraneo|rio secreto/.test(n)) pair = [photos.cenote, photos.tulum];
-    else if (/garrafon/.test(n)) pair = [photos.garrafon, photos.isla];
-    else if (/coco bongo|nightclub|discoteca|show nocturno/.test(n)) pair = [photos.coco, photos.cancun];
-    else if (/tiburon ballena|ballena/.test(n)) pair = [photos.whale, photos.isla];
-    else if (/delfin|dolphin|manati|lobo marino/.test(n)) pair = [photos.dolphin, photos.isla];
-    else if (/sian ka.?an/.test(n)) pair = [photos.sian, photos.boat];
-    else if (/atv|cuatrimoto|zipline|tirolesa|aventura/.test(n)) pair = [photos.garrafon, photos.cenote];
-    else if (/holbox|contoy|cozumel|el cielo|catamaran|yate|velero|lancha|barco|navegacion|isla mujeres|snorkel|buceo|arrecife/.test(n)) pair = [photos.boat, photos.isla];
-    else if (/cultural|historia|arqueologia/.test(n)) pair = [photos.chichen, photos.tulum];
-    const searchTerm = [name, destination || "Cancún y Riviera Maya", "experiencia tour"].filter(Boolean).join(" ");
-    let video = "https://www.youtube.com/results?search_query=" + encodeURIComponent(searchTerm);
-    if (/chichen|chichen itza|chichenitza/.test(n)) video = "https://www.youtube.com/watch?v=I7DQpY_X0LE";
-    else if (/tulum/.test(n)) video = "https://www.youtube.com/watch?v=3i29qrnYTPI";
-    else if (/cenote|cenotes/.test(n)) video = "https://www.youtube.com/watch?v=Y3DX49-EcAQ";
-    return { primary: pair[0], secondary: pair[1], video };
-  })();
-  const defaults = {
-    "Foto principal": visual.primary,
-    "Foto secundaria": visual.secondary,
-    "Foto terciaria": visual.primary,
-    "Foto de respaldo": visual.primary,
-    "Video (enlace)": visual.video,
-    "Titular de beneficio": headline,
-    "Descripción corta para vendedores": short,
-    "Descripción corta": short,
-    "Descripción completa": full,
-    "Título SEO": seoTitle,
-    "Descripción SEO": seoDescription,
-    "CTA principal": "Cotizar " + name + " por WhatsApp"
-  };
   const out = { ...row };
-  for (const [key, value] of Object.entries(defaults)) {
-    if (!String(out[key] || "").trim()) out[key] = value;
+  const pending = "Por confirmar con el proveedor antes de reservar";
+  for (const [key, value] of Object.entries(out)) {
+    if (/nota.*intern|intern.*nota|uso interno|observaciones internas|comentario interno/i.test(key)) { delete out[key]; continue; }
+    if (typeof value === "string" && /por confirmar|pendiente de confirmar|por definir|\\btbd\\b/i.test(value)) out[key] = pending;
   }
   return out;
 }
