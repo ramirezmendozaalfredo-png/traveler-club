@@ -225,7 +225,10 @@ function render(row, id) {
     : [];
   const photos = (row._tcApprovedPhotoOverride
     ? approvedPhotos
-    : photoCandidates.filter(url => !isDriveFlyer(url))).slice(0, 8);
+    : photoCandidates.filter(url => !isDriveFlyer(url))).slice(0, 7);
+  // Mantiene una imagen segura al final de la cadena de respaldo, incluso si una URL de la hoja está rota.
+  const fallbackPhoto = imageUrl(row["Foto de respaldo"]);
+  if (fallbackPhoto && !photos.includes(fallbackPhoto)) photos.push(fallbackPhoto);
 
   let includes = items(pick(row, "Incluye", "Qué incluye", "Que incluye", "Servicios incluidos"));
   const excludes = items(pick(row, "No incluye", "No incluido", "No incluído"));
@@ -327,7 +330,8 @@ function render(row, id) {
   }
   const faqHtml = '<section class="section faq"><span class="kicker">Resolvemos tus dudas</span><h2>Preguntas frecuentes</h2>' +
     faq.map(([q,a]) => '<details><summary>' + esc(q) + '</summary><p>' + a + '</p></details>').join("") + '</section>';
-  const videoHtml = /^https?:\/\//i.test(video) ? '<p><a class="btn secondary" href="' + esc(video) + '" target="_blank" rel="noopener">Ver video de la experiencia ↗</a></p>' : "";
+  const videoLabel = video.includes("youtube.com/results?search_query=") ? "Ver videos relacionados en YouTube ↗" : "Ver video de la experiencia ↗";
+  const videoHtml = /^https?:\/\//i.test(video) ? '<p><a class="btn secondary" href="' + esc(video) + '" target="_blank" rel="noopener">' + videoLabel + '</a></p>' : "";
   return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + esc(seoTitle) + '</title><meta name="description" content="' + esc(seoDescription.slice(0,155)) + '">' +
     '<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="' + esc(canonical) + '">' +
