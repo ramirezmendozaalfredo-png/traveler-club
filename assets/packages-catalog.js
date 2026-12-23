@@ -32,7 +32,7 @@
   pagination.hidden=true;
   root.insertAdjacentElement("afterend",pagination);
 
-  fetch("/data/packages.json?v=20261223-2",{cache:"no-store"})
+  fetch("/data/packages.json?v=20261223-3",{cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error("No se pudo leer el catálogo");return r.json();})
     .then(data=>{
       const packages=(data.packages || []).filter(p=>p.active===true && p.sheetIndicator==="Activa" && Number(p.priceAmount)>0);
