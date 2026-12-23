@@ -340,7 +340,9 @@ export async function onRequestGet(context) {
       const row = tcTourDefaults(applyTourOverrides(JSON.parse(item.row_json || "{}")));
       const id = clean(item.id);
       const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || id;
-      const rowId = pick(row, "ID interno", "ID") || id;\n      const keys = new Set([pageSlug(row, id), slug(name) + "-" + slug(rowId), slug(name)]);\n      return { row, id, key: pageSlug(row, id), keys, nameKey: slug(name) };
+      const rowId = pick(row, "ID interno", "ID") || id;
+      const keys = new Set([pageSlug(row, id), slug(name) + "-" + slug(rowId), slug(name)]);
+      return { row, id, key: pageSlug(row, id), keys, nameKey: slug(name) };
     }).filter(item => isPublishable(item.row));
     // Acepta tanto la URL oficial con ID como la URL corta que ya se compartió para el piloto.
     const exactMatch = entries.find(item => item.key === requested);
