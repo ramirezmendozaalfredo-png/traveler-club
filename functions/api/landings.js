@@ -19,7 +19,7 @@ function landingPath(row, id) {
   return "/tours/" + slug(name) + "-" + slug(id) + "/";
 }
 export async function onRequestGet({ env }) {
-  if (!env.DB) return json({ error: "D1 no está enlazada." }, 503);
+  if (!env.DB) { console.error("Landing index database binding is unavailable."); return json({ error: "Índice de páginas temporalmente no disponible." }, 503); }
   try {
     const result = await env.DB.prepare("SELECT id, row_json, active FROM tours ORDER BY name COLLATE NOCASE, id").all();
     const allRows = result.results || [];
