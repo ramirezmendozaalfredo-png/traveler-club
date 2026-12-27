@@ -103,7 +103,9 @@ form.addEventListener('submit',async e=>{
   confirmation.textContent='¡Gracias! Tu solicitud quedó registrada correctamente.';
   statusBox.appendChild(confirmation);
   const folio=document.createElement('p');
-  folio.innerHTML='<strong>Folio de confirmación:</strong> '+(result.folio||result.id||'Registrado');
+  const folioLabel=document.createElement('strong');folioLabel.textContent='Folio de confirmación: ';
+  const folioValue=document.createElement('span');folioValue.textContent=String(result.folio||result.id||'Registrado');
+  folio.append(folioLabel,folioValue);
   statusBox.appendChild(folio);
   const preference=document.createElement('p');
   preference.textContent='Medio preferido para recibir tu cotización: '+data.preferred_contact_method+'.';
