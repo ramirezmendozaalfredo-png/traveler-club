@@ -170,7 +170,7 @@ function clean(value, max) {
   return String(value).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 }
 function sanitizeSheetValues(value) {
-  if (typeof value === "string") return /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
+  if (typeof value === "string") return /^(?:[ \t\r\n]*[=+\-@]|[=+\-@\t\r])/.test(value) ? "'" + value : value;
   if (Array.isArray(value)) return value.map(sanitizeSheetValues);
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, sanitizeSheetValues(v)]));
   return value;
