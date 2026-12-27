@@ -82,11 +82,26 @@ const PUBLIC_TOUR_FIELDS = new Set([
   "tipoexperiencia", "ubicacion", "punto de salida".replace(/ /g, ""), "puntodesalida",
   "contactopublico", "whatsapppublico"
 ]);
+function sanitizePublicValue(value) {
+  if (Array.isArray(value)) return value.map(sanitizePublicValue);
+  if (value && typeof value === "object") {
+    const nestedPublicFields = new Set([
+      "question", "answer", "pregunta", "respuesta", "q", "a", "title", "text",
+      "url", "src", "alt", "name", "label", "value", "duration", "time",
+      "day", "included", "notincluded", "description", "descripcion"
+    ]);
+    return Object.fromEntries(Object.entries(value).filter(([key]) => {
+      const normalized = key.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+      return nestedPublicFields.has(normalized);
+    }).map(([key, nested]) => [key, sanitizePublicValue(nested)]));
+  }
+  return value;
+}
 function publicTour(row) {
   const result = {};
   for (const [key, value] of Object.entries(row)) {
     const normalized = key.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
-    if (PUBLIC_TOUR_FIELDS.has(normalized)) result[key] = value;
+    if (PUBLIC_TOUR_FIELDS.has(normalized)) result[key] = sanitizePublicValue(value);
   }
   return result;
 }
