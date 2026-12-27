@@ -56,8 +56,8 @@ const WA='https://wa.me/529987216507?text=';
 const destinationOptions=document.getElementById('destinationOptions'),categoryOptions=document.getElementById('categoryOptions');
 let tours=[];
 let generatedLandingUrls=new Map();
-function generatedLandingUrl(tour){const id=pick(tour,'ID interno','ID','id').trim().toLowerCase();const name=pick(tour,'Nombre comercial del tour','Nombre','Tour').trim().toLowerCase();return generatedLandingUrls.get('id:'+id)||generatedLandingUrls.get('name:'+name)||'';}
-async function loadGeneratedLandingUrls(){try{const response=await fetch('/api/landings',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.pages))throw new Error('El generador no devolvió páginas');const map=new Map();for(const page of data.pages){if(page.url){if(page.id)map.set('id:'+String(page.id).trim().toLowerCase(),page.url);if(page.name)map.set('name:'+String(page.name).trim().toLowerCase(),page.url);}}generatedLandingUrls=map;return true;}catch(error){console.warn('No fue posible leer las URLs del generador:',error);return false;}}
+function generatedLandingUrl(tour){const name=pick(tour,'Nombre comercial del tour','Nombre','Tour').trim().toLowerCase();return generatedLandingUrls.get('name:'+name)||'';}
+async function loadGeneratedLandingUrls(){try{const response=await fetch('/api/landings',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.pages))throw new Error('El generador no devolvió páginas');const map=new Map();for(const page of data.pages){if(page.url&&page.name)map.set('name:'+String(page.name).trim().toLowerCase(),page.url);}generatedLandingUrls=map;return true;}catch(error){console.warn('No fue posible leer las URLs del generador:',error);return false;}}
 const pick=(o,...keys)=>{for(const k of keys){if(o[k]!==undefined&&o[k]!==null&&String(o[k]).trim()!=='')return String(o[k]).trim()}return ''};
 function categoryOf(t){return pick(t,'categoria','Categoría','Categoria','categoría')||'Otras experiencias'}
 const unique=a=>[...new Set(a.map(x=>String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
@@ -143,7 +143,7 @@ function renderCategoryCatalog(){
  host.innerHTML=shown.map(([name,items])=>{
   const anchor='categoria-'+slug(name);
   const links=items.map(t=>{
-   const tourId=pick(t,'ID interno','ID','id');const tourName=pick(t,'Nombre comercial del tour','Nombre','Tour')||tourId||'Experiencia';
+   const tourName=pick(t,'Nombre comercial del tour','Nombre','Tour')||'Experiencia';
    const place=pick(t,'Destino / zona','Destino');
    const url=generatedLandingUrl(t)||('/tours/'+String(tourName).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/');
    const photo=catalogImage(t);
@@ -167,7 +167,7 @@ function renderSearchResults(){
  heading.textContent='Resultados de búsqueda ('+matches.length+')';
  intro.textContent=matches.length?'Estas experiencias coinciden con los filtros seleccionados. Selecciona cualquier resultado para solicitar información o cotizar.':'No encontramos coincidencias. Prueba con otro destino o categoría.';
  host.innerHTML=matches.map(t=>{
-  const tourId=pick(t,'ID interno','ID','id');const name=pick(t,'Nombre comercial del tour','Nombre','Tour')||tourId||'Experiencia';
+  const name=pick(t,'Nombre comercial del tour','Nombre','Tour')||'Experiencia';
   const destination=pick(t,'Destino / zona','Destino');
   const category=categoryOf(t);
   const message='Hola, quiero información y cotizar '+name+(destination?' en '+destination:'')+'.';
@@ -198,8 +198,8 @@ async function loadTours(){
    if(!fallback.ok) throw new Error('No se pudo leer el catálogo de respaldo');
    const data=await fallback.json();
    tours=(data.tours||[]).map(t=>({
-    'ID interno':t.id,'Activo (Sí/No)':t.activo,'Categoría':t.categoria,
-    'Nombre comercial del tour':t.nombre,'Destino / zona':t.destino,'Proveedor':t.proveedor,
+    'Categoría':t.categoria,
+    'Nombre comercial del tour':t.nombre,'Destino / zona':t.destino,
     'Descripción corta para vendedores':t.descripcion_corta,'Descripción completa':t.descripcion,
     'Duración':t.duracion,'Precio público adulto':t.precio_publico,'Moneda':'MXN',
     'Unidad de cobro':'por persona','Fotos (enlace)':t.foto_principal,'Video (enlace)':t.video_url
