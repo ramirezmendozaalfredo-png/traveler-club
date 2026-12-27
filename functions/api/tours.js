@@ -91,7 +91,7 @@ function sanitizePublicValue(value) {
       "day", "included", "notincluded", "description", "descripcion"
     ]);
     return Object.fromEntries(Object.entries(value).filter(([key]) => {
-      const normalized = key.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+      const normalized = key.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
       return nestedPublicFields.has(normalized);
     }).map(([key, nested]) => [key, sanitizePublicValue(nested)]));
   }
@@ -100,7 +100,7 @@ function sanitizePublicValue(value) {
 function publicTour(row) {
   const result = {};
   for (const [key, value] of Object.entries(row)) {
-    const normalized = key.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+    const normalized = key.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
     if (PUBLIC_TOUR_FIELDS.has(normalized)) result[key] = sanitizePublicValue(value);
   }
   return result;
