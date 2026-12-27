@@ -75,11 +75,11 @@ const PUBLIC_TOUR_FIELDS = new Set([
   "duracion", "duraciondelrecorrido", "preciopublicoadulto", "preciopublicomenor", "preciopublico",
   "precio", "moneda", "unidaddecobro", "fotoprincipal", "fotosecundaria", "fotosenlace",
   "imagen", "imagenprincipal", "image", "imagealt", "videoenlace", "videourl", "video",
-  "titular debeneficio".replace(/ /g, ""), "titulardebeneficio", "tituloseo", "descripcionseo",
+  "titulardebeneficio", "tituloseo", "descripcionseo",
   "ctaprincipal", "incluye", "queincluye", "noincluye", "recomendaciones", "restricciones",
   "puntodeencuentro", "horario", "idiomas", "edadminima", "politicadecancelacion",
-  "cancellationpolicy", "preguntasfrecuentes", "faq", "gallery", "galeria", "tipo de experiencia".replace(/ /g, ""),
-  "tipoexperiencia", "ubicacion", "punto de salida".replace(/ /g, ""), "puntodesalida",
+  "cancellationpolicy", "preguntasfrecuentes", "faq", "gallery", "galeria",
+  "tipoexperiencia", "ubicacion", "puntodesalida",
   "contactopublico", "whatsapppublico"
 ]);
 function sanitizePublicValue(value) {
