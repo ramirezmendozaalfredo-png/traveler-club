@@ -52,7 +52,14 @@ function tcTourDefaults(row) {
   const pending = "Por confirmar con el proveedor antes de reservar";
   for (const [key, value] of Object.entries(out)) {
     if (/nota.*intern|intern.*nota|uso interno|observaciones internas|comentario interno/i.test(key)) { delete out[key]; continue; }
-    if (typeof value === "string" && /por confirmar|pendiente de confirmar|por definir|\\btbd\\b/i.test(value)) out[key] = pending;
+    if (typeof value === "string") {
+      // Retira únicamente el marcador "POR CONFIRMAR"; conserva cualquier otro dato de la celda.
+      out[key] = value
+        .replace(/\\bpor\\s+confirmar(?:\\s+con\\s+el\\s+proveedor(?:\\s+antes\\s+de\\s+reservar)?)?\\b/gi, "")
+        .replace(/\\s{2,}/g, " ")
+        .replace(/^\\s*[,;|·–—-]+\\s*|\\s*[,;|·–—-]+\\s*$/g, "")
+        .trim();
+    }
   }
   return out;
 }
@@ -78,7 +85,7 @@ const PUBLIC_TOUR_FIELDS = new Set([
   "titulardebeneficio", "tituloseo", "descripcionseo",
   "ctaprincipal", "incluye", "queincluye", "noincluye", "recomendaciones", "restricciones",
   "puntodeencuentro", "horario", "idiomas", "edadminima", "politicadecancelacion",
-  "cancellationpolicy", "preguntasfrecuentes", "faq", "gallery", "galeria",
+  "cancellationpolicy", "restriccionesrequisitos", "preguntasfrecuentes", "faq", "gallery", "galeria",
   "tipoexperiencia", "ubicacion", "puntodesalida",
   "contactopublico", "whatsapppublico"
 ]);
