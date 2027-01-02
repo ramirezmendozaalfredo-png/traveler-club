@@ -121,7 +121,14 @@ function tcTourDefaults(row) {
   const pending = "Por confirmar con el proveedor antes de reservar";
   for (const [key, value] of Object.entries(out)) {
     if (/nota.*intern|intern.*nota|uso interno|observaciones internas|comentario interno/i.test(key)) { delete out[key]; continue; }
-    if (typeof value === "string" && /por confirmar|pendiente de confirmar|por definir|\\btbd\\b/i.test(value)) out[key] = pending;
+    if (typeof value === "string") {
+      // Retira únicamente el marcador "POR CONFIRMAR"; conserva cualquier otro dato de la celda.
+      out[key] = value
+        .replace(/\\bpor\\s+confirmar(?:\\s+con\\s+el\\s+proveedor(?:\\s+antes\\s+de\\s+reservar)?)?\\b/gi, "")
+        .replace(/\\s{2,}/g, " ")
+        .replace(/^\\s*[,;|·–—-]+\\s*|\\s*[,;|·–—-]+\\s*$/g, "")
+        .trim();
+    }
   }
   // No generar fotografías, videos ni afirmaciones comerciales por palabras clave.
   return out;
@@ -175,7 +182,7 @@ function render(row, id) {
   let includes = items(pick(row, "Incluye", "Qué incluye", "Que incluye", "Servicios incluidos"));
   const excludes = items(pick(row, "No incluye", "No incluido", "No incluído"));
   const itinerary = items(pick(row, "Itinerario", "Paradas", "Actividades"));
-  const requirements = items(pick(row, "Requisitos", "Restricciones", "Recomendaciones"));
+  const requirements = items(pick(row, "Restricciones/requisitos", "Restricciones / requisitos", "Requisitos", "Restricciones", "Recomendaciones"));
   const video = pick(row, "Video (enlace)", "Video", "URL video");
   const provider = pick(row, "Proveedor");
   const isPilot = clean(id).toUpperCase() === "CA-016" || slug(name).includes("cenote-turtles-beach-club");
