@@ -49,15 +49,14 @@ const TOUR_OVERRIDES = [
 
 function tcTourDefaults(row) {
   const out = { ...row };
-  const pending = "Por confirmar con el proveedor antes de reservar";
   for (const [key, value] of Object.entries(out)) {
     if (/nota.*intern|intern.*nota|uso interno|observaciones internas|comentario interno/i.test(key)) { delete out[key]; continue; }
     if (typeof value === "string") {
       // Retira únicamente el marcador "POR CONFIRMAR"; conserva cualquier otro dato de la celda.
       out[key] = value
-        .replace(/\\bpor\\s+confirmar(?:\\s+con\\s+el\\s+proveedor(?:\\s+antes\\s+de\\s+reservar)?)?\\b/gi, "")
-        .replace(/\\s{2,}/g, " ")
-        .replace(/^\\s*[,;|·–—-]+\\s*|\\s*[,;|·–—-]+\\s*$/g, "")
+        .replace(/\bpor\s+confirmar(?:\s+con\s+el\s+proveedor(?:\s+antes\s+de\s+reservar)?)?\b/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .replace(/^\s*[,;|·–—-]+\s*|\s*[,;|·–—-]+\s*$/g, "")
         .trim();
     }
   }
