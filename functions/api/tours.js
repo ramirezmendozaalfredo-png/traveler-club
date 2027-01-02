@@ -1,4 +1,4 @@
-// Contenido editorial persistente: se aplica al leer D1 y no depende de Google Sheets.
+// La información comercial se lee desde D1 y conserva los valores de la base.
 function tcTourDefaults(row) {
   const out = { ...row };
   for (const [key, value] of Object.entries(out)) {
