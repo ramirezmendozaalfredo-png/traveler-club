@@ -53,8 +53,7 @@ function pageSlug(row, fallbackId) {
   return slug(name) + "-" + slug(id);
 }
 function listHtml(values) {
-  return values.length ? '<ul class="checklist">' + values.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' :
-    '<p class="muted">Por confirmar con el proveedor antes de reservar</p>';
+  return values.length ? '<ul class="checklist">' + values.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' : "";
 }
 const TOUR_OVERRIDES = [
   {
@@ -118,7 +117,6 @@ function applyTourOverrides(row) {
 
 function tcTourDefaults(row) {
   const out = { ...row };
-  const pending = "Por confirmar con el proveedor antes de reservar";
   for (const [key, value] of Object.entries(out)) {
     if (/nota.*intern|intern.*nota|uso interno|observaciones internas|comentario interno/i.test(key)) { delete out[key]; continue; }
     if (typeof value === "string") {
@@ -138,14 +136,13 @@ function render(row, id) {
   const name = pick(row, "Nombre comercial del tour", "Nombre", "Tour") || "Experiencia en el Caribe Mexicano";
   const category = pick(row, "Categoría", "Categoria", "categoría") || "Experiencias";
   const destination = pick(row, "Destino / zona", "Destino", "Ubicación");
-  const pendingText = "Por confirmar con el proveedor antes de reservar";
-  const short = pick(row, "Descripción corta para vendedores", "Descripción corta", "Descripción") || pendingText;
-  const full = pick(row, "Descripción completa", "Descripción larga", "Itinerario", "Detalle del tour") || pendingText;
-  const duration = pick(row, "Duración", "Duracion", "Duración del tour") || pendingText;
+  const short = pick(row, "Descripción corta para vendedores", "Descripción corta", "Descripción");
+  const full = pick(row, "Descripción completa", "Descripción larga", "Itinerario", "Detalle del tour");
+  const duration = pick(row, "Duración", "Duracion", "Duración del tour");
   const adult = pick(row, "Precio público adulto", "Precio adulto", "Precio");
   const child = pick(row, "Precio público niño", "Precio niño", "Precio menor");
   const currency = pick(row, "Moneda", "Divisa");
-  const unit = pick(row, "Unidad de cobro", "Unidad") || pendingText;
+  const unit = pick(row, "Unidad de cobro", "Unidad");
   // Recupera fotografías desde cualquier columna cuyo encabezado identifique una imagen.
   // Así el generador no depende de que la hoja use un único nombre exacto para la columna.
   const photoHeader = /(foto|fotograf|imagen|image|photo|galer[ií]a)/i;
@@ -191,13 +188,13 @@ function render(row, id) {
   const ctaText = pick(row, "CTA principal", "CTA", "Llamado a la acción") || "Cotizar por WhatsApp";
   const heroTitle = isPilot ? "Descubre un cenote maya, observa tortugas en Akumal y relájate frente al Caribe." :
     (pick(row, "Titular de beneficio", "Titular comercial", "Titular para landing", "Beneficio principal") || name);
-  const cancellationPolicy = pick(row, "Política de cancelación", "Politica de cancelacion", "Condiciones de cancelación", "Condiciones de cancelacion") || pendingText;
+  const cancellationPolicy = pick(row, "Política de cancelación", "Politica de cancelacion", "Condiciones de cancelación", "Condiciones de cancelacion");
   const priceBreakdown = isPilot
     ? "Adulto: US$179 total (US$169 + cuota US$10). Niño de 6 a 11 años: US$159 total (US$149 + cuota US$10). La cuota de US$10 por persona se entrega directamente al operador."
     : pick(row, "Desglose de precio", "Notas de precio", "Cuota adicional", "Condiciones de precio");
-  const age = isPilot ? "Edad mínima: 6 años · Altura mínima: 120 cm" : (pick(row, "Edad mínima", "Edad", "Restricción de edad") || pendingText);
+  const age = isPilot ? "Edad mínima: 6 años · Altura mínima: 120 cm" : pick(row, "Edad mínima", "Edad", "Restricción de edad");
   const operation = isPilot ? "Salidas desde Cancún y Riviera Maya. El punto y horario de recogida se confirman según el hotel." :
-    (pick(row, "Zona de operación", "Punto de salida", "Salida", "Punto de encuentro") || pendingText);
+    pick(row, "Zona de operación", "Punto de salida", "Salida", "Punto de encuentro");
   const durationLabel = isPilot ? "4½ horas de actividades + traslados" : duration;
   const fitYes = isPilot ? "Te gusta nadar, descubrir paisajes naturales, practicar snorkel y combinar aventura con descanso en la playa." : pick(row, "Ideal para", "Para quién es", "Perfil ideal");
   const fitNo = isPilot ? "No es la mejor opción para personas con movilidad reducida o que no se sientan cómodas en el agua. Consulta condiciones de salud y seguridad con el operador." : pick(row, "No recomendado para", "No es para", "Restricciones");
@@ -235,7 +232,7 @@ function render(row, id) {
     );
   }
   const heroPhoto = photos[0] || "";
-  const adultPrice = isPilot ? "US$179 total" : (adult ? (currency ? currency + " " : "") + adult + " · " + unit : pendingText);
+  const adultPrice = isPilot ? "US$179 total" : (adult ? (currency ? currency + " " : "") + adult + (unit ? " · " + unit : "") : "");
   const childPrice = isPilot ? "US$159 total" : (child ? "Niño: " + (currency ? currency + " " : "") + child + " · " + unit : "");
   const canonical = BASE + "/tours/" + pageSlug(row, id) + "/";
   const waText = "Hola Traveler Club, quiero información y cotizar " + name +
@@ -255,12 +252,18 @@ function render(row, id) {
   const itinerarySection = itinerary.length ? '<section class="section"><span class="kicker">Así se vive</span><h2>Momentos de tu experiencia</h2><div class="story-grid"' + tcAttr("itinerary") + ' data-tc-i18n-list="story">' + itinerary.map((step,i) => '<article class="story-card"><span class="step">' + String(i+1).padStart(2,"0") + '</span><p>' + esc(step) + '</p></article>').join("") + '</div></section>' : "";
   const detailSection = full ? '<section class="section"><span class="kicker">Conoce la experiencia</span><h2>Una experiencia para recordar</h2><p class="lead"' + tcAttr("full") + '>' + esc(full) + '</p></section>' : "";
   const fitSection = (fitYes || fitNo) ? '<section class="section"><span class="kicker">Antes de elegir</span><h2>¿Esta experiencia es para ti?</h2><div class="fit-grid">' + (fitYes ? '<article class="panel"><h3>Te va a encantar si…</h3><p' + tcAttr("fitYes") + '>' + esc(fitYes) + '</p></article>' : '') + (fitNo ? '<article class="panel"><h3>Ten en cuenta si…</h3><p' + tcAttr("fitNo") + '>' + esc(fitNo) + '</p></article>' : '') + '</div></section>' : "";
-  const includeSection = '<section class="section included"><div class="panel"><span class="kicker">Tu experiencia</span><h2>¿Qué incluye?</h2><div' + tcAttr("includes") + '>' + listHtml(includes) + '</div></div>' +
-    '<div class="panel"><span class="kicker">Antes de reservar</span><h2>Información importante</h2>' +
-    (excludes.length ? '<h3>No incluye</h3><div' + tcAttr("excludes") + '>' + listHtml(excludes) + '</div>' : '<p class="muted">Los servicios no mencionados como incluidos deben confirmarse antes de reservar.</p>') +
-    ((age || operation || requirements.length) ? '<h3>Requisitos y operación</h3><div' + tcAttr("operationAge") + '>' + listHtml([operation, age].filter(Boolean)) + '</div><div' + tcAttr("requirements") + '>' + listHtml(requirements) + '</div>' : '') +
-    (priceBreakdown ? '<div class="notice"' + tcAttr("priceBreakdown") + '>' + esc(priceBreakdown) + '</div>' : '') +
-    '<div class="notice"><strong>Política de cambios y cancelación:</strong> ' + '<span' + tcAttr("cancellation") + '>' + esc(cancellationPolicy) + '</span></div></div></section>';
+  const includesPanel = includes.length ? '<div class="panel"><span class="kicker">Tu experiencia</span><h2>¿Qué incluye?</h2><div' + tcAttr("includes") + '>' + listHtml(includes) + '</div></div>' : '';
+  const excludesContent = excludes.length ? '<div><h3>No incluye</h3><div' + tcAttr("excludes") + '>' + listHtml(excludes) + '</div></div>' : '';
+  const requirementsContent = (age || operation || requirements.length)
+    ? '<div><h3>Requisitos y operación</h3>' + ([operation, age].filter(Boolean).length ? '<div' + tcAttr("operationAge") + '>' + listHtml([operation, age].filter(Boolean)) + '</div>' : '') + (requirements.length ? '<div' + tcAttr("requirements") + '>' + listHtml(requirements) + '</div>' : '') + '</div>'
+    : '';
+  const cancellationContent = cancellationPolicy ? '<div class="notice"><strong>Política de cambios y cancelación:</strong> <span' + tcAttr("cancellation") + '>' + esc(cancellationPolicy) + '</span></div>' : '';
+  const informationContent = excludesContent || requirementsContent || priceBreakdown || cancellationContent
+    ? '<div class="panel"><span class="kicker">Antes de reservar</span><h2>Información importante</h2>' + excludesContent + requirementsContent + (priceBreakdown ? '<div class="notice"' + tcAttr("priceBreakdown") + '>' + esc(priceBreakdown) + '</div>' : '') + cancellationContent + '</div>'
+    : '';
+  const includeSection = includesPanel || informationContent
+    ? '<section class="section included">' + includesPanel + informationContent + '</section>'
+    : '';
   const priceDisplay = (adultPrice || childPrice) ? '<div class="price-strip">' +
     (adultPrice ? '<div class="price-main">' + esc(adultPrice) + '<small>' + (isPilot ? "precio total por adulto" : esc(unit)) + '</small></div>' : '') +
     (childPrice ? '<div class="price-child">' + esc(childPrice) + '</div>' : '') + '</div>' : '';
@@ -274,9 +277,12 @@ function render(row, id) {
     ["Horario", ["Horario", "Horarios", "Hora de salida", "Horario de salida"]],
     ["Punto de encuentro", ["Punto de encuentro", "Punto de salida", "Muelle", "Meeting point"]]
   ];
-  const operationalSection = '<section class="section"><span class="kicker">Antes de reservar</span><h2>Detalles operativos</h2><div class="panel"><ul class="checklist">' +
-    operationalFields.map(([label, keys]) => '<li><strong>' + esc(label) + ':</strong> ' + esc(pick(row, ...keys) || pendingText) + '</li>').join("") +
-    '</ul></div></section>';
+  const operationalItems = operationalFields.map(([label, keys]) => [label, pick(row, ...keys)]).filter(([, value]) => value);
+  const operationalSection = operationalItems.length
+    ? '<section class="section"><span class="kicker">Antes de reservar</span><h2>Detalles operativos</h2><div class="panel"><ul class="checklist">' +
+      operationalItems.map(([label, value]) => '<li><strong>' + esc(label) + ':</strong> ' + esc(value) + '</li>').join("") +
+      '</ul></div></section>'
+    : '';
   const faq = [
     ["¿Cuánto dura la experiencia?", durationLabel ? esc(durationLabel) + (isPilot ? ". El tiempo de traslado depende de la ubicación del hotel." : "") : "La duración se confirma al solicitar disponibilidad."],
     ["¿Desde dónde sale?", operation ? esc(operation) : "Confirma tu hotel o punto de encuentro para revisar la zona de operación."],
