@@ -19,7 +19,7 @@ function syncToursToD1() {
   if (values.length < 2) throw new Error("La hoja no tiene filas de catálogo. No se envió nada.");
   const headers = values[0].map(v => String(v).trim());
   // La columna O se conserva en el objeto de cada fila y se envía íntegra a D1.
-  const restrictionsHeader = headers.find(h => /^restricciones\s*\\/\s*requisitos$/i.test(h)) ||
+  const restrictionsHeader = headers.find(h => /^restricciones\s*[/]\s*requisitos$/i.test(h)) ||
     headers.find(h => /^(restricciones|requisitos)$/i.test(h));
   if (!restrictionsHeader) throw new Error("No se encontró la columna O: Restricciones/requisitos. No se envió nada.");
   const rows = values.slice(1)
