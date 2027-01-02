@@ -240,7 +240,7 @@ function render(row, id) {
   const faqHtml = '<section class="section faq"><span class="kicker">Resolvemos tus dudas</span><h2>Preguntas frecuentes</h2>' +
     faq.map(([q,a]) => '<details><summary>' + esc(q) + '</summary><p>' + a + '</p></details>').join("") + '</section>';
   const driveFolder = /drive\.google\.com\/(?:drive\/folders\/|drive\/u\/\d+\/folders\/)/i.test(video);
-  const driveFileId = !driveFolder ? video.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i)?.[1] : "";
+  const driveFileId = !driveFolder ? (video.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i)?.[1] || (video.includes("drive.google.com") ? video.match(/[?&]id=([^&#]+)/i)?.[1] : "")) : "";
   const videoLabel = video.includes("youtube.com/results?search_query=") ? "Ver videos relacionados en YouTube ↗" : "Ver video de la experiencia ↗";
   const videoHtml = driveFileId
     ? '<div class="video-embed"><iframe src="https://drive.google.com/file/d/' + encodeURIComponent(driveFileId) + '/preview" title="' + esc("Video de " + name) + '" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe></div>'
