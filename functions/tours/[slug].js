@@ -124,9 +124,9 @@ function tcTourDefaults(row) {
     if (typeof value === "string") {
       // Retira únicamente el marcador "POR CONFIRMAR"; conserva cualquier otro dato de la celda.
       out[key] = value
-        .replace(/\\bpor\\s+confirmar(?:\\s+con\\s+el\\s+proveedor(?:\\s+antes\\s+de\\s+reservar)?)?\\b/gi, "")
-        .replace(/\\s{2,}/g, " ")
-        .replace(/^\\s*[,;|·–—-]+\\s*|\\s*[,;|·–—-]+\\s*$/g, "")
+        .replace(/\bpor\s+confirmar(?:\s+con\s+el\s+proveedor(?:\s+antes\s+de\s+reservar)?)?\b/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .replace(/^\s*[,;|·–—-]+\s*|\s*[,;|·–—-]+\s*$/g, "")
         .trim();
     }
   }
